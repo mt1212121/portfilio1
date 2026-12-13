@@ -1,0 +1,153 @@
+{
+ "projects": [
+  {
+   "id": "s1",
+   "title": "جوهر",
+   "desc": "شعار وهوية لبراند تصميم بطابع فخم، رمز مرسوم مع wordmark.",
+   "cat": "brand",
+   "icons": [
+    "brand",
+    "design"
+   ],
+   "g": "c1",
+   "images": [],
+   "cover": {
+    "id": "78a32741f478d7a475e59dbb472cd52a"
+   }
+  },
+  {
+   "id": "s2",
+   "title": "M4P | Metaphor Products",
+   "desc": "براند شخصي يجمع البرمجة والتصميم والكتابة.",
+   "cat": "brand",
+   "icons": [
+    "brand",
+    "design",
+    "code"
+   ],
+   "g": "c6",
+   "images": [],
+   "cover": null
+  },
+  {
+   "id": "s3",
+   "title": "Game Hub Arena",
+   "desc": "إعادة تصميم هوية سيرفر ديسكورد لبطولات الألعاب.",
+   "cat": "brand",
+   "icons": [
+    "brand",
+    "social"
+   ],
+   "g": "c7",
+   "images": [],
+   "cover": null
+  },
+  {
+   "id": "s4",
+   "title": "خيال",
+   "desc": "عمل براندنج وتسويق لشركة خيال، وفيه شعارات لوحات إعلانية.",
+   "cat": "brand",
+   "icons": [
+    "brand",
+    "social"
+   ],
+   "g": "c5",
+   "images": [],
+   "cover": null
+  },
+  {
+   "id": "s5",
+   "title": "English Test",
+   "desc": "موقع اختبار تحديد مستوى (A1 إلى C1) مع نتيجة قابلة للمشاركة ولوحة إدارة للأسئلة.",
+   "cat": "web",
+   "icons": [
+    "web",
+    "code"
+   ],
+   "g": "c3",
+   "images": [],
+   "cover": null
+  },
+  {
+   "id": "s6",
+   "title": "موقع ثامر الصاوي",
+   "desc": "موقع لمدرس قدرات وتحصيلي، دورات أونلاين ومسجلة وتسجيل للطلاب.",
+   "cat": "web",
+   "icons": [
+    "web",
+    "design"
+   ],
+   "g": "c8",
+   "images": [],
+   "cover": null
+  },
+  {
+   "id": "s7",
+   "title": "بوت لوقز ديسكورد",
+   "desc": "بوت JavaScript يسجل أحداث السيرفر، مستضاف على Railway.",
+   "cat": "web",
+   "icons": [
+    "code"
+   ],
+   "g": "c4",
+   "images": [],
+   "cover": null
+  },
+  {
+   "id": "s8",
+   "title": "بانر قناة عريكة",
+   "desc": "بانر يوتيوب بمقاس 1920×1080 مع منطقة آمنة للجوال.",
+   "cat": "social",
+   "icons": [
+    "social",
+    "design"
+   ],
+   "g": "c2",
+   "images": [],
+   "cover": null
+  },
+  {
+   "id": "s9",
+   "title": "كراس الخط الديواني",
+   "desc": "كراس تعليمي تجاري يعلم المبتدئين الخط الديواني.",
+   "cat": "print",
+   "icons": [
+    "print",
+    "design"
+   ],
+   "g": "c7",
+   "images": [],
+   "cover": null
+  }
+ ],
+ "clients": [
+  {
+   "id": "cmxlsn2l1",
+   "name": "NOVATECH",
+   "logo": {
+    "id": "2816ba2a3a9f7796ee0142ad76102694"
+   }
+  },
+  {
+   "id": "cmxlsnab9",
+   "name": "VERTEX",
+   "logo": {
+    "id": "01b70ca483a06460ba6b3cd0facd248d"
+   }
+  },
+  {
+   "id": "cmxlsndx7",
+   "name": "BLUEPEAK",
+   "logo": {
+    "id": "0ecc733f3b5e33840a9335228dfba8f8"
+   }
+  },
+  {
+   "id": "cmxlsny5j",
+   "name": "LUMINA",
+   "logo": {
+    "id": "1d3afd1e910a78e6bb563331c5f51652"
+   }
+  }
+ ]
+}
