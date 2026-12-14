@@ -135,19 +135,24 @@ nav ul a.act::after{content:"";position:absolute;bottom:-4px;inset-inline-start:
 /* logo-inspired graphics */
 .hero-wm{position:absolute;width:min(400px,58vw);height:min(400px,58vw);top:-46px;inset-inline-end:-30px;color:var(--accent);opacity:.07;z-index:0;pointer-events:none;animation:wmf 9s ease-in-out infinite}
 @keyframes wmf{50%{transform:translateY(-14px) rotate(2deg)}}
-.motif{display:flex;gap:10px;justify-content:center;align-items:flex-end;height:70px;margin:6px auto -8px;direction:ltr}
-[dir="rtl"] .motif.flip{transform:scaleX(-1)}
-.motif span{width:26px;border-radius:13px 4px 13px 4px;background:linear-gradient(180deg,var(--accent),var(--accent2));transform:scaleY(.3);transform-origin:bottom;opacity:.3;transition:transform .8s cubic-bezier(.22,.61,.36,1),opacity .8s}
-.motif span:nth-child(1){height:38px}.motif span:nth-child(2){height:58px}.motif span:nth-child(3){height:44px}
-.motif span:nth-child(4){height:66px}.motif span:nth-child(5){height:44px}.motif span:nth-child(6){height:58px}.motif span:nth-child(7){height:38px}
-.motif.in span{transform:scaleY(1);opacity:.9}
-.motif.in span:nth-child(2){transition-delay:.07s}.motif.in span:nth-child(3){transition-delay:.14s}.motif.in span:nth-child(4){transition-delay:.21s}
-.motif.in span:nth-child(5){transition-delay:.28s}.motif.in span:nth-child(6){transition-delay:.35s}.motif.in span:nth-child(7){transition-delay:.42s}
-.motif::before{content:"";position:absolute}
-.motif-wrap{position:relative;padding-top:14px}
-.motif-wrap::before{content:"";display:block;width:min(300px,60vw);height:16px;margin:0 auto;border-radius:8px 3px 8px 3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.85}
+/* floating tilted tag stickers (like the reference: words + sparkles) */
+.tags-strip{position:relative;height:118px;max-width:920px;margin:10px auto -6px}
+.tg{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:14px;background:#ffffffb8;border:1px solid var(--line);box-shadow:0 10px 26px #6d4aff1c;color:var(--text);font-weight:600;font-size:16px;white-space:nowrap;backdrop-filter:blur(6px);opacity:0;transform:rotate(var(--r,0deg));transition:opacity .7s ease;animation:tgf 6s ease-in-out infinite}
+.tg i{font-style:normal;font-size:15px;color:var(--accent)}
+.tg:nth-child(2) i{color:var(--accent2)}.tg:nth-child(3) i{color:#ec4899}.tg:nth-child(4) i{color:#0ea5e9}.tg:nth-child(5) i{color:#8b5cf6}
+.tags-strip.in .tg{opacity:1}
+.tags-strip.in .tg:nth-child(2){transition-delay:.1s}.tags-strip.in .tg:nth-child(3){transition-delay:.2s}.tags-strip.in .tg:nth-child(4){transition-delay:.3s}.tags-strip.in .tg:nth-child(5){transition-delay:.4s}
+.tg:nth-child(2){animation-delay:-1.5s}.tg:nth-child(3){animation-delay:-3s}.tg:nth-child(4){animation-delay:-4.5s}.tg:nth-child(5){animation-delay:-2.2s}
+@keyframes tgf{50%{transform:translateY(-9px) rotate(var(--r,0deg))}}
+.t1{--r:-6deg;top:8px;inset-inline-start:2%}
+.t2{--r:4deg;top:52px;inset-inline-start:22%}
+.t3{--r:-3deg;top:14px;inset-inline-start:46%}
+.t4{--r:6deg;top:56px;inset-inline-start:66%}
+.t5{--r:-5deg;top:6px;inset-inline-end:1%}
+@media(max-width:720px){.tags-strip{height:104px}.tg{font-size:14px;padding:7px 13px}.t4{display:none}.t2{inset-inline-start:10%}.t3{inset-inline-start:48%}.t5{display:none}}
+@media (prefers-reduced-motion:reduce){.tg{animation:none!important;opacity:1!important}}
 .chip span{width:8px;height:18px;border-radius:4px 2px 4px 2px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.motif span{transform:none!important;opacity:.9!important}.hero-wm{animation:none!important}.card.pop,.modal,.mbox{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.hero-wm{animation:none!important}.card.pop,.modal,.mbox{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* logo + graphics */
@@ -297,7 +302,7 @@ label.ib{display:inline-flex;align-items:center}
 
 <section id="clients" hidden=""><div class="cmarq" id="cmarq" data-dyn=""></div></section>
 
-<div class="motif-wrap" aria-hidden="true"><div class="motif"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="tags-strip" aria-hidden="true"><span class="tg t1"><i>✦</i>رؤية إبداعية</span><span class="tg t2"><i>✦</i>بساطة</span><span class="tg t3"><i>✦</i>هوية بصرية</span><span class="tg t4"><i>✦</i>لمسة فنية</span><span class="tg t5"><i>✦</i>من الفكرة للتنفيذ</span></div>
 <section id="services"><div class="wrap">
   <h2>خدماتي</h2>
   <p class="sub">مجموعة خدمات للأفراد والمشاريع والعلامات التجارية.</p>
@@ -312,7 +317,7 @@ label.ib{display:inline-flex;align-items:center}
   </div>
 </div></section>
 
-<div class="motif-wrap" aria-hidden="true"><div class="motif flip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="tags-strip" aria-hidden="true"><span class="tg t1"><i>✦</i>مساحة إبداع</span><span class="tg t2"><i>✦</i>تفاصيل تصنع الفرق</span><span class="tg t3"><i>✦</i>ألوان تحكي قصة</span><span class="tg t4"><i>✦</i>تصميم يلفت</span><span class="tg t5"><i>✦</i>ذوق وهوية</span></div>
 <section id="faq"><div class="wrap">
   <h2>أسئلة شائعة</h2>
   <p class="sub">إجابات سريعة قبل ما نبدأ.</p>
@@ -731,7 +736,7 @@ window.addEventListener('hashchange',route);
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
   renderGrid();renderClients();
   /* scroll reveal */
-  const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .motif');
+  const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .tags-strip');
   if('IntersectionObserver' in window){
     const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.1});
     rvEls.forEach((e,i)=>{e.classList.add('rv');if(e.classList.contains('card'))e.style.transitionDelay=((i%3)*70)+'ms';rvIO.observe(e)});
