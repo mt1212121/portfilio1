@@ -58,10 +58,10 @@ nav ul a:hover{color:var(--text)}
 .meta-label{font-size:11px;font-weight:800;letter-spacing:.9px;color:var(--muted);text-transform:uppercase;white-space:nowrap;padding-inline-end:2px}
 .accts .acc{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:600;box-shadow:0 6px 18px #1e1b4b14}
 .accts .acc svg{width:18px;height:18px;color:var(--accent)}
-/* floating official-logo badges — one shared white tile, random swim, beside the hero */
-.fbadge{position:absolute;z-index:3;width:58px;height:58px;border-radius:16px;background:#ffffff;border:1px solid #e6e2fb;box-shadow:0 12px 26px #6d4aff1e,0 2px 6px #1e1b4b14;display:grid;place-items:center;pointer-events:none;animation:swim 5.4s ease-in-out infinite}
-.fbadge img{width:76%;height:76%;object-fit:contain;display:block}
-.fbadge.left{left:-66px}
+/* floating official-logo badges — bare single-color silhouettes, no container, beside the hero */
+.fbadge{position:absolute;z-index:3;width:68px;height:68px;display:block;pointer-events:none;animation:swim 5.4s ease-in-out infinite}
+.fbadge img{width:100%;height:100%;object-fit:contain;display:block}
+.fbadge.left{left:-74px}
 .fbadge.right{left:calc(100% + 8px)}
 .fb-ps{top:24px}
 .fb-figma{top:176px}
@@ -73,7 +73,7 @@ nav ul a:hover{color:var(--text)}
   50%{translate:var(--dx,0px) var(--dy,-14px);rotate:var(--rot-mid,-4deg);scale:calc(var(--scale,1) * 1.07)}
 }
 @media(prefers-reduced-motion:reduce){.fbadge{animation:none}}
-@media(max-width:1400px){.fbadge{width:44px;height:44px;border-radius:13px;box-shadow:0 8px 18px #6d4aff1c,0 2px 5px #1e1b4b12}.fbadge img{width:78%;height:78%}.fbadge.left{left:-52px}.fbadge.right{left:calc(100% + 6px)}}
+@media(max-width:1400px){.fbadge{width:52px;height:52px}.fbadge.left{left:-58px}.fbadge.right{left:calc(100% + 6px)}}
 @media(max-width:1200px){.fbadge{display:none}}
 .slider{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 26px 54px;opacity:0;transition:opacity .8s}
@@ -450,11 +450,11 @@ label.ib{display:inline-flex;align-items:center}
       <div class="dots" data-dyn=""></div>
     </div>
     </div>
-      <div class="fbadge left fb-ps" role="img" aria-label="Photoshop"><img src="images/badge-ps.png" alt="" aria-hidden="true"></div>
-      <div class="fbadge left fb-figma" role="img" aria-label="Figma"><img src="images/badge-figma.png" alt="" aria-hidden="true"></div>
-      <div class="fbadge right fb-ai" role="img" aria-label="Illustrator"><img src="images/badge-ai.png" alt="" aria-hidden="true"></div>
-      <div class="fbadge right fb-lr" role="img" aria-label="Lightroom"><img src="images/badge-lr.png" alt="" aria-hidden="true"></div>
-      <div class="fbadge right fb-canva" role="img" aria-label="Canva"><img src="images/badge-canva.png" alt="" aria-hidden="true"></div>  </div>
+      <div class="fbadge left fb-ps" role="img" aria-label="Photoshop"><img src="images/badge-ps-mono.png" alt="" aria-hidden="true"></div>
+      <div class="fbadge left fb-figma" role="img" aria-label="Figma"><img src="images/badge-figma-mono.png" alt="" aria-hidden="true"></div>
+      <div class="fbadge right fb-ai" role="img" aria-label="Illustrator"><img src="images/badge-ai-mono.png" alt="" aria-hidden="true"></div>
+      <div class="fbadge right fb-lr" role="img" aria-label="Lightroom"><img src="images/badge-lr-mono.png" alt="" aria-hidden="true"></div>
+      <div class="fbadge right fb-canva" role="img" aria-label="Canva"><img src="images/badge-canva-mono.png" alt="" aria-hidden="true"></div>  </div>
 </div>
 
 <div class="ribbon" aria-hidden="true"><div><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span></div></div>
