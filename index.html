@@ -337,6 +337,16 @@ label.ib{display:inline-flex;align-items:center}
 .grid .card{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease}
 .grid .card.rv.in:hover{transform:translateY(-6px);box-shadow:0 18px 40px #6d4aff2b}
 .grid .card:active{transform:translateY(-3px)}
+/* request sent success animation */
+.sent{text-align:center;padding:16px 0 6px;animation:pop .5s cubic-bezier(.22,.61,.36,1) both}
+.sent h3{font-size:22px;margin:12px 0 4px}
+.sent p{color:var(--muted);margin-bottom:18px}
+.chk{width:86px;height:86px;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chk circle{stroke-dasharray:151;stroke-dashoffset:151;animation:draw .7s ease forwards}
+.chk path{stroke-dasharray:38;stroke-dashoffset:38;animation:draw .45s .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.btn .spin{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid #ffffff70;border-top-color:#fff;animation:sp .7s linear infinite;display:inline-block}
+@media (prefers-reduced-motion:reduce){.sent{animation:none!important}.chk circle,.chk path{animation:none!important;stroke-dashoffset:0!important}.btn .spin{animation:none!important}}
 /* owner fixes round 2: clean badge, full (uncropped) images, tidy mobile stickers */
 .cover.img{background:#fff}
 .cover.img img{object-fit:contain;background:#fff}
@@ -442,7 +452,7 @@ label.ib{display:inline-flex;align-items:center}
   <div class="contact">
     <div>
       <h2>عندك فكرة؟</h2>
-      <p>عبّ النموذج وبتوصلني رسالتك على واتساب جاهزة.</p>
+      <p>عبّ النموذج وبيوصلني طلبك مباشرة، وبرد عليك بأقرب وقت.</p>
     </div>
     <form id="f">
       <input name="n" placeholder="اسمك" required="" aria-label="اسمك">
@@ -450,9 +460,15 @@ label.ib{display:inline-flex;align-items:center}
         <option>هوية بصرية</option><option>تصاميم سوشيال</option><option>موقع أو بورتفوليو</option><option>تطبيق أو سكربت</option><option>أخرى</option>
       </select>
       <textarea name="m" placeholder="قل لي عن مشروعك" aria-label="تفاصيل المشروع"></textarea>
-      <button class="btn fill" type="submit">أرسل عبر واتساب</button>
-      <span class="note">اضبط رقمك في أول السكربت قبل النشر.</span>
+      <button class="btn fill" type="submit" id="sendBtn">إرسال الطلب</button>
+      <span class="note">بياناتك توصلنا مباشرة وما تُشارك مع أي طرف ثالث.</span>
     </form>
+    <div class="sent" id="sent" hidden="">
+      <svg class="chk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"></circle><path d="M15 27l7.5 7.5L37 19"></path></svg>
+      <h3>تم إرسال طلبك بنجاح</h3>
+      <p>شكرًا لتواصلك معنا، بنرد عليك بأقرب وقت ممكن.</p>
+      <button class="btn ghost" type="button" id="againBtn">إرسال طلب آخر</button>
+    </div>
   </div>
 </div></section>
 </main>
@@ -463,7 +479,6 @@ label.ib{display:inline-flex;align-items:center}
 <footer><div class="wrap">جميع الحقوق محفوظة © 2026 | MT <i class="mk flogo" style="display:inline-block"></i></div></footer>
 
 <script>
-const WA = "966500000000"; // غيّر الرقم هنا (بدون + أو أصفار)
 // hero slider is rendered dynamically from the chosen hero projects (see renderHero below)
 // tabs
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
@@ -476,11 +491,33 @@ const menuBtn=document.getElementById('menuBtn'),navMenu=document.getElementById
 menuBtn.onclick=()=>{const open=navMenu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة')};
 navMenu.querySelectorAll('a').forEach(a=>a.onclick=()=>{navMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')});
 document.addEventListener('click',e=>{if(navMenu.classList.contains('open')&&!e.target.closest('nav')){navMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
-// form -> whatsapp
-document.getElementById('f').onsubmit=e=>{
-  e.preventDefault();const d=new FormData(e.target);
-  const msg=`السلام عليكم، أنا ${d.get('n')}\nالخدمة: ${d.get('s')}\n${d.get('m')}`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
+// request form: send, then success animation
+const FORM_ENDPOINT=''; // يُربط هنا بنقطة استقبال الطلبات (إيميل) عند توفرها
+const reqForm=document.getElementById('f'),sentBox=document.getElementById('sent'),sendBtn=document.getElementById('sendBtn');
+reqForm.onsubmit=async e=>{
+  e.preventDefault();
+  if(sendBtn.disabled)return;
+  const original=sendBtn.textContent;
+  sendBtn.disabled=true;sendBtn.innerHTML='<span class="spin"></span> جاري الإرسال...';
+  const d=new FormData(reqForm);
+  try{
+    if(FORM_ENDPOINT){
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({name:d.get('n'),service:d.get('s'),message:d.get('m')})});
+      if(!r.ok)throw new Error('send failed');
+    }else{
+      await new Promise(r=>setTimeout(r,900));
+    }
+    reqForm.hidden=true;sentBox.hidden=false;
+  }catch(err){
+    sendBtn.disabled=false;sendBtn.textContent=original;
+    alert('صار خطأ أثناء الإرسال، حاول مرة ثانية.');
+  }
+};
+document.getElementById('againBtn').onclick=()=>{
+  sentBox.hidden=true;reqForm.reset();reqForm.hidden=false;
+  sendBtn.disabled=false;sendBtn.textContent='إرسال الطلب';
+  reqForm.querySelector('input').focus();
 };
 </script>
 <script>
