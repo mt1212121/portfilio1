@@ -53,20 +53,21 @@ nav ul a:hover{color:var(--text)}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 
 /* ===== hero tools + account chips (owner request) ===== */
-.hero-meta{margin:26px 0 -2px;display:flex;flex-direction:column;gap:14px}
-.meta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-meta{margin:20px 0 -2px;display:flex;flex-direction:column;gap:12px}
+.meta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .meta-label{font-size:11px;font-weight:800;letter-spacing:.9px;color:var(--muted);text-transform:uppercase;white-space:nowrap;padding-inline-end:2px}
-/* floating-icon tool chips — drawn by hand, one accent system */
-.sk{display:inline-flex;flex-direction:column;align-items:center;gap:10px;padding:15px 24px 13px;border-radius:24px;background:var(--panel);border:1.5px solid var(--line);box-shadow:0 10px 26px #1e1b4b1a,0 1px 3px #1e1b4b14;color:var(--text);animation:bob 4.8s ease-in-out infinite;transition:transform .25s ease,box-shadow .25s ease}
-.sk-alt{animation-delay:-2.4s}
-.sk:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 18px 36px #1e1b4b24;border-color:var(--accent)}
-.sk-ic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#8671ff 0%,#6d4aff 45%,#472fe0 100%);box-shadow:0 8px 18px #6d4aff45,inset 0 1.5px 0 #ffffff3d}
-.sk-ic svg{width:32px;height:32px;display:block}
-.sk-label{font-size:13.5px;font-weight:700;letter-spacing:.3px}
-@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
-@media(prefers-reduced-motion:reduce){.sk{animation:none}.sk:hover{transform:none}}
 .accts .acc{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:600;box-shadow:0 6px 18px #1e1b4b14}
 .accts .acc svg{width:18px;height:18px;color:var(--accent)}
+/* floating program badges — drawn by hand, one accent system, as if swimming */
+.fbadge{position:absolute;z-index:3;display:inline-flex;flex-direction:column;align-items:center;gap:9px;padding:12px 17px 11px;border-radius:22px;background:var(--panel);border:1.5px solid var(--line);box-shadow:0 14px 30px #1e1b4b24,0 2px 5px #1e1b4b14;color:var(--text);pointer-events:none}
+.fb-ps{top:12px;left:4%;animation:swim-a 5.4s ease-in-out infinite}
+.fb-ai{top:18%;right:4%;animation:swim-b 6.3s ease-in-out infinite;animation-delay:-2.1s}
+@keyframes swim-a{0%,100%{translate:0 0;rotate:-11deg}50%{translate:10px -13px;rotate:-5deg}}
+@keyframes swim-b{0%,100%{translate:0 0;rotate:11deg}50%{translate:-9px -11px;rotate:5deg}}
+.fbadge-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#8671ff 0%,#6d4aff 45%,#472fe0 100%);box-shadow:0 8px 18px #6d4aff45,inset 0 1.5px 0 #ffffff3d}
+.fbadge-ic svg{width:29px;height:29px;display:block}
+.fbadge-label{font-size:13px;font-weight:700;letter-spacing:.3px}
+@media(prefers-reduced-motion:reduce){.fb-ps,.fb-ai{animation:none}}
 .slider{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 26px 54px;opacity:0;transition:opacity .8s}
 .slide.on{opacity:1}
@@ -430,12 +431,7 @@ label.ib{display:inline-flex;align-items:center}
         <a class="btn fill" href="#contact">ابدأ مشروعك</a>
         <a class="btn ghost" href="#works">شوف أعمالي</a>
       </div>
-      <div class="hero-meta" aria-label="البرامج وحسابات المالك">
-        <div class="meta-row">
-          <span class="meta-label">البرامج</span>
-          <span class="sk"><span class="sk-ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.8 27.5 10.3 16 16.8 4.5 10.3Z"/><path d="M4.5 16.8 16 23.3 27.5 16.8"/><path d="M4.5 23.1 16 29.6 27.5 23.1"/></g></svg></span><span class="sk-label">Photoshop</span></span>
-          <span class="sk sk-alt"><span class="sk-ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 22.5Q16 3.5 26.5 22.5" stroke-width="2.2"/><path d="M5.5 22.5 10 12.2" stroke-width="2.2" stroke-dasharray=".1 4.6"/><path d="M26.5 22.5 22 12.2" stroke-width="2.2" stroke-dasharray=".1 4.6"/><circle cx="10" cy="12.2" r="2" fill="#fff" stroke-width="2"/><circle cx="22" cy="12.2" r="2" fill="#fff" stroke-width="2"/><circle cx="5.5" cy="22.5" r="2.7" fill="#fff" stroke-width="2.2"/><circle cx="26.5" cy="22.5" r="2.7" fill="#fff" stroke-width="2.2"/></g></svg></span><span class="sk-label">Illustrator</span></span>
-        </div>
+      <div class="hero-meta" aria-label="حسابات المالك">
         <div class="meta-row accts">
           <span class="meta-label">حساباتي</span>
           <span class="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#6d4aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="16.8" cy="7.2" r="1.25" fill="#6d4aff"/></svg>Instagram</span>
@@ -446,6 +442,8 @@ label.ib{display:inline-flex;align-items:center}
     <div class="stack"><div class="slider" id="slider" aria-label="أعمال مختارة">
       <div class="dots" data-dyn=""></div>
     </div>
+      <div class="fbadge fb-ps"><span class="fbadge-ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.8 27.5 10.3 16 16.8 4.5 10.3Z"/><path d="M4.5 16.8 16 23.3 27.5 16.8"/><path d="M4.5 23.1 16 29.6 27.5 23.1"/></g></svg></span><span class="fbadge-label">Photoshop</span></div>
+      <div class="fbadge fb-ai"><span class="fbadge-ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 22.5Q16 3.5 26.5 22.5" stroke-width="2.2"/><path d="M5.5 22.5 10 12.2" stroke-width="2.2" stroke-dasharray=".1 4.6"/><path d="M26.5 22.5 22 12.2" stroke-width="2.2" stroke-dasharray=".1 4.6"/><circle cx="10" cy="12.2" r="2" fill="#fff" stroke-width="2"/><circle cx="22" cy="12.2" r="2" fill="#fff" stroke-width="2"/><circle cx="5.5" cy="22.5" r="2.7" fill="#fff" stroke-width="2.2"/><circle cx="26.5" cy="22.5" r="2.7" fill="#fff" stroke-width="2.2"/></g></svg></span><span class="fbadge-label">Illustrator</span></div>
     </div>
   </div>
 </div>
