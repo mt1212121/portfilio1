@@ -467,7 +467,7 @@ label.ib{display:inline-flex;align-items:center}
       </select>
       <textarea name="m" placeholder="قل لي عن مشروعك" aria-label="تفاصيل المشروع"></textarea>
       <button class="btn fill" type="submit" id="sendBtn">إرسال الطلب</button>
-      <span class="note">بياناتك توصلنا مباشرة وما تُشارك مع أي طرف ثالث.</span>
+      <span class="note">بنرد عليك واتساب على رقمك في حال قبول الطلب.</span>
     </form>
     <div class="sent" id="sent" hidden="" role="dialog" aria-modal="true" aria-labelledby="sentTitle">
       <div class="sent-card">
@@ -502,7 +502,7 @@ menuBtn.onclick=()=>{const open=navMenu.classList.toggle('open');menuBtn.setAttr
 navMenu.querySelectorAll('a').forEach(a=>a.onclick=()=>{navMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')});
 document.addEventListener('click',e=>{if(navMenu.classList.contains('open')&&!e.target.closest('nav')){navMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
 // request form: send, then success animation
-const FORM_ENDPOINT=''; // يُربط هنا بنقطة استقبال الطلبات (إيميل) عند توفرها
+const FORM_ENDPOINT='https://formsubmit.co/ajax/mustafrh22@gmail.com'; // استقبال الطلبات على إيميل المالك (يُستبدل بالاسم المستعار العشوائي بعد التفعيل لإخفاء الإيميل من الكود)
 const reqForm=document.getElementById('f'),sentBox=document.getElementById('sent'),sendBtn=document.getElementById('sendBtn');
 reqForm.onsubmit=async e=>{
   e.preventDefault();
@@ -513,7 +513,7 @@ reqForm.onsubmit=async e=>{
   try{
     if(FORM_ENDPOINT){
       const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({name:d.get('n'),phone:d.get('phone'),service:d.get('s'),message:d.get('m')})});
+        body:JSON.stringify({name:d.get('n'),phone:d.get('phone'),service:d.get('s'),message:d.get('m'),_subject:'طلب جديد من موقع MT',_template:'table'})});
       if(!r.ok)throw new Error('send failed');
     }else{
       await new Promise(r=>setTimeout(r,900));
