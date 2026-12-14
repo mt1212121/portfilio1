@@ -51,6 +51,15 @@ nav ul a:hover{color:var(--text)}
 .hero p.lead{color:var(--muted);max-width:560px;margin-top:auto;padding-top:18px;margin-bottom:32px;font-size:clamp(16px,2vw,19px)}
 .hero .cta .btn{padding:14px 32px;font-size:17px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ===== hero tools + account chips (owner request) ===== */
+.hero-meta{margin:22px 0 -2px;display:flex;flex-direction:column;gap:10px}
+.meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meta-label{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--muted);white-space:nowrap}
+.sk{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--text);box-shadow:0 6px 18px #1e1b4b14}
+.sk svg{width:18px;height:18px;color:var(--accent)}
+.accts .acc{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:600;box-shadow:0 6px 18px #1e1b4b14}
+.accts .acc svg{width:18px;height:18px;color:var(--accent)}
 .slider{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 26px 54px;opacity:0;transition:opacity .8s}
 .slide.on{opacity:1}
@@ -413,6 +422,18 @@ label.ib{display:inline-flex;align-items:center}
       <div class="cta">
         <a class="btn fill" href="#contact">ابدأ مشروعك</a>
         <a class="btn ghost" href="#works">شوف أعمالي</a>
+      </div>
+      <div class="hero-meta" aria-label="البرامج وحسابات المالك">
+        <div class="meta-row">
+          <span class="meta-label">البرامج</span>
+          <span class="sk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6L16.9 3.8a1.9 1.9 0 0 1 2.7 0l.6.6a1.9 1.9 0 0 1 0 2.7L8.1 19.2 3.5 20.5Z" fill="#6d4aff" stroke="none"/></svg>Photoshop</span>
+          <span class="sk"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#6d4aff" stroke-linecap="round"><path d="M5 18.5C7.5 7.5 12 5 12 5c0 0 4.5 2.5 7 13.5" stroke-width="1.8"/></g><g fill="#6d4aff"><circle cx="5" cy="18.5" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="19" cy="18.5" r="1.5"/></g></svg>Illustrator</span>
+        </div>
+        <div class="meta-row accts">
+          <span class="meta-label">حساباتي</span>
+          <span class="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#6d4aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="16.8" cy="7.2" r="1.25" fill="#6d4aff"/></svg>Instagram</span>
+          <span class="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#6d4aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.4"/><path d="M8.8 16.2V7.8h2.9a2.25 2.25 0 0 1 0 4.5h-2.9m3.1-4.5h2.5a2.5 2.5 0 0 1 0 5h-2.5"/></g></svg>Behance</span>
+        </div>
       </div>
     </div>
     <div class="stack"><div class="slider" id="slider" aria-label="أعمال مختارة">
