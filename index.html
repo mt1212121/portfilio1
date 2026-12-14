@@ -340,6 +340,11 @@ label.ib{display:inline-flex;align-items:center}
 .grid .card{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease}
 .grid .card.rv.in:hover{transform:translateY(-6px);box-shadow:0 18px 40px #6d4aff2b}
 .grid .card:active{transform:translateY(-3px)}
+/* hero headline in Arabic (brand mark becomes a companion, not the title) */
+.brandline{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);font-weight:600;font-size:14px;margin-bottom:20px;align-self:flex-start}
+.brandline .mk{width:26px;height:26px;color:var(--accent)}
+.hero h1.ar-h{font-size:clamp(38px,5.4vw,62px);line-height:1.35;font-weight:900}
+.hero h1.ar-h i{font-style:normal;color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.menubtn{transition:none!important}}
 </style>
 </head>
@@ -361,9 +366,9 @@ label.ib{display:inline-flex;align-items:center}
   <div class="hero">
     <i class="mk hero-wm" aria-hidden="true"></i>
     <div>
-      <h1>MT</h1>
-      <div class="role">مصمم جرافيك</div>
-      <p class="lead">أصمم هويات بصرية وشعارات وتصاميم سوشيال وبانرات ومطبوعات، وأحول الفكرة لشي تشوفه وتحس فيه، وتترك انطباع ما ينتسى.</p>
+      <div class="brandline"><i class="mk" aria-hidden="true"></i><span>MT · مصمم جرافيك</span></div>
+      <h1 class="ar-h">هويات بصرية<br><i>تترك أثرًا</i> لا يُنسى</h1>
+      <p class="lead">أنا MT، مصمم جرافيك أصمم شعارات وهويات وتصاميم سوشيال وبانرات ومطبوعات، وأحوّل الفكرة لشي تشوفه وتحس فيه.</p>
       <div class="cta">
         <a class="btn fill" href="#contact">ابدأ مشروعك</a>
         <a class="btn ghost" href="#works">شوف أعمالي</a>
@@ -376,7 +381,7 @@ label.ib{display:inline-flex;align-items:center}
   </div>
 </div>
 
-<div class="ribbon" aria-hidden="true"><div><span>هويات بصرية</span><span>مواقع وتطبيقات</span><span>تصاميم سوشيال</span><span>بانرات</span><span>أتمتة وسكربتات</span><span>هويات بصرية</span><span>مواقع وتطبيقات</span><span>تصاميم سوشيال</span><span>بانرات</span><span>أتمتة وسكربتات</span><span>هويات بصرية</span><span>مواقع وتطبيقات</span><span>تصاميم سوشيال</span><span>بانرات</span><span>أتمتة وسكربتات</span><span>هويات بصرية</span><span>مواقع وتطبيقات</span><span>تصاميم سوشيال</span><span>بانرات</span><span>أتمتة وسكربتات</span></div></div>
+<div class="ribbon" aria-hidden="true"><div><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span></div></div>
 <section id="works"><div class="wrap">
   <h2>أعمالي</h2>
   <p class="sub">مختارات من الهويات والمواقع والتصاميم.</p>
