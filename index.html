@@ -381,6 +381,34 @@ if(!GH.owner||!GH.repo){
   if(m){const seg=location.pathname.split('/').filter(Boolean)[0];GH.owner=m[1];GH.repo=(seg&&!/\./.test(seg))?seg:m[1]+'.github.io'}
 }
 const saveGH=()=>{try{localStorage.setItem(LS,JSON.stringify(GH))}catch(e){}};
+/* ---------- بوابة اسم المستخدم وكلمة المرور ---------- */
+const AUTH_USER='mt_admin',AUTH_HASH='f455dd4aeb6020142a8067fd3518ce9999732c69ca6adafb451c37b798a24c6f',AUTH_KEY='mt_admin_auth';
+const isAuthed=()=>{try{return sessionStorage.getItem(AUTH_KEY)==='1'}catch(e){return false}};
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function renderAuth(err){
+  const root=$('#admin'),w=el('div','wrap login'),f=el('div','aform');
+  const us=el('input'),pw=el('input'),go=el('button','btn fill','دخول'),msg=el('div','flash note',err||'');
+  us.autocomplete='username';us.dir='ltr';us.placeholder='اسم المستخدم';us.setAttribute('aria-label','اسم المستخدم');
+  pw.type='password';pw.autocomplete='current-password';pw.dir='ltr';pw.placeholder='كلمة المرور';pw.setAttribute('aria-label','كلمة المرور');
+  go.type='button';
+  const submit=async()=>{
+    const u=us.value.trim().toLowerCase(),p=pw.value;
+    if(!u||!p){msg.textContent='اكتب اسم المستخدم وكلمة المرور.';return}
+    if(!window.crypto||!crypto.subtle){msg.textContent='افتح الموقع من رابط https الرسمي عشان يشتغل التحقق الآمن.';return}
+    go.disabled=true;msg.textContent='جاري التحقق...';
+    try{
+      const h=await sha256(u+':'+p);
+      if(u===AUTH_USER&&h===AUTH_HASH){try{sessionStorage.setItem(AUTH_KEY,'1')}catch(e){}route()}
+      else{go.disabled=false;msg.textContent='اسم المستخدم أو كلمة المرور غير صحيحة.'}
+    }catch(e){go.disabled=false;msg.textContent='صارت مشكلة بالتحقق، حدّث الصفحة وجرّب مرة ثانية.'}
+  };
+  go.onclick=submit;
+  [us,pw].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')submit()}));
+  const hint=el('div','hint');
+  hint.textContent='هذه البوابة تحمي الدخول للوحة التحكم على متصفحك. بعد الدخول أول مرة وربط مفتاح النشر، يكفي اسم المستخدم وكلمة المرور هنا على نفس المتصفح، وزر «خروج» ينهي الجلسة ويمسح الربط.';
+  f.append(el('h2',null,'دخول لوحة التحكم'),field('اسم المستخدم',us),field('كلمة المرور',pw),go,msg,hint);
+  w.append(f);root.replaceChildren(w);us.focus();
+}
 async function api(path,opt){
   opt=opt||{};
   const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+path,{method:opt.method||'GET',body:opt.body,
@@ -442,7 +470,7 @@ function renderAdmin(){
     state.projects.unshift(p);openId=p.id;mark();renderAdmin()};
   saveBtn=el('button','btn fill','حفظ ونشر');saveBtn.type='button';saveBtn.disabled=!dirty;saveBtn.onclick=save;
   const back=el('a','btn ghost','رجوع للموقع');back.href='#works';
-  const lo=el('button','btn ghost','خروج');lo.type='button';lo.onclick=()=>{GH.token='';synced=false;saveGH();$('#adminlink').replaceChildren();location.hash='#works'};
+  const lo=el('button','btn ghost','خروج');lo.type='button';lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   bar.append(el('h2',null,'لوحة التحكم'),nb,saveBtn,back,lo);
   statusEl=el('div','flash note',flash||(dirty?'فيه تعديلات غير محفوظة':''));flash='';
   w.append(bar,statusEl,clientsPanel());
