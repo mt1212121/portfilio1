@@ -41,7 +41,8 @@
    "cover": {
     "id": "3eac5406117880f7b3086863c1950fa6"
    },
-   "g": "c7"
+   "g": "c7",
+   "hero": true
   },
   {
    "id": "s1",
@@ -56,7 +57,8 @@
    "images": [],
    "cover": {
     "id": "78a32741f478d7a475e59dbb472cd52a"
-   }
+   },
+   "hero": true
   },
   {
    "id": "s2",
@@ -70,7 +72,8 @@
    ],
    "g": "c6",
    "images": [],
-   "cover": null
+   "cover": null,
+   "hero": false
   },
   {
    "id": "s3",
@@ -83,7 +86,8 @@
    ],
    "g": "c7",
    "images": [],
-   "cover": null
+   "cover": null,
+   "hero": false
   },
   {
    "id": "s4",
@@ -96,7 +100,8 @@
    ],
    "g": "c5",
    "images": [],
-   "cover": null
+   "cover": null,
+   "hero": false
   },
   {
    "id": "s5",
@@ -109,7 +114,8 @@
    ],
    "g": "c3",
    "images": [],
-   "cover": null
+   "cover": null,
+   "hero": true
   },
   {
    "id": "s6",
@@ -122,7 +128,8 @@
    ],
    "g": "c8",
    "images": [],
-   "cover": null
+   "cover": null,
+   "hero": false
   },
   {
    "id": "s9",
@@ -135,7 +142,8 @@
    ],
    "g": "c7",
    "images": [],
-   "cover": null
+   "cover": null,
+   "hero": false
   }
  ],
  "clients": [

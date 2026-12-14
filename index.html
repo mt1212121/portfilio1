@@ -136,6 +136,20 @@ nav ul a.act::after{content:"";position:absolute;bottom:-4px;inset-inline-start:
 #toTop{position:fixed;bottom:22px;inset-inline-start:22px;z-index:30;width:46px;height:46px;border-radius:16px 6px 16px 6px;border:1px solid var(--line);background:var(--accent);color:#fff;font-size:20px;cursor:pointer;opacity:0;transform:translateY(14px);pointer-events:none;transition:.35s;box-shadow:0 10px 26px #6d4aff40}
 #toTop.show{opacity:1;transform:none;pointer-events:auto}
 #toTop:hover{transform:translateY(-3px)}
+/* ===== balanced grid system: every section on the same grid ===== */
+section{padding:64px 0}
+.hero{grid-template-columns:1fr 1fr}
+#works .grid{grid-auto-rows:1fr}
+.grid .card{height:100%}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.chip{height:100%}
+#faq .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+#faq h2,#faq .sub{grid-column:1/-1}
+#faq details{margin:0}
+.slide .simg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.slide.hasimg::before,.slide.hasimg::after{display:none}
+.slide b{color:#fff;text-shadow:0 2px 14px #0007}
+@media(max-width:720px){#faq .wrap{grid-template-columns:1fr}section{padding:46px 0}}
 /* logo-inspired graphics */
 .hero-wm{position:absolute;width:min(400px,58vw);height:min(400px,58vw);top:-46px;inset-inline-end:-30px;color:var(--accent);opacity:.07;z-index:0;pointer-events:none;animation:wmf 9s ease-in-out infinite}
 @keyframes wmf{50%{transform:translateY(-14px) rotate(2deg)}}
@@ -294,9 +308,6 @@ label.ib{display:inline-flex;align-items:center}
       </div>
     </div>
     <div class="stack"><div class="slider" id="slider" aria-label="أعمال مختارة">
-      <div class="slide c1"><span class="glyph">ج</span><b>جوهر</b><small>هوية بصرية لبراند تصميم</small></div>
-      <div class="slide c3 on"><span class="glyph">E</span><b>English Test</b><small>موقع اختبار تحديد مستوى</small></div>
-      <div class="slide c2"><span class="glyph">ع</span><b>عريكة</b><small>بانر قناة يوتيوب</small></div>
       <div class="dots" data-dyn=""></div>
     </div>
     </div>
@@ -369,13 +380,7 @@ label.ib{display:inline-flex;align-items:center}
 
 <script>
 const WA = "966500000000"; // غيّر الرقم هنا (بدون + أو أصفار)
-// slider
-const slides=[...document.querySelectorAll('.slide')], dots=document.querySelector('.dots');
-let i=0,timer;
-slides.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','شريحة '+(k+1));b.onclick=()=>{show(k);restart()};dots.appendChild(b)});
-function show(k){i=k;slides.forEach((s,j)=>s.classList.toggle('on',j===k));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k))}
-function restart(){clearInterval(timer);timer=setInterval(()=>show((i+1)%slides.length),4500)}
-show(0);restart();
+// hero slider is rendered dynamically from the chosen hero projects (see renderHero below)
 // tabs
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
@@ -425,7 +430,7 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
   })();
 })();
 </script>
-<script type="application/json" id="data">{"projects":[{"id":"s1","title":"جوهر","desc":"شعار وهوية لبراند تصميم بطابع فخم، رمز مرسوم مع wordmark.","cat":"brand","icons":["brand","design"],"g":"c1","images":[],"cover":{"id":"78a32741f478d7a475e59dbb472cd52a"}},{"id":"s2","title":"M4P | Metaphor Products","desc":"براند شخصي يجمع البرمجة والتصميم والكتابة.","cat":"brand","icons":["brand","design","code"],"g":"c6","images":[],"cover":null},{"id":"s3","title":"Game Hub Arena","desc":"إعادة تصميم هوية سيرفر ديسكورد لبطولات الألعاب.","cat":"brand","icons":["brand","social"],"g":"c7","images":[],"cover":null},{"id":"s4","title":"خيال","desc":"عمل براندنج وتسويق لشركة خيال، وفيه شعارات لوحات إعلانية.","cat":"brand","icons":["brand","social"],"g":"c5","images":[],"cover":null},{"id":"s5","title":"English Test","desc":"موقع اختبار تحديد مستوى (A1 إلى C1) مع نتيجة قابلة للمشاركة ولوحة إدارة للأسئلة.","cat":"web","icons":["web","code"],"g":"c3","images":[],"cover":null},{"id":"s6","title":"موقع ثامر الصاوي","desc":"موقع لمدرس قدرات وتحصيلي، دورات أونلاين ومسجلة وتسجيل للطلاب.","cat":"web","icons":["web","design"],"g":"c8","images":[],"cover":null},{"id":"s7","title":"بوت لوقز ديسكورد","desc":"بوت JavaScript يسجل أحداث السيرفر، مستضاف على Railway.","cat":"web","icons":["code"],"g":"c4","images":[],"cover":null},{"id":"s8","title":"بانر قناة عريكة","desc":"بانر يوتيوب بمقاس 1920×1080 مع منطقة آمنة للجوال.","cat":"social","icons":["social","design"],"g":"c2","images":[],"cover":null},{"id":"s9","title":"كراس الخط الديواني","desc":"كراس تعليمي تجاري يعلم المبتدئين الخط الديواني.","cat":"print","icons":["print","design"],"g":"c7","images":[],"cover":null}],"clients":[{"id":"cmxlsn2l1","name":"NOVATECH","logo":{"id":"2816ba2a3a9f7796ee0142ad76102694"}},{"id":"cmxlsnab9","name":"VERTEX","logo":{"id":"01b70ca483a06460ba6b3cd0facd248d"}},{"id":"cmxlsndx7","name":"BLUEPEAK","logo":{"id":"0ecc733f3b5e33840a9335228dfba8f8"}},{"id":"cmxlsny5j","name":"LUMINA","logo":{"id":"1d3afd1e910a78e6bb563331c5f51652"}}]}</script>
+<script type="application/json" id="data">{"projects":[{"id":"s1","title":"جوهر","desc":"شعار وهوية لبراند تصميم بطابع فخم، رمز مرسوم مع wordmark.","cat":"brand","icons":["brand","design"],"g":"c1","images":[],"cover":{"id":"78a32741f478d7a475e59dbb472cd52a"},"hero":true},{"id":"s2","title":"M4P | Metaphor Products","desc":"براند شخصي يجمع البرمجة والتصميم والكتابة.","cat":"brand","icons":["brand","design","code"],"g":"c6","images":[],"cover":null,"hero":false},{"id":"s3","title":"Game Hub Arena","desc":"إعادة تصميم هوية سيرفر ديسكورد لبطولات الألعاب.","cat":"brand","icons":["brand","social"],"g":"c7","images":[],"cover":null,"hero":false},{"id":"s4","title":"خيال","desc":"عمل براندنج وتسويق لشركة خيال، وفيه شعارات لوحات إعلانية.","cat":"brand","icons":["brand","social"],"g":"c5","images":[],"cover":null,"hero":false},{"id":"s5","title":"English Test","desc":"موقع اختبار تحديد مستوى (A1 إلى C1) مع نتيجة قابلة للمشاركة ولوحة إدارة للأسئلة.","cat":"web","icons":["web","code"],"g":"c3","images":[],"cover":null,"hero":true},{"id":"s6","title":"موقع ثامر الصاوي","desc":"موقع لمدرس قدرات وتحصيلي، دورات أونلاين ومسجلة وتسجيل للطلاب.","cat":"web","icons":["web","design"],"g":"c8","images":[],"cover":null,"hero":false},{"id":"s7","title":"بوت لوقز ديسكورد","desc":"بوت JavaScript يسجل أحداث السيرفر، مستضاف على Railway.","cat":"web","icons":["code"],"g":"c4","images":[],"cover":null,"hero":false},{"id":"s8","title":"بانر قناة عريكة","desc":"بانر يوتيوب بمقاس 1920×1080 مع منطقة آمنة للجوال.","cat":"social","icons":["social","design"],"g":"c2","images":[],"cover":null,"hero":false},{"id":"s9","title":"كراس الخط الديواني","desc":"كراس تعليمي تجاري يعلم المبتدئين الخط الديواني.","cat":"print","icons":["print","design"],"g":"c7","images":[],"cover":null,"hero":false}],"clients":[{"id":"cmxlsn2l1","name":"NOVATECH","logo":{"id":"2816ba2a3a9f7796ee0142ad76102694"}},{"id":"cmxlsnab9","name":"VERTEX","logo":{"id":"01b70ca483a06460ba6b3cd0facd248d"}},{"id":"cmxlsndx7","name":"BLUEPEAK","logo":{"id":"0ecc733f3b5e33840a9335228dfba8f8"}},{"id":"cmxlsny5j","name":"LUMINA","logo":{"id":"1d3afd1e910a78e6bb563331c5f51652"}}]}</script>
 <script>
 (()=>{
 const $=(q,r=document)=>r.querySelector(q);
@@ -473,6 +478,31 @@ function card(p){
   return a;
 }
 function renderGrid(){$('#grid').replaceChildren(...state.projects.map(card))}
+/* hero slider from the projects chosen in the admin panel (p.hero) */
+let heroTimer=null;
+function renderHero(){
+  const box=$('#slider');if(!box)return;
+  const dots=box.querySelector('.dots');
+  box.querySelectorAll('.slide').forEach(s=>s.remove());
+  clearInterval(heroTimer);
+  let list=state.projects.filter(p=>p.hero);
+  if(!list.length)list=state.projects.slice(0,3);
+  list=list.slice(0,6);
+  const slides=list.map((p,i)=>{
+    const s=el('div','slide '+(GR.includes(p.g)?p.g:'c1')+(i===0?' on':''));
+    if(p.cover&&okId(p.cover.id)){s.classList.add('hasimg');const im=el('img','simg');im.src=img(p.cover.id);im.alt=p.title||'';im.loading='lazy';s.append(im)}
+    else s.append(el('span','glyph',(p.title||'?')[0]));
+    s.append(el('b',null,p.title||''),el('small',null,CATS[p.cat]||''));
+    s.style.cursor='pointer';s.title='شوف تفاصيل المشروع';
+    s.onclick=()=>openModal(p);
+    box.insertBefore(s,dots);return s;
+  });
+  let cur=0;
+  const show=k=>{cur=k;slides.forEach((s,j)=>s.classList.toggle('on',j===k));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k))};
+  const restart=()=>{clearInterval(heroTimer);if(slides.length>1)heroTimer=setInterval(()=>show((cur+1)%slides.length),4500)};
+  dots.replaceChildren(...slides.map((_,k)=>{const b=el('button');b.setAttribute('aria-label','شريحة '+(k+1));b.onclick=()=>{show(k);restart()};return b}));
+  show(0);restart();
+}
 
 const modal=$('#modal');
 function openModal(p){
@@ -536,7 +566,7 @@ async function sync(){
   GH.branch=GH.branch||rp.default_branch;
   try{
     const t=await api('/contents/data.json?ref='+encodeURIComponent(GH.branch),{raw:true,headers:{Accept:'application/vnd.github.raw+json'}});
-    setState(JSON.parse(t));renderGrid();renderClients();
+    setState(JSON.parse(t));renderGrid();renderClients();renderHero();
   }catch(e){if(e.status!==404)throw e}
   synced=true;
 }
@@ -591,7 +621,7 @@ function renderAdmin(){
   const lo=el('button','btn ghost','خروج');lo.type='button';lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   bar.append(el('h2',null,'لوحة التحكم'),nb,saveBtn,back,lo);
   statusEl=el('div','flash note',flash||(dirty?'فيه تعديلات غير محفوظة':''));flash='';
-  w.append(bar,statusEl,clientsPanel());
+  w.append(bar,statusEl,clientsPanel(),heroPanel());
   state.projects.forEach((p,i)=>w.append(row(p,i)));
   if(!state.projects.length)w.append(el('p','sub','ما فيه مشاريع. اضغط "+ مشروع جديد".'));
   root.replaceChildren(w);
@@ -615,6 +645,20 @@ function renderClients(){
     for(let r=0;r<reps;r++)cl.forEach(c=>{const it=citem(c);if(dup||r>0)it.setAttribute('aria-hidden','true');s.append(it)});return s};
   const t=el('div','ctrack');t.style.setProperty('--d',(cl.length*reps*6)+'s');
   t.append(set(false),set(true));box.append(t);
+}
+function heroPanel(){
+  const r=el('div','arow'),h=el('div','ahead');
+  h.append(el('b',null,'مشاريع الواجهة (الهيرو)'));r.append(h);
+  r.append(el('p','note','اختر المشاريع اللي تظهر بالسلايدر أعلى الموقع. الأفضل من ٣ إلى ٥ مشاريع، وترتيب ظهورها حسب ترتيب المشاريع بالأسفل (غيّره بأزرار الأسهم ↑ ↓ عند كل مشروع). إذا ما اخترت أي مشروع، يظهر أول ٣ مشاريع تلقائيًا.'));
+  const pk=el('div','pick');
+  state.projects.forEach(p=>{
+    const b=el('button','pk',p.title||'بدون عنوان');b.type='button';
+    b.setAttribute('aria-pressed',!!p.hero);
+    b.onclick=()=>{p.hero=!p.hero;b.setAttribute('aria-pressed',p.hero);mark()};
+    pk.append(b);
+  });
+  if(!state.projects.length)pk.append(el('span','note','ما فيه مشاريع بعد.'));
+  r.append(pk);return r;
 }
 function clientsPanel(){
   const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn ghost','+ إضافة شركة');add.type='button';
@@ -766,7 +810,7 @@ async function save(){
 window.addEventListener('hashchange',route);
 (async()=>{
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
-  renderGrid();renderClients();
+  renderGrid();renderClients();renderHero();
   /* scroll reveal */
   const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .tags-strip');
   if('IntersectionObserver' in window){
