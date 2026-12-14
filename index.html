@@ -338,9 +338,14 @@ label.ib{display:inline-flex;align-items:center}
 .grid .card.rv.in:hover{transform:translateY(-6px);box-shadow:0 18px 40px #6d4aff2b}
 .grid .card:active{transform:translateY(-3px)}
 /* request sent success animation */
-.sent{text-align:center;padding:16px 0 6px;animation:pop .5s cubic-bezier(.22,.61,.36,1) both}
-.sent h3{font-size:22px;margin:12px 0 4px}
-.sent p{color:var(--muted);margin-bottom:18px}
+.sent{position:fixed;inset:0;z-index:60;background:#1e1b4bd9;display:grid;place-items:center;padding:18px;overflow:auto}
+.sent[hidden]{display:none}
+.sent-card{background:var(--panel);border-radius:26px;padding:36px 28px 30px;max-width:430px;width:100%;text-align:center;position:relative;box-shadow:0 30px 80px #0006;animation:mup .45s cubic-bezier(.22,.61,.36,1) both}
+.sent-x{position:absolute;top:12px;inset-inline-start:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px;cursor:pointer}
+.sent h3{font-size:23px;margin:14px 0 6px}
+.sent p{color:var(--muted)}
+.sent .warn{background:#fef3c7;color:#92400e;border:1px solid #f59e0b55;border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600;margin:16px 0 20px}
+.sent .btn{width:100%;justify-content:center}
 .chk{width:86px;height:86px;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .chk circle{stroke-dasharray:151;stroke-dashoffset:151;animation:draw .7s ease forwards}
 .chk path{stroke-dasharray:38;stroke-dashoffset:38;animation:draw .45s .6s ease forwards}
@@ -443,7 +448,7 @@ label.ib{display:inline-flex;align-items:center}
 <section id="faq"><div class="wrap">
   <h2>أسئلة شائعة</h2>
   <p class="sub">إجابات سريعة قبل ما نبدأ.</p>
-  <details><summary>كيف أبدأ مشروعي معك؟</summary><p>عبّ نموذج «عندك فكرة؟» تحت وقل لي فكرتك والهدف منها، وأرد عليك على إيميلك بخطة وسعر.</p></details>
+  <details><summary>كيف أبدأ مشروعي معك؟</summary><p>عبّ نموذج «عندك فكرة؟» تحت وقل لي فكرتك والهدف منها، وبتواصل معك واتساب على الرقم اللي كتبته بخطة وسعر.</p></details>
   <details><summary>كيف تمشي مراحل العمل؟</summary><p>نبدأ بفهم المطلوب والجمهور، بعدها أقدم لك المفهوم الأولي، وبعد ما تعتمده أنفذ وأسلم الملفات النهائية.</p></details>
   <details><summary>كيف الدفع؟</summary><p>اكتب هنا نظام الدفع اللي تبيه، مثلاً دفعة مقدمة ودفعة عند التسليم.</p></details>
 </div></section>
@@ -456,7 +461,7 @@ label.ib{display:inline-flex;align-items:center}
     </div>
     <form id="f">
       <input name="n" placeholder="اسمك" required="" aria-label="اسمك">
-      <input name="email" type="email" placeholder="إيميلك عشان نرد عليك" required="" aria-label="إيميلك" dir="rtl">
+      <input name="phone" type="tel" inputmode="tel" placeholder="رقم جوالك (واتساب) — عشان نتواصل معك" required="" aria-label="رقم جوالك">
       <select name="s" aria-label="الخدمة المطلوبة">
         <option>هوية بصرية</option><option>تصاميم سوشيال</option><option>موقع أو بورتفوليو</option><option>تطبيق أو سكربت</option><option>أخرى</option>
       </select>
@@ -464,11 +469,15 @@ label.ib{display:inline-flex;align-items:center}
       <button class="btn fill" type="submit" id="sendBtn">إرسال الطلب</button>
       <span class="note">بياناتك توصلنا مباشرة وما تُشارك مع أي طرف ثالث.</span>
     </form>
-    <div class="sent" id="sent" hidden="">
-      <svg class="chk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"></circle><path d="M15 27l7.5 7.5L37 19"></path></svg>
-      <h3>تم إرسال طلبك بنجاح</h3>
-      <p>شكرًا لتواصلك معنا، بنرد عليك بأقرب وقت ممكن.</p>
-      <button class="btn ghost" type="button" id="againBtn">إرسال طلب آخر</button>
+    <div class="sent" id="sent" hidden="" role="dialog" aria-modal="true" aria-labelledby="sentTitle">
+      <div class="sent-card">
+        <button class="sent-x" type="button" id="sentX" aria-label="إغلاق">✕</button>
+        <svg class="chk" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"></circle><path d="M15 27l7.5 7.5L37 19"></path></svg>
+        <h3 id="sentTitle">تم إرسال طلبك بنجاح</h3>
+        <p>وصلنا طلبك وبنراجعه، وإذا ناسبنا بنتواصل معك واتساب على رقمك قريبًا.</p>
+        <div class="warn">تنبيه: لا تكرر إرسال الطلب — طلبك وصل، والإرسال المتكرر ما يسرّع الرد.</div>
+        <button class="btn fill" type="button" id="backBtn">رجوع للموقع</button>
+      </div>
     </div>
   </div>
 </div></section>
@@ -504,22 +513,23 @@ reqForm.onsubmit=async e=>{
   try{
     if(FORM_ENDPOINT){
       const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({name:d.get('n'),email:d.get('email'),service:d.get('s'),message:d.get('m')})});
+        body:JSON.stringify({name:d.get('n'),phone:d.get('phone'),service:d.get('s'),message:d.get('m')})});
       if(!r.ok)throw new Error('send failed');
     }else{
       await new Promise(r=>setTimeout(r,900));
     }
-    reqForm.hidden=true;sentBox.hidden=false;
+    sentBox.hidden=false;document.body.style.overflow='hidden';
+    reqForm.reset();sendBtn.disabled=false;sendBtn.textContent='إرسال الطلب';
   }catch(err){
     sendBtn.disabled=false;sendBtn.textContent=original;
     alert('صار خطأ أثناء الإرسال، حاول مرة ثانية.');
   }
 };
-document.getElementById('againBtn').onclick=()=>{
-  sentBox.hidden=true;reqForm.reset();reqForm.hidden=false;
-  sendBtn.disabled=false;sendBtn.textContent='إرسال الطلب';
-  reqForm.querySelector('input').focus();
-};
+function closeSent(){sentBox.hidden=true;document.body.style.overflow=''}
+document.getElementById('backBtn').onclick=()=>{closeSent();scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('sentX').onclick=closeSent;
+sentBox.addEventListener('click',e=>{if(e.target===sentBox)closeSent()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sentBox.hidden)closeSent()});
 </script>
 <script>
 /* image fade-in, back-to-top, active nav, interactive dot background */
