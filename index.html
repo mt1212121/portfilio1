@@ -426,7 +426,6 @@ async function sync(){
   }catch(e){if(e.status!==404)throw e}
   synced=true;
 }
-function addAdminLink(){const a=el('a','btn ghost','لوحة التحكم');a.href='#admin';$('#adminlink').replaceChildren(a)}
 function renderLogin(err){
   const root=$('#admin'),w=el('div','wrap login'),f=el('div','aform');
   const tk=el('input'),rp=el('input'),go=el('button','btn fill','دخول'),msg=el('div','flash note',err||'');
@@ -437,7 +436,7 @@ function renderLogin(err){
     const pr=rp.value.trim().split('/'),t=tk.value.trim();
     if(!t||pr.length!==2||!pr[0]||!pr[1]){msg.textContent='اكتب التوكن واسم المستودع بصيغة اسم-الحساب/اسم-المستودع.';return}
     GH.token=t;GH.owner=pr[0];GH.repo=pr[1];GH.branch='';synced=false;go.disabled=true;msg.textContent='جاري التحقق...';
-    try{await sync();saveGH();addAdminLink();renderAdmin()}
+    try{await sync();saveGH();renderAdmin()}
     catch(e){GH.token='';go.disabled=false;msg.textContent='تعذر الدخول: '+e.message}
   };
   const hint=el('div','hint');
@@ -650,7 +649,6 @@ window.addEventListener('hashchange',route);
 (async()=>{
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
   renderGrid();renderClients();
-  if(GH.token)addAdminLink();
   route();
 })();
 })();
