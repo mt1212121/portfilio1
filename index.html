@@ -460,12 +460,12 @@ label.ib{display:inline-flex;align-items:center}
       <p>عبّ النموذج وبيوصلني طلبك مباشرة، وبرد عليك بأقرب وقت.</p>
     </div>
     <form id="f">
-      <input name="n" placeholder="اسمك" required="" aria-label="اسمك">
+      <input name="name" placeholder="اسمك" required="" aria-label="اسمك">
       <input name="phone" type="tel" inputmode="tel" placeholder="رقم جوالك (واتساب) — عشان نتواصل معك" required="" aria-label="رقم جوالك">
-      <select name="s" aria-label="الخدمة المطلوبة">
+      <select name="service" aria-label="الخدمة المطلوبة">
         <option>هوية بصرية</option><option>تصاميم سوشيال</option><option>موقع أو بورتفوليو</option><option>تطبيق أو سكربت</option><option>أخرى</option>
       </select>
-      <textarea name="m" placeholder="قل لي عن مشروعك" aria-label="تفاصيل المشروع"></textarea>
+      <textarea name="message" placeholder="قل لي عن مشروعك" aria-label="تفاصيل المشروع"></textarea>
       <button class="btn fill" type="submit" id="sendBtn">إرسال الطلب</button>
       <span class="note">بنرد عليك واتساب على رقمك في حال قبول الطلب.</span>
     </form>
@@ -502,28 +502,25 @@ menuBtn.onclick=()=>{const open=navMenu.classList.toggle('open');menuBtn.setAttr
 navMenu.querySelectorAll('a').forEach(a=>a.onclick=()=>{navMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')});
 document.addEventListener('click',e=>{if(navMenu.classList.contains('open')&&!e.target.closest('nav')){navMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
 // request form: send, then success animation
-const FORM_ENDPOINT='https://formsubmit.co/ajax/mustafrh22@gmail.com'; // استقبال الطلبات على إيميل المالك (يُستبدل بالاسم المستعار العشوائي بعد التفعيل لإخفاء الإيميل من الكود)
+const FORM_ENDPOINT='https://formsubmit.co/mustafrh22@gmail.com'; // استقبال الطلبات على إيميل المالك (يُستبدل بالاسم المستعار العشوائي بعد التفعيل لإخفاء الإيميل من الكود)
 const reqForm=document.getElementById('f'),sentBox=document.getElementById('sent'),sendBtn=document.getElementById('sendBtn');
-reqForm.onsubmit=async e=>{
+// deliver natively through a hidden iframe: instant, no page leave, no waiting on the service reply
+const fsFrame=document.createElement('iframe');
+fsFrame.name='fsTarget';fsFrame.hidden=true;fsFrame.setAttribute('aria-hidden','true');
+document.body.appendChild(fsFrame);
+reqForm.action=FORM_ENDPOINT;reqForm.method='POST';reqForm.target='fsTarget';
+[['_subject','طلب جديد من موقع MT'],['_template','table'],['_captcha','false'],['_honey','']].forEach(([k,v])=>{
+  const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;reqForm.appendChild(i);
+});
+reqForm.onsubmit=e=>{
   e.preventDefault();
   if(sendBtn.disabled)return;
-  const original=sendBtn.textContent;
   sendBtn.disabled=true;sendBtn.innerHTML='<span class="spin"></span> جاري الإرسال...';
-  const d=new FormData(reqForm);
-  try{
-    if(FORM_ENDPOINT){
-      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({name:d.get('n'),phone:d.get('phone'),service:d.get('s'),message:d.get('m'),_subject:'طلب جديد من موقع MT',_template:'table'})});
-      if(!r.ok)throw new Error('send failed');
-    }else{
-      await new Promise(r=>setTimeout(r,900));
-    }
+  try{reqForm.submit()}catch(err){}
+  setTimeout(()=>{
     sentBox.hidden=false;document.body.style.overflow='hidden';
     reqForm.reset();sendBtn.disabled=false;sendBtn.textContent='إرسال الطلب';
-  }catch(err){
-    sendBtn.disabled=false;sendBtn.textContent=original;
-    alert('صار خطأ أثناء الإرسال، حاول مرة ثانية.');
-  }
+  },900);
 };
 function closeSent(){sentBox.hidden=true;document.body.style.overflow=''}
 document.getElementById('backBtn').onclick=()=>{closeSent();scrollTo({top:0,behavior:'smooth'})};
