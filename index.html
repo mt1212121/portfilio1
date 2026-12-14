@@ -153,10 +153,9 @@ nav ul a.act::after{content:"";position:absolute;bottom:-4px;inset-inline-start:
 .tg .dots{display:inline-flex;gap:4px}
 .tg .dots b{width:11px;height:11px;border-radius:50%;background:var(--accent)}
 .tg .dots b:nth-child(2){background:#ec4899}.tg .dots b:nth-child(3){background:#0ea5e9}.tg .dots b:nth-child(4){background:#f59e0b}
-/* custom unified SVG icons (one stroke style, brand colours) */
-.tg .ic{width:21px;height:21px;flex:none;color:var(--accent);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tg.ico .ic{width:29px;height:29px}
-.tg:nth-child(2) .ic{color:var(--accent2)}.tg:nth-child(3) .ic{color:#ec4899}.tg:nth-child(4) .ic{color:#0ea5e9}.tg:nth-child(5) .ic{color:#8b5cf6}
+/* custom unified SVG icons: one fixed colour, solid silhouette style */
+.tg .ic{width:22px;height:22px;flex:none;color:var(--accent);fill:currentColor;stroke:none}
+.tg.ico .ic{width:30px;height:30px}
 @media(max-width:720px){.tags-strip{height:104px}.tg{font-size:14px;padding:7px 13px}.t4{display:none}.t2{inset-inline-start:10%}.t3{inset-inline-start:48%}.t5{display:none}.tg.ico{width:46px;height:46px;font-size:20px}}
 @media (prefers-reduced-motion:reduce){.tg{animation:none!important;opacity:1!important}}
 .chip span{width:8px;height:18px;border-radius:4px 2px 4px 2px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
@@ -310,7 +309,7 @@ label.ib{display:inline-flex;align-items:center}
 
 <section id="clients" hidden=""><div class="cmarq" id="cmarq" data-dyn=""></div></section>
 
-<div class="tags-strip" aria-hidden="true"><span class="tg ico t1"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.9 2-2 0-.6-.2-1-.6-1.4-.4-.4-.6-.8-.6-1.3 0-1 .9-1.8 2-1.8h2.2a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.6" cy="10.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.4" cy="10.4" r="1.1" fill="currentColor" stroke="none"/></svg></span><span class="tg t2"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1.2-4.2L16.6 4.4a2.15 2.15 0 0 1 3 3L8.2 18.8 4 20Z"/><path d="M14.5 6.5l3 3"/></svg>تصميم بهوية</span><span class="tg t3"><span class="dots"><b></b><b></b><b></b><b></b></span>ألوان تحكي</span><span class="tg ico t4"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h16L4 4v16Z"/><path d="M4 13.5L10.5 20"/></svg></span><span class="tg t5"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 3.3 11c-.6.5-1 1.1-1.1 2h-4.4c-.1-.9-.5-1.5-1.1-2A6 6 0 0 1 12 3Z"/><path d="M9.5 19h5M10.5 21.5h3"/></svg>فكرة وتنفيذ</span></div>
+<div class="tags-strip" aria-hidden="true"><span class="tg ico t1"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2.1-.95 2.1-2.1 0-.55-.2-1.05-.55-1.45-.3-.35-.48-.8-.48-1.28 0-.95.77-1.72 1.72-1.72h2.9a3.9 3.9 0 0 0 3.9-3.9C21.6 6.1 17.3 2.8 12 2.8ZM7.7 9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3-3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3 3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/></svg></span><span class="tg t2"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.6L16.9 3.8a1.9 1.9 0 0 1 2.7 0l.6.6a1.9 1.9 0 0 1 0 2.7L8.1 19.2 3.5 20.5Z"/></svg>تصميم بهوية</span><span class="tg t3"><span class="dots"><b></b><b></b><b></b><b></b></span>ألوان تحكي</span><span class="tg ico t4"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3.5 20.5v-17l17 17h-17Zm4.2-6.8v2.6h2.6L7.7 13.7Z"/></svg></span><span class="tg t5"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 1 3.6 11.9c-.7.53-1.1 1.2-1.2 2.1H9.6c-.1-.9-.5-1.57-1.2-2.1A6.5 6.5 0 0 1 12 2.5ZM9.2 18.6h5.6v1a2.4 2.4 0 0 1-2.4 2.4h-.8a2.4 2.4 0 0 1-2.4-2.4v-1Z"/></svg>فكرة وتنفيذ</span></div>
 <section id="services"><div class="wrap">
   <h2>خدماتي</h2>
   <p class="sub">مجموعة خدمات للأفراد والمشاريع والعلامات التجارية.</p>
@@ -325,7 +324,7 @@ label.ib{display:inline-flex;align-items:center}
   </div>
 </div></section>
 
-<div class="tags-strip" aria-hidden="true"><span class="tg t1"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l5.5 14.5L12 14l-5.5 3.5L12 3Z"/><circle cx="12" cy="10.5" r="1.5"/><path d="M12 14v4"/></svg>لمسة فنية</span><span class="tg ico t2"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="tg t3"><span class="dots"><b></b><b></b><b></b><b></b></span>ذوق بالألوان</span><span class="tg ico t4"><svg class="ic" viewBox="0 0 24 24"><path d="M11 4l1.6 4.4L17 10l-4.4 1.6L11 16l-1.6-4.4L5 10l4.4-1.6L11 4Z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/></svg></span><span class="tg t5"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9 4.8-9 4.8-9-4.8L12 3Z"/><path d="M3.6 12.7L12 17l8.4-4.3M3.6 16.7L12 21l8.4-4.3"/></svg>تركيب وهوية</span></div>
+<div class="tags-strip" aria-hidden="true"><span class="tg t1"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5l6.2 16.7L12 15.8l-6.2 3.4L12 2.5Zm0 6.6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>لمسة فنية</span><span class="tg ico t2"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 3.2a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6Zm0 3a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/></svg></span><span class="tg t3"><span class="dots"><b></b><b></b><b></b><b></b></span>ذوق بالألوان</span><span class="tg ico t4"><svg class="ic" viewBox="0 0 24 24"><path d="M10.5 3l1.8 5.2 5.2 1.8-5.2 1.8L10.5 17l-1.8-5.2L3.5 10l5.2-1.8L10.5 3Z"/><path d="M18.8 14.5l.95 2.55 2.55.95-2.55.95-.95 2.55-.95-2.55-2.55-.95 2.55-.95.95-2.55Z"/></svg></span><span class="tg t5"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9.5 5L12 13 2.5 8 12 3Z"/><path d="M12 16.1l7.1-3.7 2 1.05L12 18.3l-9.1-4.85 2-1.05L12 16.1Z"/><path d="M12 19.9l7.1-3.7 2 1.05L12 22.1l-9.1-4.85 2-1.05L12 19.9Z"/></svg>تركيب وهوية</span></div>
 <section id="faq"><div class="wrap">
   <h2>أسئلة شائعة</h2>
   <p class="sub">إجابات سريعة قبل ما نبدأ.</p>
