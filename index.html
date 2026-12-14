@@ -60,19 +60,19 @@ nav ul a:hover{color:var(--text)}
 .accts .acc svg{width:18px;height:18px;color:var(--accent)}
 /* floating program badges — same icons as the reference image, unified style, random swim */
 .fbadge{position:absolute;z-index:3;width:58px;height:58px;border-radius:50%;background:linear-gradient(150deg,#8671ff 0%,#6d4aff 45%,#472fe0 100%);box-shadow:0 10px 22px #6d4aff4a,inset 0 1.5px 0 #ffffff40;color:#fff;pointer-events:none;display:grid;place-items:center;animation:swim 5.4s ease-in-out infinite}
-.fbadge.left{left:-118px}
-.fbadge.right{left:calc(50% + 16px)}
-.fb-ps{top:22%}
-.fb-id{top:58%}
-.fb-ai{top:5%}
-.fb-lr{top:32%}
+.fbadge.left{left:-128px}
+.fbadge.right{left:calc(50% + 14px)}
+.fb-ps{top:20px}
+.fb-id{top:188px}
+.fb-ai{top:34px}
+.fb-lr{top:292px}
 .fbadge svg{width:31px;height:31px;display:block}
 @keyframes swim{
   0%,100%{translate:0 0;rotate:var(--rot,-10deg);scale:var(--scale,1)}
   50%{translate:var(--dx,0px) var(--dy,-13px);rotate:var(--rot-mid,-4deg);scale:calc(var(--scale,1) * 1.06)}
 }
 @media(prefers-reduced-motion:reduce){.fbadge{animation:none}}
-@media(max-width:1440px){.fbadge.left{left:-52px}.fbadge.right{left:calc(50% + 10px)}}
+@media(max-width:1400px){.fbadge.left{left:-54px}.fbadge.right{left:calc(50% + 8px)}}
 @media(max-width:1200px){.fbadge{display:none}}
 .slider{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 26px 54px;opacity:0;transition:opacity .8s}
@@ -206,7 +206,7 @@ section{padding:64px 0}
 .logo:hover .mk{background:var(--accent)}
 .hero{position:relative}
 .deco{position:absolute;inset:0;pointer-events:none;z-index:0}
-.hero>div:not(.deco){position:relative;z-index:1}
+.hero>div:not(.deco):not(.fbadge){position:relative;z-index:1}
 .hero>div:first-child{align-self:stretch;display:flex;flex-direction:column;padding:6px 0}
 .leaf{position:absolute;border-radius:120px 8px 120px 8px;opacity:.9}
 .l1{width:150px;height:70px;background:var(--accent);top:20px;inset-inline-start:42%;transform:rotate(-12deg)}
