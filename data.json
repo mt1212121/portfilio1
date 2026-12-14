@@ -40,7 +40,8 @@
    "cover": {
     "id": "41337037c01b2385bb128f0740f2a30d"
    },
-   "g": "c6"
+   "g": "c6",
+   "hero": true
   },
   {
    "id": "f2",
@@ -204,7 +205,7 @@
    "cover": {
     "id": "5bd5b28bbb62ac8bf86079654ae321eb"
    },
-   "hero": false
+   "hero": true
   }
  ],
  "clients": [
