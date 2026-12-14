@@ -442,7 +442,7 @@ function renderLogin(err){
   };
   const hint=el('div','hint');
   hint.innerHTML='طريقة إنشاء التوكن: افتح github.com/settings/personal-access-tokens/new ، اختر <b>Only select repositories</b> وحدد مستودع الموقع، ومن <b>Permissions ← Repository permissions</b> خل <b>Contents</b> على <b>Read and write</b> ثم اضغط Generate token وانسخه هنا. التوكن يُحفظ في هذا المتصفح فقط.';
-  f.append(el('h2',null,'دخول لوحة التحكم'),field('التوكن (Token)',tk),field('المستودع',rp),go,msg,hint);
+  f.append(el('h2',null,'ربط النشر بحساب GitHub (مرة واحدة)'),field('التوكن (Token)',tk),field('المستودع',rp),go,msg,hint);
   w.append(f);root.replaceChildren(w);
 }
 /* ---------- admin ---------- */
@@ -452,7 +452,8 @@ async function route(){
   const on=location.hash==='#admin';
   $('#admin').hidden=!on;$('main').hidden=on;$('footer').hidden=on;
   if(!on)return;
-  if(!GH.token){renderLogin();return}
+  if(!isAuthed()){renderAuth();return}
+  if(!GH.token){renderLogin('تم التحقق من كلمة المرور ✅ باقي خطوة لمرة واحدة لربط النشر (التوكن بالأسفل) — بعدها يكفي اسم المستخدم وكلمة المرور على هذا المتصفح.');return}
   if(!synced){
     $('#admin').replaceChildren(el('div','wrap',''),);
     $('#admin .wrap').append(el('p','sub','جاري تحميل البيانات...'));
