@@ -332,6 +332,14 @@ label.ib{display:inline-flex;align-items:center}
   nav .btn.fill{padding:9px 16px;font-size:14px}
   .chips{grid-template-columns:1fr}
 }
+/* FAQ: one centred column - every box the same length, perfect on mobile too */
+#faq .wrap{display:block;max-width:880px}
+#faq details{margin:0 0 12px;height:auto}
+#faq summary{min-height:30px;align-items:center}
+/* project card lift restored (reveal transition was overriding hover) */
+.grid .card{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease}
+.grid .card.rv.in:hover{transform:translateY(-6px);box-shadow:0 18px 40px #6d4aff2b}
+.grid .card:active{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){.menubtn{transition:none!important}}
 </style>
 </head>
@@ -873,7 +881,8 @@ window.addEventListener('hashchange',route);
   /* scroll reveal */
   const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .tags-strip');
   if('IntersectionObserver' in window){
-    const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.1});
+    const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target);
+      if(e.target.classList.contains('card'))setTimeout(()=>{e.target.classList.remove('rv','in');e.target.style.transitionDelay=''},850)}}),{threshold:.1});
     rvEls.forEach((e,i)=>{e.classList.add('rv');if(e.classList.contains('card'))e.style.transitionDelay=((i%3)*70)+'ms';rvIO.observe(e)});
   }
   route();
