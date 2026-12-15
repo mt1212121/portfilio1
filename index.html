@@ -59,8 +59,9 @@ nav ul a:hover{color:var(--text)}
 .hero-meta{margin:20px 0 -2px;display:flex;flex-direction:column;gap:12px}
 .meta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .meta-label{font-size:11px;font-weight:800;letter-spacing:.9px;color:var(--muted);text-transform:uppercase;white-space:nowrap;padding-inline-end:2px}
-.accts .acc{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:600;box-shadow:0 6px 18px #1e1b4b14}
-.accts .acc svg{width:18px;height:18px;color:var(--accent)}
+.accts .acc{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--text);box-shadow:0 6px 18px #1e1b4b14}
+.accts .acc svg{width:19px;height:19px;color:var(--accent)}
+.accts .acc img{height:15px;width:auto;display:block}
 .slider{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 26px 54px;opacity:0;transition:opacity .8s}
 .slide.on{opacity:1}
@@ -337,8 +338,9 @@ label.ib{display:inline-flex;align-items:center}
   .hero .cta .btn{padding:11px 8px;font-size:14px}
   .hero-meta{margin:12px 0 -2px;gap:8px}
   .meta-row{gap:9px}
-  .accts .acc{padding:6px 11px;font-size:12px;gap:6px}
-  .accts .acc svg{width:16px;height:16px}
+  .accts .acc{width:34px;height:34px;padding:0}
+  .accts .acc svg{width:17px;height:17px}
+  .accts .acc img{height:13px}
   .slide b,.slide.hasimg b{font-size:22px}
   .slide{padding:20px 20px 48px}
   section{padding:36px 0}
@@ -444,8 +446,8 @@ label.ib{display:inline-flex;align-items:center}
       <div class="hero-meta" aria-label="حسابات المالك">
         <div class="meta-row accts">
           <span class="meta-label">حساباتي</span>
-          <span class="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#6d4aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="16.8" cy="7.2" r="1.25" fill="#6d4aff"/></svg>Instagram</span>
-          <span class="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#6d4aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2.4"/><path d="M8.8 16.2V7.8h2.9a2.25 2.25 0 0 1 0 4.5h-2.9m3.1-4.5h2.5a2.5 2.5 0 0 1 0 5h-2.5"/></g></svg>Behance</span>
+          <span class="acc" role="img" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#6d4aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="16.8" cy="7.2" r="1.25" fill="#6d4aff"/></svg></span>
+          <span class="acc" role="img" aria-label="Behance" title="Behance"><img src="images/behance.png" alt="" width="192" height="120" loading="lazy" decoding="async"></span>
         </div>
       </div>
     </div>
