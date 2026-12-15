@@ -20,19 +20,26 @@
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 html{color-scheme:light}
-/* ===== NIGHT SYSTEM — warm charcoal · ivory · wine · cool horizon ===== */
-html[data-theme="dark"] .btn.ghost{border-color:var(--pop)}
-html[data-theme="dark"] .brandline .mk,html[data-theme="dark"] .logo .mk{background:var(--pop)}
-html[data-theme="dark"] .hero-wm{color:var(--pop);opacity:.1}
+/* ===== THREE MODES =====
+   1) no attribute override  -> day: the purple identity
+   2) [data-theme="wine"]    -> the owner's preview, exactly
+   3) [data-theme="dark"]    -> night system (warm charcoal / ivory / wine / cool horizon) */
+html[data-theme="wine"]{
+  --bg:#F7F2E0; --panel:#FFFCF1; --panel2:#EFE7D1; --text:#222223; --muted:#5F5B52;
+  --accent:#5B0015; --accent2:#222223; --line:#E3DAC2; --btn-text:#F7F2E0; --pop:#80AEE8;
+  color-scheme:light;
+}
 html[data-theme="dark"]{
-  --bg:#171613; --panel:#1F1E1A; --panel2:#2A2823; --text:#F7F2E0; --muted:#B4AC9C;
-  --accent:#A62A45; --accent2:#80AEE8; --line:#3A362F; --btn-text:#F7F2E0; --pop:#80AEE8;
+  --bg:#14130F; --panel:#1C1B16; --panel2:#26241D; --text:#F7F2E0; --muted:#B4AC9C;
+  --accent:#B0324C; --accent2:#80AEE8; --line:#332F27; --btn-text:#F7F2E0; --pop:#80AEE8;
   color-scheme:dark;
 }
 .nav-end{display:flex;align-items:center;gap:10px}
 .tbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:19px;cursor:pointer;line-height:1;display:inline-grid;place-items:center}
 .tbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tbtn .moon{display:none}
+.tbtn .drop,.tbtn .moon{display:none}
+html[data-theme="wine"] .tbtn .sun{display:none}
+html[data-theme="wine"] .tbtn .drop{display:block}
 html[data-theme="dark"] .tbtn .sun{display:none}
 html[data-theme="dark"] .tbtn .moon{display:block}
 .tbtn:hover{border-color:var(--accent)}
@@ -64,7 +71,6 @@ nav ul a:hover{color:var(--text)}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;padding:36px 0 50px}
 .hero h1{font-size:clamp(64px,13vw,132px);line-height:1;font-weight:700}
 .hero h1 i{font-style:normal;color:var(--btn-text);background:var(--accent);padding:0 .14em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-html[data-theme="dark"] .hero h1 i,html[data-theme="dark"] .hero h1.ar-h i{color:#171613;background:var(--pop)}
 .hero .role{margin:14px 0 10px;font-size:clamp(22px,3.6vw,32px);color:var(--accent2);font-weight:600}
 .hero p.lead{color:var(--muted);max-width:560px;margin-top:auto;padding-top:18px;margin-bottom:32px;font-size:clamp(16px,2vw,19px)}
 .hero .cta .btn{padding:14px 32px;font-size:17px}
@@ -74,9 +80,9 @@ html[data-theme="dark"] .hero h1 i,html[data-theme="dark"] .hero h1.ar-h i{color
 .hero-meta{margin:20px 0 -2px;display:flex;flex-direction:column;gap:12px}
 .meta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .meta-label{font-size:11px;font-weight:800;letter-spacing:.9px;color:var(--muted);text-transform:uppercase;white-space:nowrap;padding-inline-end:2px}
-.accts .acc{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--text);box-shadow:0 6px 18px #1e1b4b14}
-.accts .acc svg{width:19px;height:19px;color:var(--accent)}
-.accts .acc img{height:15px;width:auto;display:block}
+.accts .acc{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--accent);box-shadow:0 6px 18px #1e1b4b14}
+.accts .acc svg{width:19px;height:19px;color:currentColor}
+.accts .acc .bico{display:block;width:25px;height:15.5px;background:currentColor;-webkit-mask:url(images/behance.png) center/contain no-repeat;mask:url(images/behance.png) center/contain no-repeat}
 .slider{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 26px 54px;opacity:0;transition:opacity .8s}
 .slide.on{opacity:1}
@@ -355,7 +361,7 @@ label.ib{display:inline-flex;align-items:center}
   .meta-row{gap:9px}
   .accts .acc{width:34px;height:34px;padding:0}
   .accts .acc svg{width:17px;height:17px}
-  .accts .acc img{height:13px}
+  .accts .acc .bico{width:22px;height:13.5px}
   .slide b,.slide.hasimg b{font-size:22px}
   .slide{padding:20px 20px 48px}
   section{padding:36px 0}
@@ -431,24 +437,56 @@ label.ib{display:inline-flex;align-items:center}
 .hero h1.ar-h{font-size:clamp(38px,5.4vw,62px);line-height:1.35;font-weight:900}
 .hero h1.ar-h i{font-style:normal;color:var(--btn-text);background:var(--accent);padding:0 .14em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (prefers-reduced-motion:reduce){.menubtn{transition:none!important}}
+
+/* ===== MODE OVERRIDES ===== */
+html[data-theme="wine"] .hero h1 i,html[data-theme="wine"] .hero h1.ar-h i{color:#222223;background:var(--pop)}
+html[data-theme="wine"] .btn.ghost{border-color:#222223}
+html[data-theme="wine"] .accts .acc{color:#222223}
+html[data-theme="wine"] footer{background:#222223;color:#F7F2E0;border-color:#3A3A3C}
+html[data-theme="wine"] footer .mk{background:#F7F2E0}
+html[data-theme="wine"] .c1{background:linear-gradient(135deg,#80AEE8,#B9D3F2)}
+html[data-theme="wine"] .c2{background:linear-gradient(135deg,#5B0015,#8A1730)}
+html[data-theme="wine"] .c3{background:linear-gradient(135deg,#222223,#4A4842)}
+html[data-theme="wine"] .c7{background:linear-gradient(135deg,#5B0015,#80AEE8)}
+html[data-theme="wine"] .c8{background:linear-gradient(135deg,#80AEE8,#5B0015)}
+html[data-theme="wine"] .tg:nth-child(3) i,html[data-theme="wine"] .tg:nth-child(4) i,html[data-theme="wine"] .tg:nth-child(5) i{color:#5B0015}
+html[data-theme="dark"] .hero h1 i,html[data-theme="dark"] .hero h1.ar-h i{color:#14130F;background:var(--pop)}
+html[data-theme="dark"] .btn.ghost{border-color:var(--pop)}
+html[data-theme="dark"] .brandline .mk,html[data-theme="dark"] .logo .mk{background:var(--pop)}
+html[data-theme="dark"] .hero-wm{color:var(--pop);opacity:.1}
+html[data-theme="dark"] footer{background:#0D0C09;color:#F7F2E0;border-color:#26241D}
+html[data-theme="dark"] .accts .acc{color:var(--pop)}
+html[data-theme="dark"] .c1{background:linear-gradient(135deg,#243447,#3B5876)}
+html[data-theme="dark"] .c2{background:linear-gradient(135deg,#4A1526,#7A2740)}
+html[data-theme="dark"] .c3{background:linear-gradient(135deg,#26241D,#3A372C)}
+html[data-theme="dark"] .c7{background:linear-gradient(135deg,#4A1526,#243447)}
+html[data-theme="dark"] .c8{background:linear-gradient(135deg,#243447,#4A1526)}
 </style>
 <script>
 /* theme bootstrap — runs before paint so there is no flash */
 (function(){
-  var K='mt-theme', h=document.documentElement;
-  function saved(){try{var v=localStorage.getItem(K);if(v==='light'||v==='dark')return v}catch(e){}return 'light'}
+  var K='mt-theme', h=document.documentElement, ORDER=['light','wine','dark'];
+  var NAMES={light:'النهاري',wine:'البريفيو',dark:'الليلي'};
+  function saved(){try{var v=localStorage.getItem(K);if(ORDER.indexOf(v)>-1)return v}catch(e){}return 'light'}
   function apply(t){
+    if(ORDER.indexOf(t)<0)t='light';
     h.setAttribute('data-theme',t);
     var b=document.getElementById('themeBtn');
-    if(b){var dark=t==='dark';b.setAttribute('aria-pressed',dark?'true':'false');b.setAttribute('aria-label',dark?'الوضع النهاري':'الوضع الليلي');b.title=dark?'الوضع النهاري':'الوضع الليلي'}
+    if(b){
+      var next=ORDER[(ORDER.indexOf(t)+1)%ORDER.length];
+      b.setAttribute('aria-label','الوضع الحالي: '+NAMES[t]+' — التالي: '+NAMES[next]);
+      b.title='الحالي: '+NAMES[t]+' · التالي: '+NAMES[next];
+    }
   }
   apply(saved());
   document.addEventListener('click',function(e){
     var b=e.target&&e.target.closest?e.target.closest('#themeBtn'):null;
     if(!b)return;
-    var t=h.getAttribute('data-theme')==='dark'?'light':'dark';
-    try{localStorage.setItem(K,t)}catch(err){}
-    apply(t);
+    var t=h.getAttribute('data-theme'), i=ORDER.indexOf(t);
+    if(i<0)i=0;
+    var next=ORDER[(i+1)%ORDER.length];
+    try{localStorage.setItem(K,next)}catch(err){}
+    apply(next);
   });
   document.addEventListener('DOMContentLoaded',function(){apply(h.getAttribute('data-theme')||saved())});
 })();
@@ -462,7 +500,7 @@ label.ib{display:inline-flex;align-items:center}
     <li><a href="#services">الخدمات</a></li>
     <li><a href="#faq">أسئلة شائعة</a></li>
   </ul>
-  <div class="nav-end"><button class="tbtn" id="themeBtn" type="button" aria-label="الوضع الليلي" aria-pressed="false" title="تبديل الوضع الليلي"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.5 5.5 7.2 7.2M16.8 16.8l1.7 1.7M18.5 5.5 16.8 7.2M7.2 16.8 5.5 18.5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.7A8.7 8.7 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1Z"/></svg></button><button class="menubtn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.2A1.2 1.2 0 0 1 5.2 6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 7.2Zm0 4.8a1.2 1.2 0 0 1 1.2-1.2h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 12Zm0 4.8A1.2 1.2 0 0 1 5.2 15.6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 16.8Z"/></svg></button><span id="adminlink" data-dyn=""></span>
+  <div class="nav-end"><button class="tbtn" id="themeBtn" type="button" aria-label="الوضع النهاري" title="تبديل الوضع"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.5 5.5 7.2 7.2M16.8 16.8l1.7 1.7M18.5 5.5 16.8 7.2M7.2 16.8 5.5 18.5"/></svg><svg class="drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.3c3.3 3.6 5.2 6.2 5.2 8.5a5.2 5.2 0 1 1-10.4 0c0-2.3 1.9-4.9 5.2-8.5Z"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.7A8.7 8.7 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1Z"/></svg></button><button class="menubtn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.2A1.2 1.2 0 0 1 5.2 6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 7.2Zm0 4.8a1.2 1.2 0 0 1 1.2-1.2h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 12Zm0 4.8A1.2 1.2 0 0 1 5.2 15.6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 16.8Z"/></svg></button><span id="adminlink" data-dyn=""></span>
     <a class="btn fill" href="#contact">تواصل معي</a>
   </div>
 </nav></div></header>
@@ -482,8 +520,8 @@ label.ib{display:inline-flex;align-items:center}
       <div class="hero-meta" aria-label="حسابات المالك">
         <div class="meta-row accts">
           <span class="meta-label">حساباتي</span>
-          <span class="acc" role="img" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#6d4aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="16.8" cy="7.2" r="1.25" fill="#6d4aff"/></svg></span>
-          <span class="acc" role="img" aria-label="Behance" title="Behance"><img src="images/behance.png" alt="" width="192" height="120" loading="lazy" decoding="async"></span>
+          <span class="acc" role="img" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="16.8" cy="7.2" r="1.25" fill="currentColor"/></svg></span>
+          <span class="acc" role="img" aria-label="Behance" title="Behance"><span class="bico" aria-hidden="true"></span></span>
         </div>
       </div>
     </div>
