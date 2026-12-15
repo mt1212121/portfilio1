@@ -81,6 +81,9 @@ nav ul a:hover{color:var(--text)}
 .meta-label{font-size:11px;font-weight:800;letter-spacing:.9px;color:var(--muted);text-transform:uppercase;white-space:nowrap;padding-inline-end:2px}
 .accts .acc{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--accent);box-shadow:0 6px 18px #1e1b4b14}
 .accts .acc svg{width:19px;height:19px;color:currentColor}
+a.acc{cursor:pointer;transition:border-color .2s,transform .2s}
+a.acc:hover,a.acc:focus-visible{border-color:currentColor;transform:translateY(-1px)}
+.crow .albl{min-width:96px;font-weight:700;font-size:14px}
 .accts .acc .bico{display:block;width:25px;height:15.5px;background:currentColor;-webkit-mask:url(images/behance.png) center/contain no-repeat;mask:url(images/behance.png) center/contain no-repeat}
 .slider{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 26px 54px;opacity:0;transition:opacity .8s}
@@ -518,7 +521,7 @@ html[data-theme="dark"] .c8{background:linear-gradient(135deg,#243447,#4A1526)}
         <a class="btn ghost" href="#works">شوف أعمالي</a>
       </div>
       <div class="hero-meta" aria-label="حسابات المالك">
-        <div class="meta-row accts">
+        <div class="meta-row accts" id="accts">
           <span class="meta-label">حساباتي</span>
           <span class="acc" role="img" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="16.8" cy="7.2" r="1.25" fill="currentColor"/></svg></span>
           <span class="acc" role="img" aria-label="Behance" title="Behance"><span class="bico" aria-hidden="true"></span></span>
@@ -922,7 +925,11 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
     "id": "1d3afd1e910a78e6bb563331c5f51652"
    }
   }
- ]
+ ],
+ "social": {
+  "instagram": "",
+  "behance": ""
+ }
 }</script>
 <script>
 (()=>{
@@ -930,8 +937,11 @@ const $=(q,r=document)=>r.querySelector(q);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const state=JSON.parse($('#data').textContent);
 function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];state.clients=Array.isArray(state.clients)?state.clients:[];
+  state.social=(state.social&&typeof state.social==='object')?state.social:{};
+  if(typeof state.social.instagram!=='string')state.social.instagram='';
+  if(typeof state.social.behance!=='string')state.social.behance='';
   state.projects.forEach(p=>{if(p.cover===undefined)p.cover=(p.images||[]).shift()||null})}
-function setState(d){state.projects=d.projects;state.clients=d.clients;norm()}
+function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;norm()}
 norm();
 const CATS={brand:'هويات بصرية',web:'مواقع وتطبيقات',social:'سوشيال وبانرات',print:'كتب ومطبوعات'};
 const ICON_PATHS={
@@ -973,6 +983,34 @@ function card(p){
 function renderGrid(){$('#grid').replaceChildren(...state.projects.map(card))}
 /* hero slider from the projects chosen in the admin panel (p.hero) */
 let heroTimer=null;
+const ACC_ICONS={
+  instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="16.8" cy="7.2" r="1.25" fill="currentColor"/></svg>',
+  behance:'<span class="bico" aria-hidden="true"></span>'
+};
+const ACC_KEYS=[['instagram','Instagram'],['behance','Behance']];
+function safeUrl(u){
+  let v=String(u||'').trim();
+  if(!v)return '';
+  if(/^(javascript|data|vbscript|file):/i.test(v))return '';
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v))v='https://'+v.replace(/^\/+/,'');
+  if(!/^https?:\/\/[^\s]+$/i.test(v))return '';
+  return v;
+}
+function renderAccounts(){
+  const row=$('#accts');if(!row)return;
+  const label=el('span','meta-label','حساباتي');
+  const nodes=[label];
+  ACC_KEYS.forEach(([key,name])=>{
+    const href=safeUrl(state.social&&state.social[key]);
+    const chip=el(href?'a':'span','acc');
+    if(href){chip.href=href;chip.target='_blank';chip.rel='noopener noreferrer'}
+    chip.setAttribute('aria-label',name+(href?' — يفتح في تبويب جديد':''));
+    chip.title=name;
+    chip.innerHTML=ACC_ICONS[key];
+    nodes.push(chip);
+  });
+  row.replaceChildren(...nodes);
+}
 function renderHero(){
   const box=$('#slider');if(!box)return;
   const dots=box.querySelector('.dots');
@@ -1059,7 +1097,7 @@ async function sync(){
   GH.branch=GH.branch||rp.default_branch;
   try{
     const t=await api('/contents/data.json?ref='+encodeURIComponent(GH.branch),{raw:true,headers:{Accept:'application/vnd.github.raw+json'}});
-    setState(JSON.parse(t));renderGrid();renderClients();renderHero();
+    setState(JSON.parse(t));renderGrid();renderClients();renderHero();renderAccounts();
   }catch(e){if(e.status!==404)throw e}
   synced=true;
 }
@@ -1114,7 +1152,7 @@ function renderAdmin(){
   const lo=el('button','btn ghost','خروج');lo.type='button';lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   bar.append(el('h2',null,'لوحة التحكم'),nb,saveBtn,back,lo);
   statusEl=el('div','flash note',flash||(dirty?'فيه تعديلات غير محفوظة':''));flash='';
-  w.append(bar,statusEl,clientsPanel(),heroPanel());
+  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel());
   state.projects.forEach((p,i)=>w.append(row(p,i)));
   if(!state.projects.length)w.append(el('p','sub','ما فيه مشاريع. اضغط "+ مشروع جديد".'));
   root.replaceChildren(w);
@@ -1152,6 +1190,21 @@ function heroPanel(){
   });
   if(!state.projects.length)pk.append(el('span','note','ما فيه مشاريع بعد.'));
   r.append(pk);return r;
+}
+function accountsPanel(){
+  const r=el('div','arow'),h=el('div','ahead');
+  h.append(el('b',null,'روابط حساباتي (أزرار الهيرو)'));r.append(h);
+  r.append(el('p','note','حط رابط الحساب كامل مثل https://instagram.com/username — وتقدر تكتب instagram.com/username بدون https وهو يضبطها. الحقل الفاضي يعني الأيقونة تظهر بدون رابط. الروابط تفتح في تبويب جديد. الحفظ يحتاج ضغط «حفظ ونشر» فوق.'));
+  ACC_KEYS.forEach(([key,name])=>{
+    const rw=el('div','crow'),lb=el('span','albl',name),inp=el('input');
+    inp.type='url';inp.dir='ltr';inp.inputMode='url';inp.autocomplete='off';inp.spellcheck=false;
+    inp.value=(state.social&&state.social[key])||'';
+    inp.placeholder=key==='instagram'?'https://instagram.com/username':'https://behance.net/username';
+    inp.setAttribute('aria-label','رابط حساب '+name);
+    inp.oninput=()=>{state.social=state.social||{};state.social[key]=inp.value.trim();mark();renderAccounts()};
+    rw.append(lb,inp);r.append(rw);
+  });
+  return r;
 }
 function clientsPanel(){
   const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn ghost','+ إضافة شركة');add.type='button';
@@ -1284,7 +1337,7 @@ async function save(){
       tree.push({path:'images/'+id+'.webp',mode:'100644',type:'blob',sha:bl.sha});
     }
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     /* Keep the embedded fallback JSON in index.html in sync so the static
@@ -1313,14 +1366,14 @@ async function save(){
       try{await api('/git/refs/heads/'+GH.branch,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});break}
       catch(e){if(e.status!==422||attempt===3)throw e;statusEl.textContent='تحدّث الفرع أثناء النشر، جاري إعادة المحاولة ('+(attempt+1)+' من 3)...'}
     }
-    todo.forEach(id=>{pending[id].saved=true});dirty=false;
+    todo.forEach(id=>{pending[id].saved=true});dirty=false;renderAccounts();
     statusEl.textContent='تم الحفظ. التغييرات تظهر للزوار خلال دقيقة أو دقيقتين.';
   }catch(e){statusEl.textContent='تعذر النشر: '+e.message;saveBtn.disabled=false}
 }
 window.addEventListener('hashchange',route);
 (async()=>{
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
-  renderGrid();renderClients();renderHero();
+  renderGrid();renderClients();renderHero();renderAccounts();
   /* scroll reveal */
   const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .tags-strip');
   if('IntersectionObserver' in window){
