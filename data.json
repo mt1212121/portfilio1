@@ -262,6 +262,26 @@
    "id": "b4",
    "text": "تنفيذ سريع",
    "shape": "outline"
+  },
+  {
+   "id": "bmxqs24wp",
+   "text": "وسم جديد",
+   "shape": "pill"
+  },
+  {
+   "id": "bmxqs2573",
+   "text": "وسم جديد",
+   "shape": "pill"
+  },
+  {
+   "id": "bmxqs25h7",
+   "text": "وسم جديد",
+   "shape": "pill"
+  },
+  {
+   "id": "bmxqs25sj",
+   "text": "وسم جديد",
+   "shape": "pill"
   }
  ],
  "tags": [
@@ -310,5 +330,36 @@
    "name": "كتابة",
    "icon": "write"
   }
- ]
+ ],
+ "theme": {
+  "light": {},
+  "wine": {},
+  "dark": {}
+ },
+ "cats": [
+  {
+   "id": "brand",
+   "name": "الهويات البصرية",
+   "hidden": false
+  },
+  {
+   "id": "web",
+   "name": "مواقع وتطبيقات",
+   "hidden": false
+  },
+  {
+   "id": "social",
+   "name": "سوشيال وبانرات",
+   "hidden": false
+  },
+  {
+   "id": "print",
+   "name": "كتب ومطبوعات",
+   "hidden": false
+  }
+ ],
+ "brand": {
+  "logo": null,
+  "favicon": null
+ }
 }
