@@ -234,6 +234,67 @@ section{padding:64px 0}
 .boxprev .mk{width:46px;height:46px}
 .boxprev img{max-height:64px;max-width:150px;object-fit:contain}
 .bspec{font-size:12.5px;line-height:1.75;color:var(--muted)}
+/* ---------- admin dashboard (v3.0) ---------- */
+#admin{padding:0 0 60px}
+.adwrap{max-width:1280px}
+.adash{display:grid;grid-template-columns:248px minmax(0,1fr);gap:18px;padding:20px 0 0;align-items:start}
+.adside{position:sticky;top:78px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:13px;display:grid;gap:12px}
+.adbrand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--text);padding:2px 6px}
+.adbrand .mk{width:26px;height:26px;flex:none}
+.adnav{display:grid;gap:3px}
+.adnavb{display:flex;align-items:center;gap:9px;width:100%;padding:9px 11px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;cursor:pointer;text-align:start;line-height:1.4}
+.adnavb svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.adnavb span{flex:1;min-width:0}
+.adnavb .nb{font-style:normal;font-size:11.5px;font-weight:700;min-width:22px;text-align:center;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.adnavb:hover{background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--text)}
+.adnavb.on{background:var(--accent);color:var(--btn-text);font-weight:700}
+.adnavb.on .nb{background:#ffffff2e;color:inherit}
+.adfoot{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.adfoot .btn{width:100%}
+.admain{display:grid;gap:14px;min-width:0}
+.adhero{position:relative;overflow:hidden;border-radius:22px;padding:20px 22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+  background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#000));color:var(--btn-text)}
+.adhero::after{content:"";position:absolute;inset-inline-start:-50px;inset-block-start:-70px;width:230px;height:230px;border-radius:50%;background:#ffffff1f}
+.adhero .t{position:relative;display:grid;gap:3px;margin-inline-end:auto;min-width:0}
+.adhero .t span{font-size:12.5px;opacity:.82}
+.adhero .t b{font-size:22px;line-height:1.35}
+.adacts{position:relative;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.adhero .btn.fill{background:var(--btn-text);color:var(--accent);border-color:transparent}
+.adhero .btn.ghost{background:#ffffff24;color:var(--btn-text);border-color:#ffffff59}
+.adflash{margin:0;border-radius:14px}
+.adstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:11px}
+.adstat{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px;position:relative;overflow:hidden}
+.adstat::before{content:"";position:absolute;inset-inline:0;inset-block-start:0;height:3px;background:var(--accent)}
+.adstat .ic{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.adstat .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.adstat .txt{min-width:0}
+.adstat .n{font-size:23px;font-weight:700;line-height:1.15}
+.adstat .l{font-size:12.5px;color:var(--muted);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.adgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:11px}
+.adcard{display:flex;align-items:center;gap:11px;padding:14px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 15%,var(--panel)),var(--panel) 72%);color:var(--text);cursor:pointer;font-family:inherit;text-align:start;transition:transform .15s,border-color .15s}
+.adcard:hover{transform:translateY(-2px);border-color:var(--accent)}
+.adcard .ic{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--accent);color:var(--btn-text)}
+.adcard .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.adcard .txt{display:grid;gap:2px;min-width:0}
+.adcard b{font-size:15px}
+.adcard span{font-size:12.5px;color:var(--muted)}
+.adpanel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 16px 20px}
+.adpanel>h3{font-size:17px;margin-bottom:6px}
+.adpanel .arow{background:transparent;border:0;border-radius:0;padding:0;margin-top:6px}
+.adpanel .arow+.arow{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.adpanel>.btn{margin-bottom:6px}
+@media(max-width:860px){
+  .adash{grid-template-columns:1fr;padding-top:12px}
+  .adside{position:static;padding:10px}
+  .adnav{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .adnav::-webkit-scrollbar{display:none}
+  .adnavb{white-space:nowrap;font-size:13px}
+  .adfoot{display:flex;gap:8px}
+  .adhero{padding:16px}
+  .adhero .t b{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.adcard{transition:none}.adcard:hover{transform:none}}
+
 img.cic{object-fit:contain;display:inline-block}
 .mt img.cic,.mprev img.cic{width:14px;height:14px;vertical-align:-2px;margin-inline-end:3px}
 .ico img.cic{width:18px;height:18px}
@@ -1503,20 +1564,137 @@ function ziSpan(s){const e=el('span','zi');e.innerHTML=s;return e}
 const ib=(t,label,fn,dis)=>{const b=el('button','ib');if(t&&t[0]==='<')b.innerHTML=t;else b.textContent=t||'';b.type='button';b.setAttribute('aria-label',label);b.title=label;b.disabled=!!dis;if(fn)b.onclick=fn;return b};
 function move(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];mark();renderAdmin();renderBadges()}
 
+const ADM_ICONS={
+  home:'<path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-4.6v-6.2H9.6V21H5a1 1 0 0 1-1-1v-9.4Z"/>',
+  grid:'<path d="M4 4h6.2v6.2H4V4Zm9.8 0H20v6.2h-6.2V4ZM4 13.8h6.2V20H4v-6.2Zm9.8 0H20V20h-6.2v-6.2Z"/>',
+  layers:'<path d="M12 3.4 21 8l-9 4.6L3 8l9-4.6Z"/><path d="m4.6 12.4 7.4 3.8 7.4-3.8"/><path d="m4.6 16.4 7.4 3.8 7.4-3.8"/>',
+  tag:'<path d="M4 10.8V4h6.8l9.2 9.2-6.8 6.8L4 10.8Z"/><circle cx="8.2" cy="8.2" r="1.35"/>',
+  star:'<path d="m12 3.4 2.7 5.4 6 .9-4.35 4.2 1.05 6-5.4-2.9-5.4 2.9 1.05-6L3.3 9.7l6-.9L12 3.4Z"/>',
+  image:'<rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><circle cx="8.6" cy="9.4" r="1.5"/><path d="m4.6 17.4 4.8-4.8 3 3 2.6-2.6 4.6 4.6"/>',
+  users:'<circle cx="9.2" cy="9" r="3.3"/><path d="M3.4 19.6c.6-3.1 2.9-4.8 5.8-4.8s5.2 1.7 5.8 4.8"/><path d="M16.4 6.4a3.2 3.2 0 0 1 0 6.2"/><path d="M17.8 19.6c-.2-1.7-.7-3-1.6-3.9"/>',
+  palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.2-.3-.4-.6-.4-1 0-.8.7-1.4 1.4-1.4h2.4c1.9 0 3.4-1.5 3.4-3.5 0-4.6-4-8.2-8.1-8.2Z"/><circle cx="8.2" cy="10.2" r="1"/><circle cx="11.2" cy="7.5" r="1"/><circle cx="15.2" cy="9.4" r="1"/>',
+  badge:'<circle cx="12" cy="9.4" r="5.1"/><path d="m8.5 13.4-1 6.6 4.5-2.5 4.5 2.5-1-6.6"/>',
+  flag:'<path d="M6 20.5V3.6"/><path d="M6 4.6h10.3l-1.7 3.5 1.7 3.5H6"/>'
+};
+const ADM_TABS=[
+  ['overview','نظرة عامة','home'],
+  ['projects','المشاريع','grid'],
+  ['cats','الأقسام','layers'],
+  ['tags','أنواع الأعمال','tag'],
+  ['badges','الأوسمة','star'],
+  ['hero','الهيرو','flag'],
+  ['clients','العملاء','users'],
+  ['accounts','الحسابات','flag'],
+  ['theme','الألوان','palette'],
+  ['brand','الشعار والأيقونة','image']
+];
+let admTab='overview';
+const admIcon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ADM_ICONS[k]||ADM_ICONS.home)+'</svg>';
+const admCount=id=>id==='projects'?state.projects.length:id==='cats'?(state.cats||[]).filter(c=>!c.hidden).length:id==='tags'?(state.tags||[]).length:id==='badges'?(state.badges||[]).length:id==='clients'?state.clients.length:0;
+function admStats(){
+  const box=el('div','adstats');
+  const imgs=state.projects.reduce((n,p)=>n+((p.images||[]).length),0)+state.projects.filter(p=>p.cover).length;
+  const rows=[
+    [state.projects.length,'مشروع منشور','grid'],
+    [imgs,'صورة في المعرض','image'],
+    [(state.cats||[]).filter(c=>!c.hidden).length+' / '+(state.cats||[]).length,'أقسام ظاهرة','layers'],
+    [(state.tags||[]).length,'نوع عمل','tag'],
+    [(state.badges||[]).length,'وسم عائم','star'],
+    [state.clients.length,'عميل','users']
+  ];
+  rows.forEach(([n,l,ic])=>{
+    const c=el('div','adstat'),i=el('span','ic');i.innerHTML=admIcon(ic);
+    const col=el('div','txt');col.append(el('div','n',String(n)),el('div','l',l));
+    c.append(i,col);box.append(c);
+  });
+  return box;
+}
+function admQuick(){
+  const box=el('div','adgrid');
+  const rows=[
+    ['projects','المشاريع','إضافة وتعديل الأعمال والصور','grid'],
+    ['cats','الأقسام','تبويبات الأعمال وإخفاء الفاضي','layers'],
+    ['tags','أنواع الأعمال','أسماء وأيقونات تظهر على الكروت','tag'],
+    ['badges','الأوسمة','الشريط العائم فوق الخدمات','star'],
+    ['hero','الهيرو','المشاريع اللي تظهر في السلايدر','flag'],
+    ['clients','العملاء','شعارات العملاء المتحركة','users'],
+    ['accounts','الحسابات','روابط إنستقرام وبيهانس','flag'],
+    ['theme','الألوان','الفاتح والداكن واللوحات الجاهزة','palette'],
+    ['brand','الشعار والأيقونة','شعار الهيدر وأيقونة التاب','image']
+  ];
+  rows.forEach(([id,title,sub,ic])=>{
+    const b=el('button','adcard');b.type='button';
+    const i=el('span','ic');i.innerHTML=admIcon(ic);
+    const col=el('div','txt');col.append(el('b',null,title),el('span',null,sub));
+    b.append(i,col);
+    b.onclick=()=>{admTab=id;renderAdmin();const a=$('#admin');if(a&&a.scrollIntoView)a.scrollIntoView({behavior:'smooth',block:'start'})};
+    box.append(b);
+  });
+  return box;
+}
 function renderAdmin(){
-  const root=$('#admin'),w=el('div','wrap'),bar=el('div','abar');
-  const nb=el('button','btn ghost','+ مشروع جديد');nb.type='button';nb.onclick=()=>{
-    const p={id:'p'+Date.now().toString(36),title:'مشروع جديد',desc:'',cat:'brand',icons:[],images:[],cover:null,g:GR[Math.floor(Math.random()*GR.length)]};
-    state.projects.unshift(p);openId=p.id;mark();renderAdmin();renderGrid();renderTabs()};
+  const root=$('#admin');
   saveBtn=el('button','btn fill','حفظ ونشر');saveBtn.type='button';saveBtn.disabled=!dirty;saveBtn.onclick=save;
+  statusEl=el('div','flash note adflash',flash||(dirty?'فيه تعديلات غير محفوظة':'كل التعديلات محفوظة'));flash='';
+  const wrap=el('div','wrap adwrap'),sh=el('div','adash');
+
+  const side=el('aside','adside');
+  const brand=el('a','adbrand');brand.href='#works';brand.setAttribute('aria-label','رجوع للموقع');
+  brand.innerHTML='<i class="mk"></i>';brand.append(el('span',null,'لوحة التحكم'));
+  const nav=el('nav','adnav');nav.setAttribute('aria-label','أقسام اللوحة');
+  ADM_TABS.forEach(([id,label,ic])=>{
+    const b=el('button','adnavb');b.type='button';
+    b.innerHTML=admIcon(ic);b.append(el('span',null,label));
+    const n=admCount(id);
+    if(n)b.append(el('i','nb',String(n)));
+    if(admTab===id){b.classList.add('on');b.setAttribute('aria-current','page')}
+    b.onclick=()=>{admTab=id;renderAdmin();const a=$('#admin');if(a&&a.scrollIntoView)a.scrollIntoView({behavior:'smooth',block:'start'})};
+    nav.append(b);
+  });
+  const foot=el('div','adfoot');
   const back=el('a','btn ghost','رجوع للموقع');back.href='#works';
-  const lo=el('button','btn ghost','خروج');lo.type='button';lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
-  bar.append(el('h2',null,'لوحة التحكم'),nb,saveBtn,back,lo);
-  statusEl=el('div','flash note',flash||(dirty?'فيه تعديلات غير محفوظة':''));flash='';
-  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel(),themePanel(),brandPanel(),tagsPanel(),badgesPanel(),catsPanel());
-  state.projects.forEach((p,i)=>w.append(row(p,i)));
-  if(!state.projects.length)w.append(el('p','sub','ما فيه مشاريع. اضغط "+ مشروع جديد".'));
-  root.replaceChildren(w);
+  const lo=el('button','btn ghost','خروج');lo.type='button';
+  lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
+  foot.append(back,lo);
+  side.append(brand,nav,foot);
+
+  const main=el('div','admain');
+  const hero=el('div','adhero');
+  const t=el('div','t');
+  t.append(el('span',null,'موقع MT · لوحة التحكم'),el('b',null,'أهلًا بك 👋'),el('span',null,'اختر قسم من القائمة أو من البطاقات — وكل تغيير يوصّل للزوار بعد «حفظ ونشر».'));
+  const acts=el('div','adacts');
+  const view=el('a','btn ghost','عرض الموقع');view.href='#works';
+  acts.append(saveBtn,view);
+  hero.append(t,acts);
+  main.append(hero,statusEl,admStats());
+
+  const entry=ADM_TABS.find(x=>x[0]===admTab)||ADM_TABS[0];
+  if(admTab==='overview'){
+    main.append(admQuick());
+  }else{
+    const p=el('div','adpanel');
+    p.append(el('h3',null,entry[1]));
+    if(admTab==='projects'){
+      const nb=el('button','btn ghost','+ مشروع جديد');nb.type='button';
+      nb.onclick=()=>{
+        const np={id:'p'+Date.now().toString(36),title:'مشروع جديد',desc:'',cat:(state.cats[0]||{id:'brand'}).id,icons:[],images:[],cover:null,g:GR[Math.floor(Math.random()*GR.length)]};
+        state.projects.unshift(np);openId=np.id;mark();renderAdmin();renderGrid();renderTabs();
+      };
+      p.append(nb);
+      if(!state.projects.length)p.append(el('p','sub','ما فيه مشاريع. اضغط «+ مشروع جديد».'));
+      state.projects.forEach((x,i)=>p.append(row(x,i)));
+    }
+    else if(admTab==='cats')p.append(catsPanel());
+    else if(admTab==='tags')p.append(tagsPanel());
+    else if(admTab==='badges')p.append(badgesPanel());
+    else if(admTab==='hero')p.append(heroPanel());
+    else if(admTab==='clients')p.append(clientsPanel());
+    else if(admTab==='accounts')p.append(accountsPanel());
+    else if(admTab==='theme')p.append(themePanel());
+    else if(admTab==='brand')p.append(brandPanel());
+    main.append(p);
+  }
+  sh.append(side,main);wrap.append(sh);root.replaceChildren(wrap);
 }
 function citem(c){
   const d=el('div','citem');
