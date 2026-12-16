@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light" data-viewer-font="anthropic"><head>
 <meta charset="utf-8">
+<script>
+/* جامع الأخطاء: يسجل أي خطأ/سكربت ما اشتغل قبل أي شي ثاني */
+window.__errs=[];
+window.addEventListener('error',function(e){
+  window.__errs.push((e&&e.message)||('خطأ: '+(e&&e.target&&e.target.tagName)));
+  if(window.mtErrBanner&&e&&e.message)window.mtErrBanner(e.message);
+});
+window.addEventListener('unhandledrejection',function(e){
+  var r=e&&e.reason;
+  window.__errs.push('promise: '+((r&&r.message)||r));
+  if(window.mtErrBanner)window.mtErrBanner((r&&r.message)||String(r));
+});
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MT | مصمم جرافيك</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236d4aff%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2714%27 font-family=%27sans-serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EMT%3C/text%3E%3C/svg%3E">
@@ -242,6 +255,8 @@ section{padding:64px 0}
 .aderr code{display:block;direction:ltr;text-align:left;white-space:pre-wrap;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;max-height:180px;overflow:auto}
 .aderr .btn{justify-self:start}
 .adver{font-size:11.5px;color:var(--muted);text-align:center;letter-spacing:.04em}
+a.adver{display:block;text-decoration:none;border-top:1px solid var(--line);padding-top:9px;margin-top:2px}
+a.adver:hover{color:var(--accent)}
 .adash.simple{grid-template-columns:minmax(0,1fr)}
 .adash.simple .adside{position:static}
 #mtErr{position:fixed;z-index:9999;inset-inline:10px;bottom:10px;background:#b42318;color:#fff;border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.6;direction:rtl;box-shadow:0 10px 30px #0003}
@@ -1565,6 +1580,13 @@ function renderLogin(err){
 let dragIdx=null,canEdit=false,dirty=false,openId=null,flash='',assets=null,saveBtn,statusEl,tagIconOpen=null;
 function mark(){dirty=true;if(saveBtn)saveBtn.disabled=false;if(statusEl)statusEl.textContent='فيه تعديلات غير محفوظة'}
 async function route(){
+  try{await routeInner()}
+  catch(e){
+    if(location.hash==='#admin')renderAdminError(e);
+    else{console.error(e);if(window.mtErrBanner)window.mtErrBanner((e&&e.message)||String(e))}
+  }
+}
+async function routeInner(){
   const on=location.hash==='#admin';
   $('#admin').hidden=!on;$('main').hidden=on;$('footer').hidden=on;
   if(!on)return;
@@ -1580,15 +1602,52 @@ async function route(){
   try{renderAdmin()}
   catch(e){renderAdminError(e)}
 }
-function mtErrBanner(msg){
+window.mtErrBanner=function(msg){
   try{
     let b=document.getElementById('mtErr');
     if(!b){b=document.createElement('div');b.id='mtErr';document.body.appendChild(b)}
     b.textContent='خطأ في الصفحة: '+msg+' — أرسل هذه الرسالة لي';
   }catch(e){}
+};
+const mtErrBanner=window.mtErrBanner;
+function mtEffectiveBg(node){
+  let n=node;
+  while(n&&n.nodeType===1){
+    const st=getComputedStyle(n);
+    if(st.backgroundImage&&st.backgroundImage!=='none')return null;
+    const c=st.backgroundColor;
+    if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;
+    n=n.parentElement;
+  }
+  return getComputedStyle(document.body).backgroundColor||'rgb(255, 255, 255)';
 }
-window.addEventListener('error',ev=>{if(ev&&ev.message)mtErrBanner(ev.message)});
-window.addEventListener('unhandledrejection',ev=>{const r=ev&&ev.reason;mtErrBanner((r&&r.message)||String(r||'خطأ غير معروف'))});
+function mtInvisibleTexts(){
+  const bad=[];
+  ['.adstat .n','.adcard b','.adnavb span','.adstat .l'].forEach(sel=>{
+    const n=document.querySelector(sel);if(!n)return;
+    const bg=mtEffectiveBg(n);if(!bg)return;
+    const fg=getComputedStyle(n).color;
+    if(fg===bg)bad.push(sel);
+  });
+  return bad;
+}
+function adminSelfCheck(){
+  setTimeout(()=>{
+    try{
+      const root=$('#admin');if(!root||root.hidden)return;
+      if(document.body.getBoundingClientRect().height<200)return; /* التخطيط ما اكتمل بعد */
+      const dash=root.querySelector('.adash');
+      const h=Math.round(root.getBoundingClientRect().height);
+      const dh=dash?Math.round(dash.getBoundingClientRect().height):0;
+      const hidden=mtInvisibleTexts();
+      const bad=!dash||h<120||dh<80||hidden.length>0;
+      if(bad){
+        window.mtErrBanner('اللوحة انبنت بس ما تبان (ارتفاع '+h+'px'+(hidden.length?' · نص مخفي: '+hidden.join(', '):'')+') — راح يفتح التشخيص الحين');
+        if(window.mtDiag)window.mtDiag();
+      }
+    }catch(e){}
+  },500);
+}
 function renderAdminError(e){
   const root=$('#admin');if(!root)return;
   console.error(e);
@@ -1708,7 +1767,8 @@ function renderAdminInner(){
   const back=el('a','btn ghost','رجوع للموقع');back.href='#works';
   const lo=el('button','btn ghost','خروج');lo.type='button';
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
-  foot.append(back,lo,el('div','adver','v3.1'));
+  const diag=el('a','adver','v3.2 · تشخيص العرض');diag.href='?diag=1#admin';
+  foot.append(back,lo,diag);
   side.append(brand,nav,foot);
 
   const main=el('div','admain');
@@ -1748,6 +1808,7 @@ function renderAdminInner(){
     main.append(p);
   }
   sh.append(side,main);wrap.append(sh);root.replaceChildren(wrap);
+  if(!SIMPLE_UI)adminSelfCheck();
 }
 function citem(c){
   const d=el('div','citem');
@@ -2273,5 +2334,71 @@ document.addEventListener('click',e=>{
 })();
 </script>
 
+
+
+<script>
+/* لوحة التشخيص: تشتغل حتى لو السكربت الأساسي ما اشتغل — افتح الرابط مع ?diag=1 */
+(function(){
+  function g(f){try{return f()}catch(e){return 'ERR: '+e.message}}
+  function css(sel,prop){return g(function(){var n=document.querySelector(sel);return n?getComputedStyle(n)[prop]:'MISSING'})}
+  function box(sel){return g(function(){var n=document.querySelector(sel);return n?Math.round(n.getBoundingClientRect().height)+'px':'MISSING'})}
+  function info(){
+    var a=g(function(){return document.getElementById('admin')});
+    var lines=[
+      'URL: '+g(function(){return location.href}),
+      'UA: '+g(function(){return navigator.userAgent}),
+      'viewport: '+g(function(){return innerWidth+'x'+innerHeight})+' · DPR '+g(function(){return devicePixelRatio}),
+      'readyState: '+document.readyState,
+      '--- admin ---',
+      '#admin exists: '+g(function(){return !!document.getElementById('admin')}),
+      '#admin hidden: '+g(function(){return a.hidden}),
+      '#admin display: '+css('#admin','display'),
+      '#admin height: '+box('#admin'),
+      '#admin children: '+g(function(){return a.children.length}),
+      '#admin first child: '+g(function(){return a.firstElementChild?a.firstElementChild.className:'(empty)'}),
+      '.adash: '+css('.adash','display')+' · h '+box('.adash')+' · cols '+css('.adash','gridTemplateColumns'),
+      '.adside: '+css('.adside','display')+' · h '+box('.adside')+' · pos '+css('.adside','position'),
+      '.admain: '+css('.admain','display')+' · h '+box('.admain'),
+      '.adhero: '+css('.adhero','display')+' · h '+box('.adhero')+' · bg '+css('.adhero','backgroundImage').slice(0,60),
+      '.adnavb count: '+g(function(){return document.querySelectorAll('.adnavb').length}),
+      '.adstat count: '+g(function(){return document.querySelectorAll('.adstat').length}),
+      'color .adstat .n: '+css('.adstat .n','color'),
+      'bg .adstat: '+css('.adstat','backgroundColor'),
+      'main hidden: '+g(function(){return document.querySelector('main').hidden}),
+      'body height: '+box('body'),
+      '--- theme ---',
+      '--accent: '+g(function(){return getComputedStyle(document.documentElement).getPropertyValue('--accent')}),
+      '--panel: '+g(function(){return getComputedStyle(document.documentElement).getPropertyValue('--panel')}),
+      '--text: '+g(function(){return getComputedStyle(document.documentElement).getPropertyValue('--text')}),
+      '--bg: '+g(function(){return getComputedStyle(document.documentElement).getPropertyValue('--bg')}),
+      'color-mix: '+g(function(){return CSS.supports('background','color-mix(in srgb,red,blue)')}),
+      '--- storage / auth ---',
+      'sessionStorage.mt_admin_auth: '+g(function(){return sessionStorage.getItem('mt_admin_auth')}),
+      'localStorage.mt_gh: '+g(function(){var v=localStorage.getItem('mt_gh');return v?('set ('+v.length+' chars)'):'missing'}),
+      '--- errors ('+g(function(){return window.__errs.length})+') ---',
+      g(function(){return window.__errs.length?window.__errs.slice(0,8).join('\n   '):'none'})
+    ];
+    return lines.join('\n');
+  }
+  function show(){
+    var old=document.getElementById('mtdiag');if(old)old.remove();
+    var d=document.createElement('div');d.id='mtdiag';
+    d.style.cssText='position:fixed;inset:6px;z-index:99999;overflow:auto;background:#0b1020;color:#8dfba6;font:12px/1.55 ui-monospace,Menlo,monospace;padding:14px 14px 60px;border-radius:14px;direction:ltr;text-align:left;box-shadow:0 20px 60px #0009;white-space:pre-wrap;word-break:break-word';
+    var t=document.createElement('pre');t.style.cssText='margin:0;font:inherit;white-space:pre-wrap';t.textContent=info();
+    var b=document.createElement('button');b.textContent='إغلاق ✕';b.type='button';
+    b.style.cssText='position:fixed;bottom:14px;left:14px;z-index:100000;background:#8dfba6;color:#04140a;border:0;border-radius:10px;padding:9px 16px;font:700 14px system-ui;cursor:pointer';
+    b.onclick=function(){d.remove();try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}};
+    var cp=document.createElement('button');cp.textContent='نسخ';cp.type='button';
+    cp.style.cssText='position:fixed;bottom:14px;left:110px;z-index:100000;background:#1f2b45;color:#8dfba6;border:1px solid #8dfba644;border-radius:10px;padding:9px 16px;font:700 14px system-ui;cursor:pointer';
+    cp.onclick=function(){try{navigator.clipboard.writeText(info());cp.textContent='تم النسخ ✓'}catch(e){cp.textContent='تعذر النسخ'}};
+    d.append(t);document.body.append(d);document.body.append(b,cp);
+  }
+  window.mtDiag=show;
+  if(/[?&]diag=1/.test(location.search)){
+    var go=function(){setTimeout(show,1400)};
+    if(document.readyState==='complete')go();else window.addEventListener('load',go);
+  }
+})();
+</script>
 
 </body></html>
