@@ -211,6 +211,7 @@ section{padding:64px 0}
 .tags-strip.flow{height:auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 0}
 .tags-strip.flow .tg{position:static}
 .bprev{position:static!important;font-size:13px;padding:6px 12px;box-shadow:none;opacity:1!important;transform:none!important;animation:none!important;white-space:nowrap;min-width:96px;justify-content:center}
+.mprev{min-width:112px;justify-content:center;text-align:center}
 @media(max-width:720px){.tags-strip{height:104px}.tg{font-size:14px;padding:7px 13px}.t4{display:none}.t2{inset-inline-start:10%}.t3{inset-inline-start:48%}.t5{display:none}}
 @media (prefers-reduced-motion:reduce){.tg{animation:none!important;opacity:1!important}}
 .chip span{width:8px;height:18px;border-radius:4px 2px 4px 2px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
@@ -997,6 +998,53 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
    "text": "تنفيذ سريع",
    "shape": "outline"
   }
+ ],
+ "tags": [
+  {
+   "id": "design",
+   "name": "تصميم",
+   "icon": "design"
+  },
+  {
+   "id": "brand",
+   "name": "هوية",
+   "icon": "brand"
+  },
+  {
+   "id": "web",
+   "name": "موقع",
+   "icon": "web"
+  },
+  {
+   "id": "app",
+   "name": "تطبيق",
+   "icon": "app"
+  },
+  {
+   "id": "code",
+   "name": "برمجة",
+   "icon": "code"
+  },
+  {
+   "id": "video",
+   "name": "مونتاج",
+   "icon": "video"
+  },
+  {
+   "id": "print",
+   "name": "مطبوعات",
+   "icon": "print"
+  },
+  {
+   "id": "social",
+   "name": "سوشيال",
+   "icon": "social"
+  },
+  {
+   "id": "write",
+   "name": "كتابة",
+   "icon": "write"
+  }
  ]
 }</script>
 <script>
@@ -1008,6 +1056,10 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.social=(state.social&&typeof state.social==='object')?state.social:{};
   if(typeof state.social.instagram!=='string')state.social.instagram='';
   if(typeof state.social.behance!=='string')state.social.behance='';
+  if(!Array.isArray(state.tags)||!state.tags.length)state.tags=TAG_DEFAULTS.map(t=>Object.assign({},t));
+  state.tags=state.tags.filter(t=>t&&typeof t==='object');
+  state.tags.forEach(t=>{if(typeof t.id!=='string'||!t.id)t.id='t'+Math.random().toString(36).slice(2,8);if(typeof t.name!=='string')t.name='';if(TAG_ICON_KEYS.indexOf(t.icon)<0)t.icon='design'});
+  if(!state.tags.length)state.tags=TAG_DEFAULTS.map(t=>Object.assign({},t));
   if(!Array.isArray(state.badges)||!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.badges=state.badges.filter(b=>b&&typeof b==='object');
   state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text=''});
@@ -1035,6 +1087,9 @@ social:'<path d="M3 10.2A1.7 1.7 0 0 1 4.7 8.5h2.5L14.5 4v16L7.2 15.5H4.7A1.7 1.
 write:'<path fill-rule="evenodd" d="M12 2.5l6.2 16.7L12 15.8l-6.2 3.4L12 2.5Zm0 6.6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/>'};
 const icSvg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON_PATHS[k]||'')+'</svg>';
 const ICONS={design:[icSvg('design'),'تصميم'],brand:[icSvg('brand'),'هوية'],web:[icSvg('web'),'موقع'],app:[icSvg('app'),'تطبيق'],code:[icSvg('code'),'برمجة'],video:[icSvg('video'),'مونتاج'],print:[icSvg('print'),'مطبوعات'],social:[icSvg('social'),'سوشيال'],write:[icSvg('write'),'كتابة']};
+const TAG_ICON_KEYS=Object.keys(ICON_PATHS);
+const TAG_DEFAULTS=Object.keys(ICONS).map(k=>({id:k,name:ICONS[k][1],icon:k}));
+const tagById=id=>{const t=(state.tags||[]).find(x=>x&&x.id===id);return t||null};
 const GR=['c1','c2','c3','c4','c5','c6','c7','c8'];
 const okId=i=>typeof i==='string'&&/^[0-9a-f]{32}$/.test(i);
 const pending={};
@@ -1048,9 +1103,9 @@ function cover(p){
 }
 function icons(p,labels){
   const w=el('div',labels?'mtags':'icons');
-  (p.icons||[]).forEach(k=>{const v=ICONS[k];if(!v)return;
-    if(labels){const s=el('span','mt');s.innerHTML=v[0]+v[1];w.append(s)}
-    else{const s=el('span','ico');s.innerHTML=v[0];s.title=v[1];w.append(s)}});
+  (p.icons||[]).forEach(k=>{const t=tagById(k);if(!t)return;
+    if(labels){const s=el('span','mt');s.innerHTML=icSvg(t.icon);s.append(document.createTextNode(t.name||''));w.append(s)}
+    else{const s=el('span','ico');s.innerHTML=icSvg(t.icon);s.title=t.name||'';w.append(s)}});
   return w;
 }
 function card(p){
@@ -1297,7 +1352,7 @@ function renderAdmin(){
   const lo=el('button','btn ghost','خروج');lo.type='button';lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   bar.append(el('h2',null,'لوحة التحكم'),nb,saveBtn,back,lo);
   statusEl=el('div','flash note',flash||(dirty?'فيه تعديلات غير محفوظة':''));flash='';
-  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel(),badgesPanel());
+  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel(),tagsPanel(),badgesPanel());
   state.projects.forEach((p,i)=>w.append(row(p,i)));
   if(!state.projects.length)w.append(el('p','sub','ما فيه مشاريع. اضغط "+ مشروع جديد".'));
   root.replaceChildren(w);
@@ -1335,6 +1390,38 @@ function heroPanel(){
   });
   if(!state.projects.length)pk.append(el('span','note','ما فيه مشاريع بعد.'));
   r.append(pk);return r;
+}
+function tagsPanel(){
+  const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn ghost','+ نوع جديد');
+  add.type='button';
+  add.onclick=()=>{
+    state.tags=Array.isArray(state.tags)?state.tags:[];
+    if(state.tags.length>=14)return;
+    state.tags.push({id:'t'+Date.now().toString(36),name:'نوع جديد',icon:'design'});
+    mark();renderAdmin();
+  };
+  h.append(el('b',null,'أنواع الأعمال (أيقونات المشاريع)'),add);r.append(h);
+  r.append(el('p','note','هذي الأيقونات اللي تظهر على الكروت وداخل المشروع تحت «الأنشطة». عدّل الاسم واختر الشكل (الأيقونة) من القائمة — المعاينة تتحدّث فورًا. تحذف أي نوع ما تبيه فيختفي من المشاريع تلقائيًا.'));
+  (state.tags||[]).forEach((t,i)=>{
+    const rw=el('div','crow');
+    const prev=el('span','mt mprev');prev.innerHTML=icSvg(t.icon);prev.append(document.createTextNode(t.name||''));
+    const inp=el('input');inp.value=t.name||'';inp.placeholder='اسم النوع';inp.setAttribute('aria-label','اسم النوع');
+    inp.oninput=()=>{t.name=inp.value;prev.replaceChildren();prev.innerHTML=icSvg(t.icon);prev.append(document.createTextNode(t.name||''));mark()};
+    const sel=el('select');sel.setAttribute('aria-label','شكل الأيقونة');
+    TAG_ICON_KEYS.forEach(k=>{const o=el('option',null,(ICONS[k]&&ICONS[k][1])||k);o.value=k;sel.append(o)});
+    sel.value=t.icon;
+    sel.onchange=()=>{t.icon=sel.value;prev.replaceChildren();prev.innerHTML=icSvg(t.icon);prev.append(document.createTextNode(t.name||''));mark()};
+    const btns=el('div','abtns'),del=ib(SVG_TRASH,'حذف النوع');let armed=false;
+    del.onclick=()=>{
+      if(!armed){armed=true;del.textContent='تأكيد؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000)}
+      else{state.tags.splice(i,1);mark();renderAdmin();renderGrid()}
+    };
+    btns.append(ib('↑','للأعلى',()=>move(state.tags,i,-1),i===0),ib('↓','للأسفل',()=>move(state.tags,i,1),i===state.tags.length-1),del);
+    rw.append(prev,inp,sel,btns);
+    r.append(rw);
+  });
+  if(!(state.tags||[]).length)r.append(el('p','note','ما فيه أنواع. اضغط «+ نوع جديد».'));
+  return r;
 }
 function badgesPanel(){
   const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn ghost','+ إضافة وسم');
@@ -1427,9 +1514,9 @@ function form(p,titleEl){
   const ca=el('select');Object.entries(CATS).forEach(([k,v])=>{const o=el('option',null,v);o.value=k;ca.append(o)});ca.value=p.cat;ca.onchange=()=>{p.cat=ca.value;mark()};
   const de=el('textarea');de.value=p.desc||'';de.oninput=()=>{p.desc=de.value;mark()};de.style.minHeight='130px';
   const pk=el('div','pick');
-  Object.entries(ICONS).forEach(([k,v])=>{const b=el('button','pk');b.innerHTML=v[0]+v[1];b.type='button';
-    const on=()=>(p.icons||[]).includes(k);b.setAttribute('aria-pressed',on());
-    b.onclick=()=>{p.icons=p.icons||[];p.icons=on()?p.icons.filter(x=>x!==k):[...p.icons,k];b.setAttribute('aria-pressed',on());mark()};pk.append(b)});
+  (state.tags||[]).forEach(t=>{const b=el('button','pk');b.innerHTML=icSvg(t.icon);b.append(document.createTextNode(t.name||''));b.type='button';
+    const on=()=>(p.icons||[]).includes(t.id);b.setAttribute('aria-pressed',on());
+    b.onclick=()=>{p.icons=p.icons||[];p.icons=on()?p.icons.filter(x=>x!==t.id):[...p.icons,t.id];b.setAttribute('aria-pressed',on());mark()};pk.append(b)});
   f.append(field('عنوان المشروع',ti),field('التصنيف',ca),field('الوصف',de),field('الأنشطة (أيقونات المشروع)',pk),
     field('الغلاف (يظهر على بطاقة المشروع فقط، الأفضل صورة عرضية 16:10)',coverBox(p)),
     field('صور المشروع (تظهر داخل المشروع بالترتيب، اسحبها لتغيير الترتيب)',gallery(p)));
@@ -1515,7 +1602,7 @@ async function save(){
       tree.push({path:'images/'+id+'.webp',mode:'100644',type:'blob',sha:bl.sha});
     }
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     /* Keep the embedded fallback JSON in index.html in sync so the static

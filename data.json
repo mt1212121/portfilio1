@@ -263,5 +263,52 @@
    "text": "تنفيذ سريع",
    "shape": "outline"
   }
+ ],
+ "tags": [
+  {
+   "id": "design",
+   "name": "تصميم",
+   "icon": "design"
+  },
+  {
+   "id": "brand",
+   "name": "هوية",
+   "icon": "brand"
+  },
+  {
+   "id": "web",
+   "name": "موقع",
+   "icon": "web"
+  },
+  {
+   "id": "app",
+   "name": "تطبيق",
+   "icon": "app"
+  },
+  {
+   "id": "code",
+   "name": "برمجة",
+   "icon": "code"
+  },
+  {
+   "id": "video",
+   "name": "مونتاج",
+   "icon": "video"
+  },
+  {
+   "id": "print",
+   "name": "مطبوعات",
+   "icon": "print"
+  },
+  {
+   "id": "social",
+   "name": "سوشيال",
+   "icon": "social"
+  },
+  {
+   "id": "write",
+   "name": "كتابة",
+   "icon": "write"
+  }
  ]
 }
