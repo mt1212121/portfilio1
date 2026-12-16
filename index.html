@@ -622,13 +622,7 @@ img,svg,video,canvas{max-width:100%}
 <section id="works"><div class="wrap">
   <h2>أعمالي</h2>
   <p class="sub">مختارات من الهويات والمواقع والتصاميم.</p>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-f="all">الكل</button>
-    <button class="tab" role="tab" aria-selected="false" data-f="brand">الهويات البصرية</button>
-    <button class="tab" role="tab" aria-selected="false" data-f="web">مواقع وتطبيقات</button>
-    <button class="tab" role="tab" aria-selected="false" data-f="social">سوشيال وبانرات</button>
-    <button class="tab" role="tab" aria-selected="false" data-f="print">كتب ومطبوعات</button>
-  </div>
+  <div class="tabs" role="tablist" id="tabs" data-dyn=""></div>
   <div class="grid" id="grid" data-dyn=""></div>
 </div></section>
 
@@ -702,12 +696,6 @@ img,svg,video,canvas{max-width:100%}
 
 <script>
 // hero slider is rendered dynamically from the chosen hero projects (see renderHero below)
-// tabs
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
-  document.querySelectorAll('#grid .card').forEach((c,i)=>{c.hidden=!(t.dataset.f==='all'||c.dataset.c===t.dataset.f);
-    if(!c.hidden){c.classList.remove('pop');c.style.animationDelay=(i*45)+'ms';void c.offsetWidth;c.classList.add('pop')}});
-});
 // mobile menu
 const menuBtn=document.getElementById('menuBtn'),navMenu=document.getElementById('navMenu');
 menuBtn.onclick=()=>{const open=navMenu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة')};
@@ -1106,6 +1094,13 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   if(!Array.isArray(state.badges)||!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.badges=state.badges.filter(b=>b&&typeof b==='object');
   state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text='';if(b.img&&!(b.img.id&&/^[0-9a-f]{32}$/.test(b.img.id)))b.img=null});
+  if(!Array.isArray(state.cats)||!state.cats.length)state.cats=CAT_DEFAULTS.map(c=>Object.assign({},c));
+  state.cats=state.cats.filter(c=>c&&typeof c==='object'&&c.id);
+  const seenC={};
+  state.cats=state.cats.filter(c=>{if(seenC[c.id])return false;seenC[c.id]=1;return true});
+  state.cats.forEach(c=>{c.name=String(c.name||c.id);c.hidden=!!c.hidden});
+  if(!state.cats.length)state.cats=CAT_DEFAULTS.map(c=>Object.assign({},c));
+  state.projects.forEach(p=>{if(!state.cats.some(c=>c.id===p.cat)){const d=CAT_DEFAULTS.find(x=>x.id===p.cat);state.cats.push({id:p.cat||'brand',name:(d&&d.name)||'قسم',hidden:false})}});
   state.theme=(state.theme&&typeof state.theme==='object')?state.theme:{};
   ['light','wine','dark'].forEach(m=>{const src=state.theme[m],out={};
     if(src&&typeof src==='object')TKEYS.forEach(k=>{const v=src[k];if(typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v))out[k]=v.toLowerCase()});
@@ -1119,7 +1114,7 @@ const BADGE_DEFAULTS=[
   {id:'b3',text:'هوية كاملة',shape:'corner'},
   {id:'b4',text:'تنفيذ سريع',shape:'outline'}
 ];
-function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;norm();applyThemeColors()}
+function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;if(d&&d.cats)state.cats=d.cats;norm();applyThemeColors()}
 const CATS={brand:'هويات بصرية',web:'مواقع وتطبيقات',social:'سوشيال وبانرات',print:'كتب ومطبوعات'};
 const ICON_PATHS={
 design:'<path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2.1-.95 2.1-2.1 0-.55-.2-1.05-.55-1.45-.3-.35-.48-.8-.48-1.28 0-.95.77-1.72 1.72-1.72h2.9a3.9 3.9 0 0 0 3.9-3.9C21.6 6.1 17.3 2.8 12 2.8ZM7.7 9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3-3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3 3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>',
@@ -1157,6 +1152,7 @@ const TAG_ICON_KEYS=Object.keys(ICON_PATHS);
 const TAG_DEFAULTS=Object.keys(ICONS).map(k=>({id:k,name:ICONS[k][1],icon:k}));
 const tagById=id=>{const t=(state.tags||[]).find(x=>x&&x.id===id);return t||null};
 const TKEYS=['bg','panel','panel2','text','muted','accent','accent2','line','btnText'];
+const CAT_DEFAULTS=[{id:'brand',name:'الهويات البصرية'},{id:'web',name:'مواقع وتطبيقات'},{id:'social',name:'سوشيال وبانرات'},{id:'print',name:'كتب ومطبوعات'}];
 norm();
 const GR=['c1','c2','c3','c4','c5','c6','c7','c8'];
 const okId=i=>typeof i==='string'&&/^[0-9a-f]{32}$/.test(i);
@@ -1218,6 +1214,31 @@ function card(p){
   return a;
 }
 function renderGrid(){$('#grid').replaceChildren(...state.projects.map(card))}
+/* ---------- works tabs (driven by state.cats) ---------- */
+let curFilter='all';
+function catName(id){const c=(state.cats||[]).find(x=>x.id===id);return c?c.name:(CATS[id]||'')}
+function applyFilter(){
+  document.querySelectorAll('#grid .card').forEach((c,i)=>{
+    const show=curFilter==='all'||c.dataset.c===curFilter;
+    c.hidden=!show;
+    if(show){c.classList.remove('pop');c.style.animationDelay=(i*45)+'ms';void c.offsetWidth;c.classList.add('pop')}
+  });
+}
+function renderTabs(){
+  const box=$('#tabs');if(!box)return;
+  const cats=(state.cats||[]).filter(c=>c&&c.id);
+  if(curFilter!=='all'&&!cats.some(c=>c.id===curFilter&&!c.hidden))curFilter='all';
+  const mk=(id,label)=>{
+    const b=el('button','tab',label);b.type='button';b.dataset.f=id;b.setAttribute('role','tab');
+    b.setAttribute('aria-selected',String(curFilter===id));
+    b.onclick=()=>{curFilter=id;renderTabs()};
+    return b;
+  };
+  box.replaceChildren(mk('all','الكل'));
+  cats.forEach(c=>{if(!c.hidden)box.append(mk(c.id,c.name))});
+  box.hidden=false;
+  applyFilter();
+}
 /* hero slider from the projects chosen in the admin panel (p.hero) */
 let heroTimer=null;
 const ACC_ICONS={
@@ -1282,7 +1303,7 @@ function renderHero(){
     const s=el('div','slide '+(GR.includes(p.g)?p.g:'c1')+(i===0?' on':''));
     if(p.cover&&okId(p.cover.id)){s.classList.add('hasimg');const im=el('img','simg');im.src=img(p.cover.id);im.alt=p.title||'';im.loading='lazy';s.append(im)}
     else s.append(el('span','glyph',(p.title||'?')[0]));
-    s.append(el('b',null,p.title||''),el('small',null,CATS[p.cat]||''));
+    s.append(el('b',null,p.title||''),el('small',null,catName(p.cat)));
     s.style.cursor='pointer';s.title='شوف تفاصيل المشروع';
     s.onclick=()=>openModal(p);
     box.insertBefore(s,dots);return s;
@@ -1298,7 +1319,7 @@ const modal=$('#modal');
 function openModal(p){
   const b=el('div','mbox'),x=el('button','mx','✕');x.setAttribute('aria-label','إغلاق');x.onclick=closeModal;
   b.append(x,el('h2',null,p.title||''));
-  const t=icons(p,true);t.prepend(el('span','mt',CATS[p.cat]||''));b.append(t);
+  const t=icons(p,true);if(catName(p.cat))t.prepend(el('span','mt',catName(p.cat)));b.append(t);
   if(p.desc)b.append(el('p','pre',p.desc));
   const shots=[];
   (p.images||[]).forEach(im=>{
@@ -1403,7 +1424,7 @@ async function sync(){
   GH.branch=GH.branch||rp.default_branch;
   try{
     const t=await api('/contents/data.json?ref='+encodeURIComponent(GH.branch),{raw:true,headers:{Accept:'application/vnd.github.raw+json'}});
-    setState(JSON.parse(t));renderGrid();renderClients();renderHero();renderAccounts();renderBadges();
+    setState(JSON.parse(t));renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();
   }catch(e){if(e.status!==404)throw e}
   synced=true;
 }
@@ -1453,13 +1474,13 @@ function renderAdmin(){
   const root=$('#admin'),w=el('div','wrap'),bar=el('div','abar');
   const nb=el('button','btn ghost','+ مشروع جديد');nb.type='button';nb.onclick=()=>{
     const p={id:'p'+Date.now().toString(36),title:'مشروع جديد',desc:'',cat:'brand',icons:[],images:[],cover:null,g:GR[Math.floor(Math.random()*GR.length)]};
-    state.projects.unshift(p);openId=p.id;mark();renderAdmin()};
+    state.projects.unshift(p);openId=p.id;mark();renderAdmin();renderGrid();renderTabs()};
   saveBtn=el('button','btn fill','حفظ ونشر');saveBtn.type='button';saveBtn.disabled=!dirty;saveBtn.onclick=save;
   const back=el('a','btn ghost','رجوع للموقع');back.href='#works';
   const lo=el('button','btn ghost','خروج');lo.type='button';lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   bar.append(el('h2',null,'لوحة التحكم'),nb,saveBtn,back,lo);
   statusEl=el('div','flash note',flash||(dirty?'فيه تعديلات غير محفوظة':''));flash='';
-  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel(),themePanel(),tagsPanel(),badgesPanel());
+  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel(),themePanel(),tagsPanel(),badgesPanel(),catsPanel());
   state.projects.forEach((p,i)=>w.append(row(p,i)));
   if(!state.projects.length)w.append(el('p','sub','ما فيه مشاريع. اضغط "+ مشروع جديد".'));
   root.replaceChildren(w);
@@ -1586,6 +1607,27 @@ function themePanel(){
     ? 'الوضع الحالي: فيه تخصيص محفوظ. زر ↺ بجانب أي لون يرجّعه للافتراضي.'
     : 'الوضع الحالي على ألوانه الافتراضية — أي تغيير تبدأه ينحفظ على هذا الوضع فقط.';
   r.append(foot);
+  return r;
+}
+function catsPanel(){
+  const r=el('div','arow'),h=el('div','ahead');
+  h.append(el('b',null,'أقسام الأعمال (التبويبات)'));r.append(h);
+  r.append(el('p','note','هذي التبويبات اللي تظهر فوق «أعمالي». قسّم كل مشروع من حقل «التصنيف» داخل نموذج المشروع، وأي قسم تبيه يختفي من الموقع (فاضي أو ما تبيه) اضغط «إخفاء» — التبويب يختفي فورًا ويرجع بضغطة «إظهار».'));
+  (state.cats||[]).forEach(c=>{
+    const n=(state.projects||[]).filter(p=>p.cat===c.id).length;
+    const rw=el('div','crow');
+    const nm=el('span','albl',c.name||c.id);
+    const cnt=el('span','note',n?('عدد الأعمال: '+n):'ما فيه أعمال في هذا القسم');
+    if(c.hidden)cnt.textContent+=' · مخفي الآن';
+    const tg=ib(c.hidden?'إظهار':'إخفاء',c.hidden?'إظهار التبويب في الموقع':'إخفاء التبويب من الموقع',()=>{
+      c.hidden=!c.hidden;mark();renderTabs();renderAdmin();
+    });
+    if(c.hidden)tg.classList.add('warn');
+    const btns=el('div','abtns');btns.append(tg);
+    rw.append(nm,cnt,btns);
+    r.append(rw);
+  });
+  if(!(state.cats||[]).length)r.append(el('p','note','ما فيه أقسام.'));
   return r;
 }
 function tagsPanel(){
@@ -1749,7 +1791,7 @@ function row(p,i){
   const del=ib(SVG_TRASH,'حذف المشروع');let armed=false;
   del.onclick=()=>{
     if(!armed){armed=true;del.textContent='تأكيد الحذف؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000)}
-    else{state.projects.splice(i,1);mark();renderAdmin()}};
+    else{state.projects.splice(i,1);mark();renderAdmin();renderGrid();renderTabs()}};
   bt.append(ib('↑','للأعلى',()=>move(state.projects,i,-1),i===0),ib('↓','للأسفل',()=>move(state.projects,i,1),i===state.projects.length-1),
     ib(openId===p.id?'إغلاق':'تعديل','تعديل',()=>{openId=openId===p.id?null:p.id;renderAdmin()}),del);
   h.append(th,t,bt);r.append(h);
@@ -1760,7 +1802,10 @@ function field(lbl,ctl){const l=el('label',null,lbl);const d=el('div');d.append(
 function form(p,titleEl){
   const f=el('div','aform');
   const ti=el('input');ti.value=p.title||'';ti.oninput=()=>{p.title=ti.value;titleEl.textContent=p.title||'بدون عنوان';mark()};
-  const ca=el('select');Object.entries(CATS).forEach(([k,v])=>{const o=el('option',null,v);o.value=k;ca.append(o)});ca.value=p.cat;ca.onchange=()=>{p.cat=ca.value;mark()};
+  const ca=el('select');(state.cats||[]).forEach(c=>{const o=el('option',null,c.name+(c.hidden?' (مخفي)':''));o.value=c.id;ca.append(o)});
+  if(!(state.cats||[]).some(c=>c.id===p.cat)){const o=el('option',null,catName(p.cat)||p.cat);o.value=p.cat;ca.append(o)}
+  ca.value=p.cat;
+  ca.onchange=()=>{p.cat=ca.value;mark();renderGrid();renderTabs();renderAdmin()};
   const de=el('textarea');de.value=p.desc||'';de.oninput=()=>{p.desc=de.value;mark()};de.style.minHeight='130px';
   const pk=el('div','pick');
   (state.tags||[]).forEach(t=>{const b=el('button','pk');b.innerHTML=iconMarkup(t);b.append(document.createTextNode(t.name||''));b.type='button';
@@ -1851,7 +1896,7 @@ async function save(){
       tree.push({path:'images/'+id+'.webp',mode:'100644',type:'blob',sha:bl.sha});
     }
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     /* Keep the embedded fallback JSON in index.html in sync so the static
@@ -1895,7 +1940,7 @@ document.addEventListener('click',e=>{
 });
 (async()=>{
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
-  renderGrid();renderClients();renderHero();renderAccounts();renderBadges();
+  renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();
   /* scroll reveal */
   const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .tags-strip');
   if('IntersectionObserver' in window){
