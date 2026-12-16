@@ -221,6 +221,18 @@ section{padding:64px 0}
 .ipk:hover{transform:translateY(-1px);border-color:var(--accent)}
 .ipk svg{width:20px;height:20px;fill:var(--accent);stroke:none}
 .ipk[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
+.ipk-up{border-style:dashed;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.ipk-img{padding:4px;overflow:hidden}
+.ipk-img img{width:100%;height:100%;object-fit:contain;display:block}
+.ipk.busy{opacity:.45;pointer-events:none}
+img.cic{object-fit:contain;display:inline-block}
+.mt img.cic,.mprev img.cic{width:14px;height:14px;vertical-align:-2px;margin-inline-end:3px}
+.ico img.cic{width:18px;height:18px}
+.pk img.cic{width:16px;height:16px;vertical-align:-3px;margin-inline-end:4px}
+.tagib img.cic{width:22px;height:22px}
+.tagib>input{display:none}
+.tg img.tgi{height:26px;width:auto;max-width:150px;object-fit:contain;display:block}
+.bprev img.tgi{height:20px;max-width:120px}
 @media(prefers-reduced-motion:reduce){.ipk:hover{transform:none}}
 @media(max-width:720px){.tags-strip{height:104px}.tg{font-size:14px;padding:7px 13px}.t4{display:none}.t2{inset-inline-start:10%}.t3{inset-inline-start:48%}.t5{display:none}}
 @media (prefers-reduced-motion:reduce){.tg{animation:none!important;opacity:1!important}}
@@ -1068,11 +1080,11 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   if(typeof state.social.behance!=='string')state.social.behance='';
   if(!Array.isArray(state.tags)||!state.tags.length)state.tags=TAG_DEFAULTS.map(t=>Object.assign({},t));
   state.tags=state.tags.filter(t=>t&&typeof t==='object');
-  state.tags.forEach(t=>{if(typeof t.id!=='string'||!t.id)t.id='t'+Math.random().toString(36).slice(2,8);if(typeof t.name!=='string')t.name='';if(TAG_ICON_KEYS.indexOf(t.icon)<0)t.icon='design'});
+  state.tags.forEach(t=>{if(typeof t.id!=='string'||!t.id)t.id='t'+Math.random().toString(36).slice(2,8);if(typeof t.name!=='string')t.name='';if(TAG_ICON_KEYS.indexOf(t.icon)<0)t.icon='design';if(t.img&&!(t.img.id&&/^[0-9a-f]{32}$/.test(t.img.id)))t.img=null});
   if(!state.tags.length)state.tags=TAG_DEFAULTS.map(t=>Object.assign({},t));
   if(!Array.isArray(state.badges)||!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.badges=state.badges.filter(b=>b&&typeof b==='object');
-  state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text=''});
+  state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text='';if(b.img&&!(b.img.id&&/^[0-9a-f]{32}$/.test(b.img.id)))b.img=null});
   if(!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.projects.forEach(p=>{if(p.cover===undefined)p.cover=(p.images||[]).shift()||null})}
 const BADGE_SHAPES=[['pill','كبسولة'],['soft','ناعم'],['outline','إطار'],['block','كتلة'],['corner','زاوية']];
@@ -1124,6 +1136,9 @@ const GR=['c1','c2','c3','c4','c5','c6','c7','c8'];
 const okId=i=>typeof i==='string'&&/^[0-9a-f]{32}$/.test(i);
 const pending={};
 const img=id=>(pending[id]&&pending[id].url)||'images/'+id+'.webp';
+/* a tag/badge can carry its own uploaded icon (t.img / b.img = {id}); it wins over the built-in shape */
+const hasImg=x=>!!(x&&x.img&&/^[0-9a-f]{32}$/.test(x.img.id||''));
+const iconMarkup=t=>hasImg(t)?'<img class="cic" src="'+img(t.img.id)+'" alt="">':icSvg(t.icon);
 
 function cover(p){
   const d=el('div','cover '+(GR.includes(p.g)?p.g:'c1')),im=p.cover;
@@ -1134,8 +1149,8 @@ function cover(p){
 function icons(p,labels){
   const w=el('div',labels?'mtags':'icons');
   (p.icons||[]).forEach(k=>{const t=tagById(k);if(!t)return;
-    if(labels){const s=el('span','mt');s.innerHTML=icSvg(t.icon);s.append(document.createTextNode(t.name||''));w.append(s)}
-    else{const s=el('span','ico');s.innerHTML=icSvg(t.icon);s.title=t.name||'';w.append(s)}});
+    if(labels){const s=el('span','mt');s.innerHTML=iconMarkup(t);s.append(document.createTextNode(t.name||''));w.append(s)}
+    else{const s=el('span','ico');s.innerHTML=iconMarkup(t);s.title=t.name||'';w.append(s)}});
   return w;
 }
 function card(p){
@@ -1176,7 +1191,7 @@ function renderAccounts(){
   row.replaceChildren(...nodes);
 }
 function renderBadges(){
-  const list=(state.badges||[]).filter(b=>b&&(b.text||'').trim());
+  const list=(state.badges||[]).filter(b=>b&&((b.text||'').trim()||hasImg(b)));
   const rots=['-6deg','4deg','-3deg','6deg','-5deg'];
   const paint=(box,items)=>{
     if(!box)return;
@@ -1184,7 +1199,10 @@ function renderBadges(){
     box.classList.toggle('flow',items.length>5);
     items.slice(0,5).forEach((b,i)=>{
       const sp=el('span','tg sh-'+(b.shape||'pill')+' t'+(i+1));
-      sp.textContent=String(b.text).trim();
+      const pic=hasImg(b);
+      if(pic){const im=el('img','tgi');im.src=img(b.img.id);im.alt=String(b.text||'');sp.append(im)}
+      const tx=String(b.text||'').trim();
+      if(tx||!pic)sp.append(document.createTextNode(tx));
       sp.style.setProperty('--r',rots[i]||'0deg');
       box.append(sp);
     });
@@ -1368,6 +1386,7 @@ async function route(){
 const SVG_TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5h7l1 2h3.7v2.3H3.8V4.5h3.7l1-2Zm-2 4.3h11l-.9 12.7a2 2 0 0 1-2 1.9H9.4a2 2 0 0 1-2-1.9L6.5 6.8Z"/></svg>';
 const SVG_IMG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 3.5h16A1.5 1.5 0 0 1 21.5 5v14a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 19V5A1.5 1.5 0 0 1 4 3.5Zm1.5 2v13h13V5.5h-13Z"/><circle cx="9" cy="9" r="1.7"/><path d="M5.5 17.8l4.2-4.2 2.9 2.9 2.4-2.4 3.5 3.5v.9H5.5v-.7Z"/></svg>';
 const SVG_UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l6.2 6.2h-4v8.2h-4.4V9h-4L12 2.8Z"/><path d="M4 19.4h16v2.1H4v-2.1Z"/></svg>';
+const SVG_UPIMG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 4.2h10.6v2.2H5.8v11.4h11.4v-8.4h2.2v10.6H3.6V4.2Z"/><path d="M17.3 2.2h2.2v3.1h3.1v2.2h-3.1V10.6h-2.2V7.5h-3.1V5.3h3.1V2.2Z"/></svg>';
 function ziSpan(s){const e=el('span','zi');e.innerHTML=s;return e}
 const ib=(t,label,fn,dis)=>{const b=el('button','ib');if(t&&t[0]==='<')b.innerHTML=t;else b.textContent=t||'';b.type='button';b.setAttribute('aria-label',label);b.title=label;b.disabled=!!dis;if(fn)b.onclick=fn;return b};
 function move(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];mark();renderAdmin();renderBadges()}
@@ -1431,14 +1450,14 @@ function tagsPanel(){
     mark();renderAdmin();
   };
   h.append(el('b',null,'أنواع الأعمال (أيقونات المشاريع)'),add);r.append(h);
-  r.append(el('p','note','هذي الأيقونات اللي تظهر على الكروت وداخل المشروع تحت «الأنشطة». عدّل الاسم، واضغط مربّع الأيقونة بجانب الاسم لتفتح لوحة الأشكال وتختار الشكل اللي تبيه بنفسك (٢٥ شكلًا) — المعاينة تتحدّث فورًا. تحذف أي نوع ما تبيه فيختفي من المشاريع تلقائيًا.'));
+  r.append(el('p','note','هذي الأيقونات اللي تظهر على الكروت وداخل المشروع تحت «الأنشطة». عدّل الاسم، واضغط مربّع الأيقونة بجانب الاسم لتفتح لوحة الأشكال وتختار الشكل اللي تبيه بنفسك (٢٥ شكلًا)، أو اضغط مربّع الرفع لتحط صورة من تصميمك — المعاينة تتحدّث فورًا. تحذف أي نوع ما تبيه فيختفي من المشاريع تلقائيًا.'));
   (state.tags||[]).forEach((t,i)=>{
     const rw=el('div','crow');
-    const prev=el('span','mt mprev');prev.innerHTML=icSvg(t.icon);prev.append(document.createTextNode(t.name||''));
+    const prev=el('span','mt mprev');prev.innerHTML=iconMarkup(t);prev.append(document.createTextNode(t.name||''));
     const inp=el('input');inp.value=t.name||'';inp.placeholder='اسم النوع';inp.setAttribute('aria-label','اسم النوع');
-    inp.oninput=()=>{t.name=inp.value;prev.replaceChildren();prev.innerHTML=icSvg(t.icon);prev.append(document.createTextNode(t.name||''));mark()};
-    const pickBtn=el('button','tagib');pickBtn.type='button';pickBtn.innerHTML=icSvg(t.icon);
-    pickBtn.title='اختر شكل الأيقونة';pickBtn.setAttribute('aria-label','اختر شكل الأيقونة — '+(ICON_LABELS[t.icon]||t.icon));
+    inp.oninput=()=>{t.name=inp.value;prev.replaceChildren();prev.innerHTML=iconMarkup(t);prev.append(document.createTextNode(t.name||''));mark()};
+    const pickBtn=el('button','tagib');pickBtn.type='button';pickBtn.innerHTML=iconMarkup(t);
+    pickBtn.title='اختر شكل الأيقونة أو ارفع صورتك';pickBtn.setAttribute('aria-label','اختر شكل الأيقونة — '+(ICON_LABELS[t.icon]||t.icon));
     pickBtn.setAttribute('aria-expanded',String(tagIconOpen===t.id));
     pickBtn.onclick=()=>{tagIconOpen=tagIconOpen===t.id?null:t.id;renderAdmin()};
     const btns=el('div','abtns'),del=ib(SVG_TRASH,'حذف النوع');let armed=false;
@@ -1450,11 +1469,32 @@ function tagsPanel(){
     rw.append(prev,inp,pickBtn,btns);
     if(tagIconOpen===t.id){
       const pk=el('div','ipick');pk.setAttribute('role','group');pk.setAttribute('aria-label','أشكال الأيقونات');
+      const custom=hasImg(t);
+      const up=el('label','ipk ipk-up');up.title='ارفع أيقونة من جهازك (PNG أو JPG أو WebP)';
+      up.setAttribute('aria-label','رفع أيقونة من جهازك');up.innerHTML=SVG_UPIMG;
+      const fi=el('input');fi.type='file';fi.accept='image/png,image/jpeg,image/webp';fi.hidden=true;
+      fi.onchange=async()=>{
+        const f=fi.files&&fi.files[0];fi.value='';
+        if(!f)return;
+        up.classList.add('busy');
+        const id=await put(f,512);
+        if(id){t.img={id};tagIconOpen=null;mark();flash='تم رفع الأيقونة — باقي «حفظ ونشر».';renderAdmin();renderGrid()}
+        else renderAdmin();
+      };
+      up.append(fi);pk.append(up);
+      if(custom){
+        const im=el('button','ipk ipk-img');im.type='button';im.innerHTML='<img src="'+img(t.img.id)+'" alt="">';
+        im.title='صورتك مستخدمة الآن — اضغط للإزالة والعودة للأشكال';
+        im.setAttribute('aria-label','صورتك مستخدمة الآن — اضغط للإزالة والعودة للأشكال');
+        im.setAttribute('aria-pressed','true');
+        im.onclick=()=>{t.img=null;mark();renderAdmin();renderGrid()};
+        pk.append(im);
+      }
       TAG_ICON_KEYS.forEach(k=>{
         const b=el('button','ipk');b.type='button';b.innerHTML=icSvg(k);
         const lab=ICON_LABELS[k]||k;b.title=lab;b.setAttribute('aria-label',lab);
-        b.setAttribute('aria-pressed',String(t.icon===k));
-        b.onclick=()=>{t.icon=k;tagIconOpen=null;mark();renderAdmin();renderGrid()};
+        b.setAttribute('aria-pressed',String(!custom&&t.icon===k));
+        b.onclick=()=>{t.icon=k;t.img=null;tagIconOpen=null;mark();renderAdmin();renderGrid()};
         pk.append(b);
       });
       rw.append(pk);
@@ -1474,24 +1514,44 @@ function badgesPanel(){
     mark();renderAdmin();renderBadges();
   };
   h.append(el('b',null,'الأوسمة والتاقات (الشريط العائم)'),add);r.append(h);
-  r.append(el('p','note','اكتب الاسم واختر الشكل: كبسولة · ناعم · إطار · كتلة · زاوية. تظهر أول ٥ أوسمة في الشريط العائم فوق «خدماتي»، وأكثر من ٥ يترتب تلقائيًا في صفوف. الشكل يتحدث في المعاينة الصغيرة فورًا، وفي الموقع بعد «حفظ ونشر». الحد الأقصى ٨.'));
+  r.append(el('p','note','اكتب الاسم واختر الشكل: كبسولة · ناعم · إطار · كتلة · زاوية — أو اضغط زر الصورة لترفع صورة من تصميمك تظهر مكان النص (وتقدر تشيلها بأي وقت). تظهر أول ٥ أوسمة في الشريط العائم فوق «خدماتي»، وأكثر من ٥ يترتب تلقائيًا في صفوف. الشكل يتحدث في المعاينة الصغيرة فورًا، وفي الموقع بعد «حفظ ونشر». الحد الأقصى ٨.'));
   (state.badges||[]).forEach((b,i)=>{
     const rw=el('div','crow');
     const prev=el('span','tg sh-'+(b.shape||'pill')+' bprev');
-    prev.textContent=(b.text||'وسم');
+    const fill=()=>{
+      prev.replaceChildren();
+      const pic=hasImg(b);
+      if(pic){const im=el('img','tgi');im.src=img(b.img.id);im.alt='';prev.append(im)}
+      const tx=(b.text||'').trim();
+      if(tx||!pic)prev.append(document.createTextNode(tx||'وسم'));
+    };
+    fill();
     const inp=el('input');inp.value=b.text||'';inp.placeholder='اسم الوسم';inp.setAttribute('aria-label','اسم الوسم');
-    inp.oninput=()=>{b.text=inp.value;prev.textContent=inp.value||'وسم';mark();renderBadges()};
+    inp.oninput=()=>{b.text=inp.value;fill();mark();renderBadges()};
     const sel=el('select');sel.setAttribute('aria-label','شكل الوسم');
     BADGE_SHAPES.forEach(([k,label])=>{const o=el('option',null,label);o.value=k;sel.append(o)});
     sel.value=b.shape||'pill';
     sel.onchange=()=>{b.shape=sel.value;prev.className='tg sh-'+b.shape+' bprev';mark();renderBadges()};
+    const up=el('label','tagib');up.title='ارفع صورة للوسم من جهازك';up.setAttribute('aria-label','ارفع صورة للوسم من جهازك');up.innerHTML=SVG_UPIMG;
+    const bfi=el('input');bfi.type='file';bfi.accept='image/png,image/jpeg,image/webp';bfi.hidden=true;
+    bfi.onchange=async()=>{
+      const f=bfi.files&&bfi.files[0];bfi.value='';
+      if(!f)return;
+      up.classList.add('busy');
+      const id=await put(f,700);
+      if(id){b.img={id};mark();flash='تم رفع صورة الوسم — باقي «حفظ ونشر».';renderAdmin();renderBadges()}
+      else renderAdmin();
+    };
+    up.append(bfi);
     const btns=el('div','abtns'),del=ib(SVG_TRASH,'حذف الوسم');let armed=false;
     del.onclick=()=>{
       if(!armed){armed=true;del.textContent='تأكيد؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000)}
       else{state.badges.splice(i,1);mark();renderAdmin();renderBadges()}
     };
-    btns.append(ib('↑','للأعلى',()=>move(state.badges,i,-1),i===0),ib('↓','للأسفل',()=>move(state.badges,i,1),i===state.badges.length-1),del);
-    rw.append(prev,inp,sel,btns);
+    btns.append(ib('↑','للأعلى',()=>move(state.badges,i,-1),i===0),ib('↓','للأسفل',()=>move(state.badges,i,1),i===state.badges.length-1));
+    if(hasImg(b))btns.append(ib('✕','إزالة صورة الوسم',()=>{b.img=null;mark();renderAdmin();renderBadges()}));
+    btns.append(del);
+    rw.append(prev,inp,sel,up,btns);
     r.append(rw);
   });
   if(!(state.badges||[]).length)r.append(el('p','note','ما فيه أوسمة. اضغط «+ إضافة وسم».'));
@@ -1555,7 +1615,7 @@ function form(p,titleEl){
   const ca=el('select');Object.entries(CATS).forEach(([k,v])=>{const o=el('option',null,v);o.value=k;ca.append(o)});ca.value=p.cat;ca.onchange=()=>{p.cat=ca.value;mark()};
   const de=el('textarea');de.value=p.desc||'';de.oninput=()=>{p.desc=de.value;mark()};de.style.minHeight='130px';
   const pk=el('div','pick');
-  (state.tags||[]).forEach(t=>{const b=el('button','pk');b.innerHTML=icSvg(t.icon);b.append(document.createTextNode(t.name||''));b.type='button';
+  (state.tags||[]).forEach(t=>{const b=el('button','pk');b.innerHTML=iconMarkup(t);b.append(document.createTextNode(t.name||''));b.type='button';
     const on=()=>(p.icons||[]).includes(t.id);b.setAttribute('aria-pressed',on());
     b.onclick=()=>{p.icons=p.icons||[];p.icons=on()?p.icons.filter(x=>x!==t.id):[...p.icons,t.id];b.setAttribute('aria-pressed',on());mark()};pk.append(b)});
   f.append(field('عنوان المشروع',ti),field('التصنيف',ca),field('الوصف',de),field('الأنشطة (أيقونات المشروع)',pk),
@@ -1575,10 +1635,10 @@ function zone(kids,multiple,onFiles){
     if(fs.length)onFiles(multiple?fs:fs.slice(0,1))});
   return z;
 }
-async function put(f){
+async function put(f,max){
   if(!/^image\/(jpeg|png|webp)$/.test(f.type)){flash='الصيغة غير مدعومة ('+f.name+'). استخدم PNG أو JPG أو WebP.';return null}
   try{
-    const b=await shrink(f),a=new Uint8Array(16);crypto.getRandomValues(a);
+    const b=await shrink(f,max||1800),a=new Uint8Array(16);crypto.getRandomValues(a);
     const id=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
     pending[id]={blob:b,url:URL.createObjectURL(b),saved:false};
     return id;
@@ -1623,9 +1683,9 @@ function gallery(p){
     renderAdmin()});
   w.append(grid,z,note);return w;
 }
-async function shrink(f){
+async function shrink(f,max){
   if(!/^image\/(jpeg|png|webp)$/.test(f.type))return f;
-  const bm=await createImageBitmap(f),k=Math.min(1,1800/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+  const bm=await createImageBitmap(f),k=Math.min(1,(max||1800)/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
   c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(b=>r(b||f),'image/webp',.88));
 }
@@ -1633,7 +1693,7 @@ async function save(){
   saveBtn.disabled=true;statusEl.textContent='جاري النشر...';
   try{
     const used=new Set(),u=x=>{if(x&&x.id)used.add(x.id)};
-    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));
+    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));
     const todo=Object.keys(pending).filter(id=>!pending[id].saved&&used.has(id));
     const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
     const tree=[];
