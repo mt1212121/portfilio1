@@ -212,6 +212,16 @@ section{padding:64px 0}
 .tags-strip.flow .tg{position:static}
 .bprev{position:static!important;font-size:13px;padding:6px 12px;box-shadow:none;opacity:1!important;transform:none!important;animation:none!important;white-space:nowrap;min-width:96px;justify-content:center}
 .mprev{min-width:112px;justify-content:center;text-align:center}
+.tagib{width:44px;height:38px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;flex:none}
+.tagib:hover{border-color:var(--accent)}
+.tagib svg{width:20px;height:20px;fill:var(--accent);stroke:none}
+.tagib[aria-expanded="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--bg))}
+.ipick{flex:1 0 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin-top:6px;padding:10px;border:1px dashed var(--line);border-radius:16px;background:var(--panel2)}
+.ipk{aspect-ratio:1;display:grid;place-items:center;border-radius:11px;border:1px solid transparent;background:var(--panel);cursor:pointer;padding:0;transition:transform .15s,border-color .15s}
+.ipk:hover{transform:translateY(-1px);border-color:var(--accent)}
+.ipk svg{width:20px;height:20px;fill:var(--accent);stroke:none}
+.ipk[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
+@media(prefers-reduced-motion:reduce){.ipk:hover{transform:none}}
 @media(max-width:720px){.tags-strip{height:104px}.tg{font-size:14px;padding:7px 13px}.t4{display:none}.t2{inset-inline-start:10%}.t3{inset-inline-start:48%}.t5{display:none}}
 @media (prefers-reduced-motion:reduce){.tg{animation:none!important;opacity:1!important}}
 .chip span{width:8px;height:18px;border-radius:4px 2px 4px 2px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
@@ -1084,6 +1094,26 @@ video:'<path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-1.8 5.
 print:'<path d="M7 2.5h10V8H7V2.5ZM5.2 8h13.6A3.2 3.2 0 0 1 22 11.2V17h-3.8v-2.2H5.8V17H2v-5.8A3.2 3.2 0 0 1 5.2 8Z"/><path fill-rule="evenodd" d="M6.3 13.6h11.4v7.9H6.3v-7.9Zm1.9 2.5h7.6v1.3H8.2v-1.3Zm0 2.5h7.6v1.3H8.2v-1.3Z"/>',
 social:'<path d="M3 10.2A1.7 1.7 0 0 1 4.7 8.5h2.5L14.5 4v16L7.2 15.5H4.7A1.7 1.7 0 0 1 3 13.8v-3.6ZM7.2 15.5V19a2.4 2.4 0 0 0 4.8 0v-1.8l-4.8-1.7Z"/><path d="M17.6 8.3a5.2 5.2 0 0 1 0 7.4l-1.5-1.7a3.4 3.4 0 0 0 0-4l1.5-1.7Z"/>',
 write:'<path fill-rule="evenodd" d="M12 2.5l6.2 16.7L12 15.8l-6.2 3.4L12 2.5Zm0 6.6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/>'};
+/* extra icon shapes selectable for a tag (added in v1.8) */
+Object.assign(ICON_PATHS,{
+  star:'<path d="M12 2.3l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 18.1l-6.2 3.3 1.2-6.9-5-4.9 6.9-1L12 2.3Z"/>',
+  spark:'<path d="M10.8 2.2l1.9 5.3 5.3 1.9-5.3 1.9-1.9 5.3-1.9-5.3L3.6 9.4l5.3-1.9 1.9-5.3Z"/><path d="M18.2 13.9l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1 1-2.7Z"/>',
+  pen:'<path d="M16.3 2.4l5.3 5.3-2.7 2.7-5.3-5.3 2.7-2.7ZM12 6.7l5.3 5.3-9.4 9.4H2.6v-5.3L12 6.7Z"/>',
+  drop:'<path d="M12 2.4s6.7 7.3 6.7 11.7A6.7 6.7 0 1 1 5.3 14.1C5.3 9.7 12 2.4 12 2.4Z"/>',
+  camera:'<path fill-rule="evenodd" d="M8.4 4.2l1.3-2h4.6l1.3 2H20a2 2 0 0 1 2 2v11.4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2h4.4ZM12 7.9a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Z"/>',
+  layers:'<path d="M12 2.4l9.4 5-9.4 5-9.4-5 9.4-5Z"/><path d="M12 14.9l7.6-4 1.8 1-9.4 5-9.4-5 1.8-1 7.6 4Z"/>',
+  grid:'<path d="M3 3h8v8H3V3Zm10 0h8v8h-8V3ZM3 13h8v8H3v-8Zm10 0h8v8h-8v-8Z"/>',
+  box:'<path d="M12 2.2l9.4 4.9v9.8L12 21.8 2.6 16.9V7.1L12 2.2Zm0 2.6L6 7.8l6 3.2 6-3.2-6-3h0ZM4.7 9.8v5.7l5.9 3.1v-5.7L4.7 9.8Zm8.7 8.8l5.9-3.1V9.8l-5.9 3.1v5.7Z" fill-rule="evenodd"/>',
+  globe:'<path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 1.9c1 0 2 1.2 2.6 3.1H9.4c.6-1.9 1.6-3.1 2.6-3.1ZM7.4 9.6h9.2a11.6 11.6 0 0 1 0 4.8H7.4a11.6 11.6 0 0 1 0-4.8Zm-1.9 0v4.8H3.9a8 8 0 0 1 0-4.8h1.6Zm13 0h1.6a8 8 0 0 1 0 4.8h-1.6v-4.8ZM9.4 16.5h5.2c-.6 1.9-1.6 3.1-2.6 3.1s-2-1.2-2.6-3.1Z"/>',
+  heart:'<path d="M12 21.2S2.9 15.6 2.9 10.2A5 5 0 0 1 12 7.1a5 5 0 0 1 9.1 3.1c0 5.4-9.1 11-9.1 11Z"/>',
+  bolt:'<path d="M13.9 2.1L4.6 13.6h5.7l-1 8.3 9.1-11.9h-5.6l1.1-7.9Z"/>',
+  crown:'<path d="M2.2 6.5l4.6 3.3L12 3.2l5.2 6.6 4.6-3.3-2 12.3H4.2L2.2 6.5Z"/>',
+  diamond:'<path d="M7.5 2.6h9l5 5.6L12 21.5 2.5 8.2l5-5.6Z"/>',
+  chat:'<path d="M4 3.3h16A1.9 1.9 0 0 1 21.9 5.2v9.3a1.9 1.9 0 0 1-1.9 1.9h-7.7L7 21.3v-4.9H4a1.9 1.9 0 0 1-1.9-1.9V5.2A1.9 1.9 0 0 1 4 3.3Z"/>',
+  chart:'<path d="M3.3 20.7V3.3h2.3v15.1h15.1v2.3H3.3Z"/><path d="M7.5 16.3V9.4h3v6.9h-3Zm5.2 0V6h3v10.3h-3Zm5.2 0v-4.8h3v4.8h-3Z"/>',
+  music:'<path d="M8.9 18.5a2.7 2.7 0 1 1 0-5.4V3.4l9.6 2.1v9.3a2.7 2.7 0 1 1-2.3-2.7V7.6l-5-1.1v12Z"/>',
+});
+const ICON_LABELS={design:'تصميم',brand:'هوية',web:'موقع',app:'تطبيق',code:'برمجة',video:'مونتاج',print:'مطبوعات',social:'سوشيال',write:'كتابة',star:'نجمة',spark:'بريق',pen:'قلم',drop:'قطرة',camera:'كاميرا',layers:'طبقات',grid:'مربعات',box:'صندوق',globe:'كرة أرضية',heart:'قلب',bolt:'برق',crown:'تاج',diamond:'جوهرة',chat:'محادثة',chart:'إحصاء',music:'موسيقى'};
 const icSvg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICON_PATHS[k]||'')+'</svg>';
 const ICONS={design:[icSvg('design'),'تصميم'],brand:[icSvg('brand'),'هوية'],web:[icSvg('web'),'موقع'],app:[icSvg('app'),'تطبيق'],code:[icSvg('code'),'برمجة'],video:[icSvg('video'),'مونتاج'],print:[icSvg('print'),'مطبوعات'],social:[icSvg('social'),'سوشيال'],write:[icSvg('write'),'كتابة']};
 const TAG_ICON_KEYS=Object.keys(ICON_PATHS);
@@ -1320,7 +1350,7 @@ function renderLogin(err){
   w.append(f);root.replaceChildren(w);
 }
 /* ---------- admin ---------- */
-let dragIdx=null,canEdit=false,dirty=false,openId=null,flash='',assets=null,saveBtn,statusEl;
+let dragIdx=null,canEdit=false,dirty=false,openId=null,flash='',assets=null,saveBtn,statusEl,tagIconOpen=null;
 function mark(){dirty=true;if(saveBtn)saveBtn.disabled=false;if(statusEl)statusEl.textContent='فيه تعديلات غير محفوظة'}
 async function route(){
   const on=location.hash==='#admin';
@@ -1401,23 +1431,34 @@ function tagsPanel(){
     mark();renderAdmin();
   };
   h.append(el('b',null,'أنواع الأعمال (أيقونات المشاريع)'),add);r.append(h);
-  r.append(el('p','note','هذي الأيقونات اللي تظهر على الكروت وداخل المشروع تحت «الأنشطة». عدّل الاسم واختر الشكل (الأيقونة) من القائمة — المعاينة تتحدّث فورًا. تحذف أي نوع ما تبيه فيختفي من المشاريع تلقائيًا.'));
+  r.append(el('p','note','هذي الأيقونات اللي تظهر على الكروت وداخل المشروع تحت «الأنشطة». عدّل الاسم، واضغط مربّع الأيقونة بجانب الاسم لتفتح لوحة الأشكال وتختار الشكل اللي تبيه بنفسك (٢٥ شكلًا) — المعاينة تتحدّث فورًا. تحذف أي نوع ما تبيه فيختفي من المشاريع تلقائيًا.'));
   (state.tags||[]).forEach((t,i)=>{
     const rw=el('div','crow');
     const prev=el('span','mt mprev');prev.innerHTML=icSvg(t.icon);prev.append(document.createTextNode(t.name||''));
     const inp=el('input');inp.value=t.name||'';inp.placeholder='اسم النوع';inp.setAttribute('aria-label','اسم النوع');
     inp.oninput=()=>{t.name=inp.value;prev.replaceChildren();prev.innerHTML=icSvg(t.icon);prev.append(document.createTextNode(t.name||''));mark()};
-    const sel=el('select');sel.setAttribute('aria-label','شكل الأيقونة');
-    TAG_ICON_KEYS.forEach(k=>{const o=el('option',null,(ICONS[k]&&ICONS[k][1])||k);o.value=k;sel.append(o)});
-    sel.value=t.icon;
-    sel.onchange=()=>{t.icon=sel.value;prev.replaceChildren();prev.innerHTML=icSvg(t.icon);prev.append(document.createTextNode(t.name||''));mark()};
+    const pickBtn=el('button','tagib');pickBtn.type='button';pickBtn.innerHTML=icSvg(t.icon);
+    pickBtn.title='اختر شكل الأيقونة';pickBtn.setAttribute('aria-label','اختر شكل الأيقونة — '+(ICON_LABELS[t.icon]||t.icon));
+    pickBtn.setAttribute('aria-expanded',String(tagIconOpen===t.id));
+    pickBtn.onclick=()=>{tagIconOpen=tagIconOpen===t.id?null:t.id;renderAdmin()};
     const btns=el('div','abtns'),del=ib(SVG_TRASH,'حذف النوع');let armed=false;
     del.onclick=()=>{
       if(!armed){armed=true;del.textContent='تأكيد؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000)}
       else{state.tags.splice(i,1);mark();renderAdmin();renderGrid()}
     };
     btns.append(ib('↑','للأعلى',()=>move(state.tags,i,-1),i===0),ib('↓','للأسفل',()=>move(state.tags,i,1),i===state.tags.length-1),del);
-    rw.append(prev,inp,sel,btns);
+    rw.append(prev,inp,pickBtn,btns);
+    if(tagIconOpen===t.id){
+      const pk=el('div','ipick');pk.setAttribute('role','group');pk.setAttribute('aria-label','أشكال الأيقونات');
+      TAG_ICON_KEYS.forEach(k=>{
+        const b=el('button','ipk');b.type='button';b.innerHTML=icSvg(k);
+        const lab=ICON_LABELS[k]||k;b.title=lab;b.setAttribute('aria-label',lab);
+        b.setAttribute('aria-pressed',String(t.icon===k));
+        b.onclick=()=>{t.icon=k;tagIconOpen=null;mark();renderAdmin();renderGrid()};
+        pk.append(b);
+      });
+      rw.append(pk);
+    }
     r.append(rw);
   });
   if(!(state.tags||[]).length)r.append(el('p','note','ما فيه أنواع. اضغط «+ نوع جديد».'));
