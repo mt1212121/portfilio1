@@ -433,6 +433,11 @@ body{background-image:radial-gradient(var(--line) 1.5px,transparent 1.6px);backg
 .ib:disabled{opacity:.35;cursor:default}.ib.warn{background:#b42318;color:#fff;border-color:#b42318}
 .aform{display:grid;gap:12px;margin-top:14px}.aform label{font-weight:600;font-size:14px}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
+.catpick{margin:10px 0 6px}
+.pkn{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-inline-start:7px;padding:0 5px;border-radius:999px;font-size:11px;font-style:normal;background:rgba(0,0,0,.08);background:color-mix(in srgb,currentColor 16%,transparent);vertical-align:1px}
+.pk.off{background:transparent;border-style:dashed;color:var(--muted)}
+.pk.more{border-style:dashed;color:var(--muted);background:transparent}
+.pk.more:hover{color:var(--accent);border-color:var(--accent)}
 .pk{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;font-family:inherit}
 .pk[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--btn-text)}
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -1664,6 +1669,24 @@ function admStats(){
   });
   return box;
 }
+function catsChips(){
+  const box=el('div','pick catpick');
+  state.cats.forEach(c=>{
+    const n=state.projects.filter(x=>x.cat===c.id).length;
+    const b=el('button','pk');b.type='button';
+    b.setAttribute('aria-pressed',c.hidden?'false':'true');
+    if(c.hidden)b.classList.add('off');
+    b.append(el('span',null,c.name));
+    b.append(el('i','pkn',String(n)));
+    b.title=c.hidden?'مخفي — اضغط لإظهاره':'ظاهر — اضغط لإخفائه';
+    b.onclick=()=>{c.hidden=!c.hidden;mark();renderTabs();renderAdmin()};
+    box.append(b);
+  });
+  const mg=el('button','pk more','إدارة الأقسام');mg.type='button';
+  mg.onclick=()=>{admTab='cats';renderAdmin()};
+  box.append(mg);
+  return box;
+}
 function admQuick(){
   const box=el('div','dshgrid');
   const rows=[
@@ -1742,6 +1765,8 @@ function renderAdminInner(){
     const p=el('div','dshpanel');
     p.append(el('h3',null,entry[1]));
     if(admTab==='projects'){
+      p.append(el('p','note','اضغط على أي قسم عشان تظهره أو تخفيه للزوار — الرقم اللي جنبه هو عدد الأعمال فيه.'));
+      p.append(catsChips());
       const nb=el('button','btn ghost','+ مشروع جديد');nb.type='button';
       nb.onclick=()=>{
         const np={id:'p'+Date.now().toString(36),title:'مشروع جديد',desc:'',cat:(state.cats[0]||{id:'brand'}).id,icons:[],images:[],cover:null,g:GR[Math.floor(Math.random()*GR.length)]};
