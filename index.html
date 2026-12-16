@@ -235,6 +235,16 @@ section{padding:64px 0}
 .boxprev img{max-height:64px;max-width:150px;object-fit:contain}
 .bspec{font-size:12.5px;line-height:1.75;color:var(--muted)}
 /* ---------- admin dashboard (v3.0) ---------- */
+.adloading{display:grid;justify-items:center;gap:10px;padding:56px 0;color:var(--muted)}
+.adspin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:adsp .8s linear infinite}
+@keyframes adsp{to{transform:rotate(360deg)}}
+.aderr{background:var(--panel);border:1px solid #b42318;border-radius:20px;padding:18px;display:grid;gap:10px;max-width:640px}
+.aderr code{display:block;direction:ltr;text-align:left;white-space:pre-wrap;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;max-height:180px;overflow:auto}
+.aderr .btn{justify-self:start}
+.adver{font-size:11.5px;color:var(--muted);text-align:center;letter-spacing:.04em}
+.adash.simple{grid-template-columns:minmax(0,1fr)}
+.adash.simple .adside{position:static}
+#mtErr{position:fixed;z-index:9999;inset-inline:10px;bottom:10px;background:#b42318;color:#fff;border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.6;direction:rtl;box-shadow:0 10px 30px #0003}
 #admin{padding:0 0 60px}
 .adwrap{max-width:1280px}
 .adash{display:grid;grid-template-columns:248px minmax(0,1fr);gap:18px;padding:20px 0 0;align-items:start}
@@ -1470,6 +1480,7 @@ document.addEventListener('keydown',e=>{
 });
 /* ---------- GitHub backend ---------- */
 const GH={token:'',owner:'',repo:'',branch:''},LS='mt_gh';
+let lastAuthErr='';
 let synced=false;
 try{Object.assign(GH,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
 if(!GH.owner||!GH.repo){
@@ -1507,8 +1518,18 @@ function renderAuth(err){
 }
 async function api(path,opt){
   opt=opt||{};
-  const r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+path,{method:opt.method||'GET',body:opt.body,cache:'no-store',
-    headers:Object.assign({Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opt.body?{'Content-Type':'application/json'}:{},opt.headers||{})});
+  const ac=(typeof AbortController!=='undefined')?new AbortController():null;
+  const timer=ac?setTimeout(()=>{try{ac.abort()}catch(e){}},25000):0;
+  let r;
+  try{
+    r=await fetch('https://api.github.com/repos/'+GH.owner+'/'+GH.repo+path,{method:opt.method||'GET',body:opt.body,cache:'no-store',signal:ac?ac.signal:undefined,
+      headers:Object.assign({Authorization:'Bearer '+GH.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opt.body?{'Content-Type':'application/json'}:{},opt.headers||{})});
+  }catch(e){
+    clearTimeout(timer);
+    const er=new Error(e&&e.name==='AbortError'?'انتهى وقت الاتصال بجيت هب — تحقق من الشبكة وأعد المحاولة':'تعذر الاتصال بجيت هب — تحقق من الشبكة');
+    er.status=0;throw er;
+  }
+  clearTimeout(timer);
   if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const er=new Error((m||r.statusText)+' ('+r.status+')');er.status=r.status;throw er}
   return opt.raw?r.text():r.json();
 }
@@ -1532,8 +1553,8 @@ function renderLogin(err){
     const pr=rp.value.trim().split('/'),t=tk.value.trim();
     if(!t||pr.length!==2||!pr[0]||!pr[1]){msg.textContent='اكتب التوكن واسم المستودع بصيغة اسم-الحساب/اسم-المستودع.';return}
     GH.token=t;GH.owner=pr[0];GH.repo=pr[1];GH.branch='';synced=false;go.disabled=true;msg.textContent='جاري التحقق...';
-    try{await sync();saveGH();renderAdmin()}
-    catch(e){GH.token='';go.disabled=false;msg.textContent='تعذر الدخول: '+e.message}
+    try{await sync();lastAuthErr='';saveGH();renderAdmin()}
+    catch(e){GH.token='';go.disabled=false;msg.textContent=lastAuthErr='تعذر الدخول: '+e.message}
   };
   const hint=el('div','hint');
   hint.innerHTML='طريقة إنشاء التوكن: افتح github.com/settings/personal-access-tokens/new ، اختر <b>Only select repositories</b> وحدد مستودع الموقع، ومن <b>Permissions ← Repository permissions</b> خل <b>Contents</b> على <b>Read and write</b> ثم اضغط Generate token وانسخه هنا. التوكن يُحفظ في هذا المتصفح فقط.';
@@ -1548,13 +1569,35 @@ async function route(){
   $('#admin').hidden=!on;$('main').hidden=on;$('footer').hidden=on;
   if(!on)return;
   if(!isAuthed()){renderAuth();return}
-  if(!GH.token){renderLogin('تم التحقق من كلمة المرور ✅ باقي خطوة لمرة واحدة لربط النشر (التوكن بالأسفل) — بعدها يكفي اسم المستخدم وكلمة المرور على هذا المتصفح.');return}
+  if(!GH.token){renderLogin(lastAuthErr||'تم التحقق من كلمة المرور ✅ باقي خطوة لمرة واحدة لربط النشر (التوكن بالأسفل) — بعدها يكفي اسم المستخدم وكلمة المرور على هذا المتصفح.');return}
   if(!synced){
     $('#admin').replaceChildren(el('div','wrap',''),);
-    $('#admin .wrap').append(el('p','sub','جاري تحميل البيانات...'));
-    try{await sync()}catch(e){GH.token='';saveGH();renderLogin('تعذر الدخول: '+e.message);return}
+    const ld=el('div','adloading');
+    ld.append(el('span','adspin'),el('p','sub','جاري تحميل بيانات الموقع من جيت هب...'));
+    $('#admin .wrap').append(ld);
+    try{await sync();lastAuthErr=''}catch(e){GH.token='';lastAuthErr='تعذر الدخول: '+e.message;saveGH();renderLogin(lastAuthErr);return}
   }
-  renderAdmin();
+  try{renderAdmin()}
+  catch(e){renderAdminError(e)}
+}
+function mtErrBanner(msg){
+  try{
+    let b=document.getElementById('mtErr');
+    if(!b){b=document.createElement('div');b.id='mtErr';document.body.appendChild(b)}
+    b.textContent='خطأ في الصفحة: '+msg+' — أرسل هذه الرسالة لي';
+  }catch(e){}
+}
+window.addEventListener('error',ev=>{if(ev&&ev.message)mtErrBanner(ev.message)});
+window.addEventListener('unhandledrejection',ev=>{const r=ev&&ev.reason;mtErrBanner((r&&r.message)||String(r||'خطأ غير معروف'))});
+function renderAdminError(e){
+  const root=$('#admin');if(!root)return;
+  console.error(e);
+  const w=el('div','wrap'),c=el('div','aderr');
+  c.append(el('b',null,'ما قدرت أعرض اللوحة'),el('p','sub','صار خطأ أثناء بناء الصفحة. انسخ النص تحت وأرسله لي:'),
+    el('code',null,String((e&&e.message)||e)+(e&&e.stack?'\n'+String(e.stack).split('\n').slice(0,4).join('\n'):'')));
+  const rl=el('button','btn fill','إعادة المحاولة');rl.type='button';rl.onclick=()=>{synced=false;route()};
+  c.append(rl);w.append(c);root.replaceChildren(w);
+  root.hidden=false;$('main').hidden=true;$('footer').hidden=true;
 }
 const SVG_TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5h7l1 2h3.7v2.3H3.8V4.5h3.7l1-2Zm-2 4.3h11l-.9 12.7a2 2 0 0 1-2 1.9H9.4a2 2 0 0 1-2-1.9L6.5 6.8Z"/></svg>';
 const SVG_IMG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 3.5h16A1.5 1.5 0 0 1 21.5 5v14a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 19V5A1.5 1.5 0 0 1 4 3.5Zm1.5 2v13h13V5.5h-13Z"/><circle cx="9" cy="9" r="1.7"/><path d="M5.5 17.8l4.2-4.2 2.9 2.9 2.4-2.4 3.5 3.5v.9H5.5v-.7Z"/></svg>';
@@ -1589,6 +1632,7 @@ const ADM_TABS=[
   ['brand','الشعار والأيقونة','image']
 ];
 let admTab='overview';
+const SIMPLE_UI=/[?&]simple=1/.test(location.search);
 const admIcon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ADM_ICONS[k]||ADM_ICONS.home)+'</svg>';
 const admCount=id=>id==='projects'?state.projects.length:id==='cats'?(state.cats||[]).filter(c=>!c.hidden).length:id==='tags'?(state.tags||[]).length:id==='badges'?(state.badges||[]).length:id==='clients'?state.clients.length:0;
 function admStats(){
@@ -1633,10 +1677,19 @@ function admQuick(){
   return box;
 }
 function renderAdmin(){
+  try{
+    if(!ADM_TABS.some(t=>t[0]===admTab))admTab='overview';
+    renderAdminInner();
+    const root=$('#admin');
+    if(root&&!root.children.length)throw new Error('الصفحة انبنت فاضية');
+  }catch(e){renderAdminError(e)}
+}
+function renderAdminInner(){
   const root=$('#admin');
   saveBtn=el('button','btn fill','حفظ ونشر');saveBtn.type='button';saveBtn.disabled=!dirty;saveBtn.onclick=save;
   statusEl=el('div','flash note adflash',flash||(dirty?'فيه تعديلات غير محفوظة':'كل التعديلات محفوظة'));flash='';
-  const wrap=el('div','wrap adwrap'),sh=el('div','adash');
+  const wrap=el('div','wrap adwrap'),sh=el('div','adash'+(SIMPLE_UI?' simple':''));
+  if(SIMPLE_UI)sh.setAttribute('data-simple','1');
 
   const side=el('aside','adside');
   const brand=el('a','adbrand');brand.href='#works';brand.setAttribute('aria-label','رجوع للموقع');
@@ -1655,7 +1708,7 @@ function renderAdmin(){
   const back=el('a','btn ghost','رجوع للموقع');back.href='#works';
   const lo=el('button','btn ghost','خروج');lo.type='button';
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
-  foot.append(back,lo);
+  foot.append(back,lo,el('div','adver','v3.1'));
   side.append(brand,nav,foot);
 
   const main=el('div','admain');
