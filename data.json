@@ -236,6 +236,22 @@
    "logo": {
     "id": "1d3afd1e910a78e6bb563331c5f51652"
    }
+  },
+  {
+   "id": "cmxqsju3h",
+   "name": "paypal",
+   "logo": {
+    "id": "06262e0d13b2918fbbbd5602da7fc03c",
+    "ext": "svg"
+   }
+  },
+  {
+   "id": "cmxqskevh",
+   "name": "whatsapp",
+   "logo": {
+    "id": "2b8280cf0f1b7c34be83adebe91af246",
+    "ext": "svg"
+   }
   }
  ],
  "social": {
@@ -361,5 +377,14 @@
  "brand": {
   "logo": null,
   "favicon": null
- }
+ },
+ "ribbon": [
+  "هويات بصرية",
+  "شعارات",
+  "تصاميم سوشيال ميديا",
+  "بانرات وبوسترات",
+  "مطبوعات",
+  "تصميم تغليف",
+  "أغلفة ومنشورات"
+ ]
 }
