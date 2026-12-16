@@ -225,6 +225,15 @@ section{padding:64px 0}
 .ipk-img{padding:4px;overflow:hidden}
 .ipk-img img{width:100%;height:100%;object-fit:contain;display:block}
 .ipk.busy{opacity:.45;pointer-events:none}
+.mkimg{display:block;width:40px;height:40px;object-fit:contain}
+@media(max-width:720px){.mkimg{width:34px;height:34px}}
+.brow{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.bcell{flex:1 1 280px;display:grid;gap:9px;min-width:0}
+.bcell>b{font-size:14px}
+.boxprev{display:grid;place-items:center;height:96px;border-radius:16px;border:1px dashed var(--line);background:repeating-conic-gradient(#0000 0% 25%,color-mix(in srgb,var(--line) 45%,transparent) 0% 50%) 50%/18px 18px}
+.boxprev .mk{width:46px;height:46px}
+.boxprev img{max-height:64px;max-width:150px;object-fit:contain}
+.bspec{font-size:12.5px;line-height:1.75;color:var(--muted)}
 img.cic{object-fit:contain;display:inline-block}
 .mt img.cic,.mprev img.cic{width:14px;height:14px;vertical-align:-2px;margin-inline-end:3px}
 .ico img.cic{width:18px;height:18px}
@@ -1101,6 +1110,10 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.cats.forEach(c=>{c.name=String(c.name||c.id);c.hidden=!!c.hidden});
   if(!state.cats.length)state.cats=CAT_DEFAULTS.map(c=>Object.assign({},c));
   state.projects.forEach(p=>{if(!state.cats.some(c=>c.id===p.cat)){const d=CAT_DEFAULTS.find(x=>x.id===p.cat);state.cats.push({id:p.cat||'brand',name:(d&&d.name)||'قسم',hidden:false})}});
+  state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};
+  ['logo','favicon'].forEach(k=>{const v=state.brand[k];
+    if(!(v&&typeof v==='object'&&/^[0-9a-f]{32}$/.test(v.id||''))){state.brand[k]=null;return}
+    state.brand[k]={id:v.id,ext:(['svg','png','jpg','webp'].indexOf(v.ext)>-1?v.ext:'webp')}});
   state.theme=(state.theme&&typeof state.theme==='object')?state.theme:{};
   ['light','wine','dark'].forEach(m=>{const src=state.theme[m],out={};
     if(src&&typeof src==='object')TKEYS.forEach(k=>{const v=src[k];if(typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v))out[k]=v.toLowerCase()});
@@ -1114,7 +1127,7 @@ const BADGE_DEFAULTS=[
   {id:'b3',text:'هوية كاملة',shape:'corner'},
   {id:'b4',text:'تنفيذ سريع',shape:'outline'}
 ];
-function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;if(d&&d.cats)state.cats=d.cats;norm();applyThemeColors()}
+function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;if(d&&d.cats)state.cats=d.cats;if(d&&d.brand)state.brand=d.brand;norm();applyThemeColors()}
 const CATS={brand:'هويات بصرية',web:'مواقع وتطبيقات',social:'سوشيال وبانرات',print:'كتب ومطبوعات'};
 const ICON_PATHS={
 design:'<path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2.1-.95 2.1-2.1 0-.55-.2-1.05-.55-1.45-.3-.35-.48-.8-.48-1.28 0-.95.77-1.72 1.72-1.72h2.9a3.9 3.9 0 0 0 3.9-3.9C21.6 6.1 17.3 2.8 12 2.8ZM7.7 9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3-3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3 3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>',
@@ -1214,6 +1227,26 @@ function card(p){
   return a;
 }
 function renderGrid(){$('#grid').replaceChildren(...state.projects.map(card))}
+/* ---------- brand logo + favicon ---------- */
+const DEFAULT_FAVICON=(document.querySelector('link[rel="icon"]')||{getAttribute:()=>''}).getAttribute('href')||'';
+const brandUrl=a=>{const id=a.id;return (pending[id]&&pending[id].url)||('images/'+id+'.'+(a.ext||'webp'))};
+function renderLogo(){
+  const a=$('.logo');if(!a)return;
+  const b=state.brand&&state.brand.logo;
+  a.replaceChildren();
+  if(b&&okId(b.id)){
+    if(b.ext==='svg'){const i=el('i','mk');i.style.setProperty('--logo','url("'+brandUrl(b)+'")');a.append(i)}
+    else{const im=el('img','mkimg');im.src=brandUrl(b);im.alt='';a.append(im)}
+  }else a.append(el('i','mk'));
+}
+function renderFavicon(){
+  const l=document.querySelector('link[rel="icon"]');if(!l)return;
+  const b=state.brand&&state.brand.favicon;
+  if(b&&okId(b.id)){
+    l.href=brandUrl(b);
+    l.type=b.ext==='svg'?'image/svg+xml':(b.ext==='png'?'image/png':(b.ext==='jpg'?'image/jpeg':'image/webp'));
+  }else{l.href=DEFAULT_FAVICON;l.removeAttribute('type')}
+}
 /* ---------- works tabs (driven by state.cats) ---------- */
 let curFilter='all';
 function catName(id){const c=(state.cats||[]).find(x=>x.id===id);return c?c.name:(CATS[id]||'')}
@@ -1424,7 +1457,7 @@ async function sync(){
   GH.branch=GH.branch||rp.default_branch;
   try{
     const t=await api('/contents/data.json?ref='+encodeURIComponent(GH.branch),{raw:true,headers:{Accept:'application/vnd.github.raw+json'}});
-    setState(JSON.parse(t));renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();
+    setState(JSON.parse(t));renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();renderLogo();renderFavicon();
   }catch(e){if(e.status!==404)throw e}
   synced=true;
 }
@@ -1480,7 +1513,7 @@ function renderAdmin(){
   const lo=el('button','btn ghost','خروج');lo.type='button';lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   bar.append(el('h2',null,'لوحة التحكم'),nb,saveBtn,back,lo);
   statusEl=el('div','flash note',flash||(dirty?'فيه تعديلات غير محفوظة':''));flash='';
-  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel(),themePanel(),tagsPanel(),badgesPanel(),catsPanel());
+  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel(),themePanel(),brandPanel(),tagsPanel(),badgesPanel(),catsPanel());
   state.projects.forEach((p,i)=>w.append(row(p,i)));
   if(!state.projects.length)w.append(el('p','sub','ما فيه مشاريع. اضغط "+ مشروع جديد".'));
   root.replaceChildren(w);
@@ -1607,6 +1640,57 @@ function themePanel(){
     ? 'الوضع الحالي: فيه تخصيص محفوظ. زر ↺ بجانب أي لون يرجّعه للافتراضي.'
     : 'الوضع الحالي على ألوانه الافتراضية — أي تغيير تبدأه ينحفظ على هذا الوضع فقط.';
   r.append(foot);
+  return r;
+}
+function brandCell(title,key,specTxt){
+  const c=el('div','bcell');
+  c.append(el('b',null,title));
+  const box=el('div','boxprev');
+  const cur=()=>(state.brand&&state.brand[key])||null;
+  const paint=()=>{
+    box.replaceChildren();
+    const a=cur();
+    if(a&&okId(a.id)){
+      if(key==='logo'&&a.ext==='svg'){const i=el('i','mk');i.style.setProperty('--logo','url("'+brandUrl(a)+'")');box.append(i)}
+      else{const im=el('img');im.src=brandUrl(a);im.alt='';box.append(im)}
+    }else box.append(el('span','note',key==='logo'?'شعار MT الحالي':'أيقونة الموقع الحالية'));
+  };
+  paint();
+  c.append(box);
+  const z=zone([el('b',null,key==='logo'?'ارفع الشعار':'ارفع الأيقونة'),el('span','note','اضغط أو اسحب الملف هنا')],false,async fs=>{
+    const id=await put(fs[0],512,key==='logo'?{svg:true}:{svg:true,raw:true});
+    if(id){
+      state.brand=state.brand||{};
+      state.brand[key]={id,ext:(pending[id]&&pending[id].ext)||'webp'};
+      mark();flash='تم رفع '+(key==='logo'?'الشعار':'الأيقونة')+' — باقي «حفظ ونشر».';
+      renderLogo();renderFavicon();renderAdmin();
+    }else renderAdmin();
+  });
+  c.append(z);
+  const a=cur();
+  if(a&&okId(a.id)){
+    const rm=el('button','btn ghost','إزالة '+(key==='logo'?'الشعار':'الأيقونة'));rm.type='button';
+    rm.onclick=()=>{state.brand[key]=null;mark();renderLogo();renderFavicon();renderAdmin()};
+    c.append(rm);
+  }
+  if(a&&okId(a.id)){
+    const t=el('span','bspec');
+    t.textContent=a.ext==='svg'?'SVG — يتلوّن مع ألوان الموقع تلقائيًا.':'PNG/WebP — يبقى بألوانه مثل ما رفعته.';
+    c.append(t);
+  }
+  const sp=el('p','bspec');sp.textContent=specTxt;c.append(sp);
+  return c;
+}
+function brandPanel(){
+  const r=el('div','arow'),h=el('div','ahead');
+  h.append(el('b',null,'الشعار والأيقونة (الهيدر + تاب المتصفح)'));r.append(h);
+  r.append(el('p','note','ارفع شعارك ويحل مكان شعار MT أعلى الصفحة. لو رفعته SVG ياخذ لون الموقع تلقائيًا ويتغيّر مع الأوضاع الثلاثة، ولو رفعته PNG يبقى بألوانه. والأيقونة الصغيرة هي اللي تطلع في تاب المتصفح.')); 
+  const row=el('div','brow');
+  row.append(
+    brandCell('الشعار (أعلى الصفحة)','logo','المقاس المثالي — SVG: مربّع، viewBox="0 0 64 64" بدون width/height، كل الأشكال بلون واحد (بدون تدرّجات أو صور داخله) عشان يتحوّل بلون الموقع. PNG: 512×512 بخلفية شفافة. الحجم المعروض 40×40 بكسل (34 على الجوال).'),
+    brandCell('أيقونة التاب (favicon)','favicon','المقاس المثالي — SVG: viewBox="0 0 32 32" بأشكال بسيطة، أو PNG 512×512 شفاف. لازم يبان واضح بحجم 16×16، فتجنّب النصوص والتفاصيل الصغيرة.')
+  );
+  r.append(row);
   return r;
 }
 function catsPanel(){
@@ -1828,12 +1912,17 @@ function zone(kids,multiple,onFiles){
     if(fs.length)onFiles(multiple?fs:fs.slice(0,1))});
   return z;
 }
-async function put(f,max){
-  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){flash='الصيغة غير مدعومة ('+f.name+'). استخدم PNG أو JPG أو WebP.';return null}
+async function put(f,max,opt){
+  opt=opt||{};
+  const t=f.type,svg=/^image\/svg\+xml$/.test(t);
+  if(!/^image\/(jpeg|png|webp)$/.test(t)&&!(svg&&opt.svg)){
+    flash='الصيغة غير مدعومة ('+f.name+'). استخدم '+(opt.svg?'SVG أو ':'')+'PNG أو JPG أو WebP.';return null}
   try{
-    const b=await shrink(f,max||1800),a=new Uint8Array(16);crypto.getRandomValues(a);
+    const raw=svg||(!!opt.raw&&f.size<=800000);
+    const b=raw?f:await shrink(f,max||1800),a=new Uint8Array(16);crypto.getRandomValues(a);
     const id=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
-    pending[id]={blob:b,url:URL.createObjectURL(b),saved:false};
+    const ext=svg?'svg':(raw?(t==='image/png'?'png':(t==='image/jpeg'?'jpg':'webp')):'webp');
+    pending[id]={blob:b,url:URL.createObjectURL(b),saved:false,ext};
     return id;
   }catch(e){flash='تعذر معالجة '+f.name;return null}
 }
@@ -1886,17 +1975,17 @@ async function save(){
   saveBtn.disabled=true;statusEl.textContent='جاري النشر...';
   try{
     const used=new Set(),u=x=>{if(x&&x.id)used.add(x.id)};
-    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));
+    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));u(state.brand&&state.brand.logo);u(state.brand&&state.brand.favicon);
     const todo=Object.keys(pending).filter(id=>!pending[id].saved&&used.has(id));
     const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
     const tree=[];
     for(const id of todo){
       statusEl.textContent='جاري رفع الصور ('+(tree.length+1)+' من '+todo.length+')...';
       const bl=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(pending[id].blob),encoding:'base64'})});
-      tree.push({path:'images/'+id+'.webp',mode:'100644',type:'blob',sha:bl.sha});
+      tree.push({path:'images/'+id+'.'+((pending[id]&&pending[id].ext)||'webp'),mode:'100644',type:'blob',sha:bl.sha});
     }
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     /* Keep the embedded fallback JSON in index.html in sync so the static
@@ -1925,7 +2014,7 @@ async function save(){
       try{await api('/git/refs/heads/'+GH.branch,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});break}
       catch(e){if(e.status!==422||attempt===3)throw e;statusEl.textContent='تحدّث الفرع أثناء النشر، جاري إعادة المحاولة ('+(attempt+1)+' من 3)...'}
     }
-    todo.forEach(id=>{pending[id].saved=true});dirty=false;renderAccounts();renderBadges();
+    todo.forEach(id=>{pending[id].saved=true});dirty=false;renderAccounts();renderBadges();renderLogo();renderFavicon();
     statusEl.textContent='تم الحفظ. التغييرات تظهر للزوار خلال دقيقة أو دقيقتين.';
   }catch(e){statusEl.textContent='تعذر النشر: '+e.message;saveBtn.disabled=false}
 }
@@ -1940,7 +2029,7 @@ document.addEventListener('click',e=>{
 });
 (async()=>{
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
-  renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();
+  renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();renderLogo();renderFavicon();
   /* scroll reveal */
   const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .tags-strip');
   if('IntersectionObserver' in window){
