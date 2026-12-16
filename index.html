@@ -1669,6 +1669,19 @@ function admStats(){
   });
   return box;
 }
+function heroChips(){
+  const box=el('div','pick catpick');
+  if(!state.projects.length){box.append(el('span','note','ما فيه مشاريع بعد — أضف مشروع أول.'));return box}
+  state.projects.forEach(p=>{
+    const b=el('button','pk',p.title||'بدون عنوان');b.type='button';
+    b.setAttribute('aria-pressed',p.hero?'true':'false');
+    if(!p.hero)b.classList.add('off');
+    b.title=p.hero?'ظاهر في السلايدر — اضغط لإنزاله':'مو في السلايدر — اضغط لإضافته';
+    b.onclick=()=>{p.hero=!p.hero;mark();renderHero();renderAdmin()};
+    box.append(b);
+  });
+  return box;
+}
 function catsChips(){
   const box=el('div','pick catpick');
   state.cats.forEach(c=>{
@@ -1765,7 +1778,9 @@ function renderAdminInner(){
     const p=el('div','dshpanel');
     p.append(el('h3',null,entry[1]));
     if(admTab==='projects'){
-      p.append(el('p','note','اضغط على أي قسم عشان تظهره أو تخفيه للزوار — الرقم اللي جنبه هو عدد الأعمال فيه.'));
+      p.append(el('p','note','مشاريع الواجهة (الهيرو): اضغط اسم المشروع عشان يظهر في السلايدر أعلى الموقع أو ينشال منه.'));
+      p.append(heroChips());
+      p.append(el('p','note','الأقسام: اضغط على أي قسم عشان تظهره أو تخفيه للزوار — الرقم اللي جنبه هو عدد الأعمال فيه.'));
       p.append(catsChips());
       const nb=el('button','btn ghost','+ مشروع جديد');nb.type='button';
       nb.onclick=()=>{
@@ -1816,7 +1831,7 @@ function heroPanel(){
   state.projects.forEach(p=>{
     const b=el('button','pk',p.title||'بدون عنوان');b.type='button';
     b.setAttribute('aria-pressed',!!p.hero);
-    b.onclick=()=>{p.hero=!p.hero;b.setAttribute('aria-pressed',p.hero);mark()};
+    b.onclick=()=>{p.hero=!p.hero;b.setAttribute('aria-pressed',p.hero);b.classList.toggle('off',!p.hero);mark();renderHero()};
     pk.append(b);
   });
   if(!state.projects.length)pk.append(el('span','note','ما فيه مشاريع بعد.'));
