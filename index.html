@@ -189,7 +189,7 @@ section{padding:64px 0}
 @keyframes wmf{50%{transform:translateY(-14px) rotate(2deg)}}
 /* floating tilted tag stickers (like the reference: words + sparkles) */
 .tags-strip{position:relative;height:118px;max-width:920px;margin:10px auto -6px}
-.tg{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:14px;background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid var(--line);box-shadow:0 10px 26px #6d4aff1c;color:var(--text);font-weight:600;font-size:16px;white-space:nowrap;backdrop-filter:blur(6px);opacity:0;transform:rotate(var(--r,0deg));transition:opacity .7s ease;animation:tgf 6s ease-in-out infinite}
+.tg{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:14px;background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid var(--line);box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 14%,transparent);color:var(--text);font-weight:600;font-size:16px;white-space:nowrap;backdrop-filter:blur(6px);opacity:0;transform:rotate(var(--r,0deg));transition:opacity .7s ease;animation:tgf 6s ease-in-out infinite}
 .tg i{font-style:normal;font-size:15px;color:var(--accent)}
 .tg:nth-child(2) i{color:var(--accent2)}.tg:nth-child(3) i{color:#ec4899}.tg:nth-child(4) i{color:#0ea5e9}.tg:nth-child(5) i{color:#8b5cf6}
 .tags-strip.in .tg{opacity:1}
@@ -233,6 +233,24 @@ img.cic{object-fit:contain;display:inline-block}
 .tagib>input{display:none}
 .tg img.tgi{height:26px;width:auto;max-width:150px;object-fit:contain;display:block}
 .bprev img.tgi{height:20px;max-width:120px}
+/* site colours panel */
+.alab{display:block;margin-top:18px;font-size:14px;color:var(--muted)}
+.tchip{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;font-family:inherit;font-size:13px}
+.tchip:hover{border-color:var(--accent)}
+.tchip i{width:13px;height:13px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px #00000018}
+.tprev{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}
+.tprev-in{background:var(--bg);color:var(--text);padding:18px;display:grid;gap:9px}
+.tprev-in b{font-size:18px}
+.tprev-in p{color:var(--muted);font-size:14px;margin:0;line-height:1.7}
+.tprow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.tprev-btn{background:var(--accent);color:var(--btn-text);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px}
+.tprev-ghost{border:1.5px solid var(--accent2);color:var(--accent2);border-radius:999px;padding:7px 17px;font-size:14px}
+.tprev-line{border:1px solid var(--line);border-radius:999px;padding:7px 17px;font-size:13px;color:var(--muted)}
+.troles{display:grid;gap:8px;margin-top:14px}
+.trow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trow input[type=color]{width:46px;height:34px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.thex{width:112px;font-family:ui-monospace,monospace;direction:ltr;text-align:center;padding:7px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+@media(max-width:720px){.thex{width:96px}}
 @media(prefers-reduced-motion:reduce){.ipk:hover{transform:none}}
 @media(max-width:720px){.tags-strip{height:104px}.tg{font-size:14px;padding:7px 13px}.t4{display:none}.t2{inset-inline-start:10%}.t3{inset-inline-start:48%}.t5{display:none}}
 @media (prefers-reduced-motion:reduce){.tg{animation:none!important;opacity:1!important}}
@@ -495,7 +513,7 @@ html[data-theme="wine"] .tg:nth-child(3) i,html[data-theme="wine"] .tg:nth-child
 html[data-theme="dark"] .btn.ghost{border-color:var(--accent2)}
 html[data-theme="dark"] .hero h1 i,html[data-theme="dark"] .hero h1.ar-h i{color:var(--accent2)}
 html[data-theme="dark"] .brandline .mk,html[data-theme="dark"] .menubtn svg{color:var(--accent2);fill:var(--accent2)}
-html[data-theme="dark"] body{background-image:radial-gradient(720px 400px at 84% -8%,#7C3AED2e,transparent 62%),radial-gradient(var(--line) 1.5px,transparent 1.6px)}
+html[data-theme="dark"] body{background-image:radial-gradient(720px 400px at 84% -8%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 62%),radial-gradient(var(--line) 1.5px,transparent 1.6px)}
 html[data-theme="dark"] .tmode,html[data-theme="dark"] .mbox{box-shadow:0 0 0 1px #ffffff0a inset,0 24px 60px #00000059}
 html[data-theme="dark"] .brandline .mk,html[data-theme="dark"] .logo .mk{background:var(--pop)}
 html[data-theme="dark"] .hero-wm{color:var(--pop);opacity:.1}
@@ -536,6 +554,7 @@ img,svg,video,canvas{max-width:100%}
   function apply(t){
     if(ORDER.indexOf(t)<0)t='light';
     h.setAttribute('data-theme',t);
+    if(window.__mtColors){try{window.__mtColors(t)}catch(e){}}
     var g=document.getElementById('themeMode');
     if(g){
       g.style.setProperty('--i',ORDER.indexOf(t));
@@ -1085,6 +1104,10 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   if(!Array.isArray(state.badges)||!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.badges=state.badges.filter(b=>b&&typeof b==='object');
   state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text='';if(b.img&&!(b.img.id&&/^[0-9a-f]{32}$/.test(b.img.id)))b.img=null});
+  state.theme=(state.theme&&typeof state.theme==='object')?state.theme:{};
+  ['light','wine','dark'].forEach(m=>{const src=state.theme[m],out={};
+    if(src&&typeof src==='object')TKEYS.forEach(k=>{const v=src[k];if(typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v))out[k]=v.toLowerCase()});
+    state.theme[m]=out});
   if(!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.projects.forEach(p=>{if(p.cover===undefined)p.cover=(p.images||[]).shift()||null})}
 const BADGE_SHAPES=[['pill','كبسولة'],['soft','ناعم'],['outline','إطار'],['block','كتلة'],['corner','زاوية']];
@@ -1094,7 +1117,7 @@ const BADGE_DEFAULTS=[
   {id:'b3',text:'هوية كاملة',shape:'corner'},
   {id:'b4',text:'تنفيذ سريع',shape:'outline'}
 ];
-function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;norm()}
+function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;norm();applyThemeColors()}
 const CATS={brand:'هويات بصرية',web:'مواقع وتطبيقات',social:'سوشيال وبانرات',print:'كتب ومطبوعات'};
 const ICON_PATHS={
 design:'<path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2.1-.95 2.1-2.1 0-.55-.2-1.05-.55-1.45-.3-.35-.48-.8-.48-1.28 0-.95.77-1.72 1.72-1.72h2.9a3.9 3.9 0 0 0 3.9-3.9C21.6 6.1 17.3 2.8 12 2.8ZM7.7 9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3-3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3 3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>',
@@ -1131,6 +1154,7 @@ const ICONS={design:[icSvg('design'),'تصميم'],brand:[icSvg('brand'),'هوي
 const TAG_ICON_KEYS=Object.keys(ICON_PATHS);
 const TAG_DEFAULTS=Object.keys(ICONS).map(k=>({id:k,name:ICONS[k][1],icon:k}));
 const tagById=id=>{const t=(state.tags||[]).find(x=>x&&x.id===id);return t||null};
+const TKEYS=['bg','panel','panel2','text','muted','accent','accent2','line','btnText'];
 norm();
 const GR=['c1','c2','c3','c4','c5','c6','c7','c8'];
 const okId=i=>typeof i==='string'&&/^[0-9a-f]{32}$/.test(i);
@@ -1139,6 +1163,37 @@ const img=id=>(pending[id]&&pending[id].url)||'images/'+id+'.webp';
 /* a tag/badge can carry its own uploaded icon (t.img / b.img = {id}); it wins over the built-in shape */
 const hasImg=x=>!!(x&&x.img&&/^[0-9a-f]{32}$/.test(x.img.id||''));
 const iconMarkup=t=>hasImg(t)?'<img class="cic" src="'+img(t.img.id)+'" alt="">':icSvg(t.icon);
+/* ---------- site colours: light / wine-preview / dark (owner editable) ---------- */
+const THEME_BASE={
+  light:{bg:'#f4f2ff',panel:'#ffffff',panel2:'#e8e4ff',text:'#1e1b4b',muted:'#5b5f97',accent:'#6d4aff',accent2:'#1d4ed8',line:'#d6d2f7',btnText:'#ffffff'},
+  wine:{bg:'#F7F2E0',panel:'#FFFCF1',panel2:'#EFE7D1',text:'#222223',muted:'#5F5B52',accent:'#5B0015',accent2:'#222223',line:'#E3DAC2',btnText:'#F7F2E0'},
+  dark:{bg:'#0E0B14',panel:'#171226',panel2:'#1F1833',text:'#F3EFFA',muted:'#A69FBA',accent:'#7C3AED',accent2:'#B69CFF',line:'#2C2440',btnText:'#FFFFFF'}
+};
+const TVARS={bg:'--bg',panel:'--panel',panel2:'--panel2',text:'--text',muted:'--muted',accent:'--accent',accent2:'--accent2',line:'--line',btnText:'--btn-text'};
+const TROLE_LABELS={bg:'الخلفية',panel:'سطح البطاقات',panel2:'سطح ثانوي',text:'النص',muted:'نص ثانوي',accent:'اللون الأساسي',accent2:'التمييز والروابط',line:'الحدود',btnText:'نص الأزرار'};
+const MODES=[['light','فاتح'],['wine','بريفيو'],['dark','داكن']];
+const PRESETS=[
+  {name:'أرجواني',light:{bg:'#f5f3fc',panel:'#ffffff',panel2:'#e4e0f5',text:'#181230',muted:'#544c76',accent:'#5f41d8',accent2:'#3d1fb2',line:'#d5d0ec',btnText:'#ffffff'},wine:{bg:'#F7F2E0',panel:'#FFFCF1',panel2:'#EFE7D1',text:'#222223',muted:'#5F5B52',accent:'#5f41d8',accent2:'#222223',line:'#E3DAC2',btnText:'#F7F2E0'},dark:{bg:'#0e0c18',panel:'#171424',panel2:'#221e33',text:'#f3f3f7',muted:'#b2aec2',accent:'#9584dc',accent2:'#cabff8',line:'#2f2b40',btnText:'#120f1f'}},
+  {name:'أزرق',light:{bg:'#f3f7fc',panel:'#ffffff',panel2:'#e0e9f5',text:'#121f30',muted:'#4c5e76',accent:'#1769d3',accent2:'#184a8b',line:'#d0dcec',btnText:'#ffffff'},wine:{bg:'#F7F2E0',panel:'#FFFCF1',panel2:'#EFE7D1',text:'#222223',muted:'#5F5B52',accent:'#1769d3',accent2:'#222223',line:'#E3DAC2',btnText:'#F7F2E0'},dark:{bg:'#0c1118',panel:'#141b24',panel2:'#1e2733',text:'#f3f5f7',muted:'#aeb6c2',accent:'#5490de',accent2:'#acccf6',line:'#2b3440',btnText:'#0f161f'}},
+  {name:'سماوي',light:{bg:'#f3fafc',panel:'#ffffff',panel2:'#e0f2f5',text:'#122b30',muted:'#4c6f76',accent:'#0c8097',accent2:'#0f4b57',line:'#d0e7ec',btnText:'#ffffff'},wine:{bg:'#F7F2E0',panel:'#FFFCF1',panel2:'#EFE7D1',text:'#222223',muted:'#5F5B52',accent:'#0c8097',accent2:'#222223',line:'#E3DAC2',btnText:'#F7F2E0'},dark:{bg:'#0c1618',panel:'#142124',panel2:'#1e3033',text:'#f3f6f7',muted:'#aebec2',accent:'#3ec5e0',accent2:'#9ae5f4',line:'#2b3d40',btnText:'#0f1c1f'}},
+  {name:'أخضر',light:{bg:'#f3fcf7',panel:'#ffffff',panel2:'#e0f5eb',text:'#123021',muted:'#4c7661',accent:'#1f8452',accent2:'#0f5733',line:'#d0ecde',btnText:'#ffffff'},wine:{bg:'#F7F2E0',panel:'#FFFCF1',panel2:'#EFE7D1',text:'#222223',muted:'#5F5B52',accent:'#1f8452',accent2:'#222223',line:'#E3DAC2',btnText:'#F7F2E0'},dark:{bg:'#0c1812',panel:'#14241c',panel2:'#1e3329',text:'#f3f7f5',muted:'#aec2b8',accent:'#54ca8f',accent2:'#9af4c7',line:'#2b4036',btnText:'#0f1f17'}},
+  {name:'ذهبي',light:{bg:'#fcf8f3',panel:'#ffffff',panel2:'#f5ede0',text:'#302512',muted:'#76674c',accent:'#9f6c14',accent2:'#5b4010',line:'#ece2d0',btnText:'#ffffff'},wine:{bg:'#F7F2E0',panel:'#FFFCF1',panel2:'#EFE7D1',text:'#222223',muted:'#5F5B52',accent:'#9f6c14',accent2:'#222223',line:'#E3DAC2',btnText:'#F7F2E0'},dark:{bg:'#18130c',panel:'#241e14',panel2:'#332c1e',text:'#f7f5f3',muted:'#c2baae',accent:'#d9a344',accent2:'#f4d39a',line:'#40382b',btnText:'#1f190f'}},
+  {name:'وردي',light:{bg:'#fcf3f6',panel:'#ffffff',panel2:'#f5e0e8',text:'#30121d',muted:'#764c5b',accent:'#d32263',accent2:'#931a47',line:'#ecd0da',btnText:'#ffffff'},wine:{bg:'#F7F2E0',panel:'#FFFCF1',panel2:'#EFE7D1',text:'#222223',muted:'#5F5B52',accent:'#d32263',accent2:'#222223',line:'#E3DAC2',btnText:'#F7F2E0'},dark:{bg:'#180c10',panel:'#24141a',panel2:'#331e26',text:'#f7f3f4',muted:'#c2aeb5',accent:'#d9638e',accent2:'#f7b6cd',line:'#402b33',btnText:'#1f0f15'}},
+  {name:'رمادي',light:{bg:'#f3f6fc',panel:'#ffffff',panel2:'#e0e8f5',text:'#121e30',muted:'#4c5c76',accent:'#3f4f69',accent2:'#0f2b57',line:'#d0dbec',btnText:'#ffffff'},wine:{bg:'#F7F2E0',panel:'#FFFCF1',panel2:'#EFE7D1',text:'#222223',muted:'#5F5B52',accent:'#3f4f69',accent2:'#222223',line:'#E3DAC2',btnText:'#F7F2E0'},dark:{bg:'#0c1118',panel:'#141a24',panel2:'#1e2633',text:'#f3f4f7',muted:'#aeb5c2',accent:'#7789a7',accent2:'#9abcf4',line:'#2b3340',btnText:'#0f151f'}},
+  {name:'نبيذي',light:{bg:'#fcf3f5',panel:'#ffffff',panel2:'#f5e0e5',text:'#30121a',muted:'#764c56',accent:'#911836',accent2:'#570f21',line:'#ecd0d7',btnText:'#ffffff'},wine:{bg:'#F7F2E0',panel:'#FFFCF1',panel2:'#EFE7D1',text:'#222223',muted:'#5F5B52',accent:'#911836',accent2:'#222223',line:'#E3DAC2',btnText:'#F7F2E0'},dark:{bg:'#180c0f',panel:'#241418',panel2:'#331e23',text:'#f7f3f4',muted:'#c2aeb3',accent:'#d55273',accent2:'#f5a3b8',line:'#402b30',btnText:'#1f0f13'}},
+  {name:'حَبري',light:{bg:'#f6f3fc',panel:'#ffffff',panel2:'#e8e0f5',text:'#1d1230',muted:'#5b4c76',accent:'#351d5d',accent2:'#290f57',line:'#dad0ec',btnText:'#ffffff'},wine:{bg:'#F7F2E0',panel:'#FFFCF1',panel2:'#EFE7D1',text:'#222223',muted:'#5F5B52',accent:'#351d5d',accent2:'#222223',line:'#E3DAC2',btnText:'#F7F2E0'},dark:{bg:'#100c18',panel:'#1a1424',panel2:'#261e33',text:'#f4f3f7',muted:'#b5aec2',accent:'#8d6cc6',accent2:'#c7acf6',line:'#332b40',btnText:'#150f1f'}}
+];
+function themeVal(mode,key){const c=state.theme&&state.theme[mode];return (c&&c[key])||(THEME_BASE[mode]&&THEME_BASE[mode][key])||''}
+function themeCustomized(mode){const c=state.theme&&state.theme[mode];return !!(c&&Object.keys(c).length)}
+function applyThemeColors(mode){
+  const m=THEME_BASE[mode]?mode:(document.documentElement.getAttribute('data-theme')||'light');
+  const r=document.documentElement,mm=THEME_BASE[m]?m:'light';
+  TKEYS.forEach(k=>{const v=themeVal(mm,k);if(v)r.style.setProperty(TVARS[k],v)});
+  r.style.setProperty('--pop',themeVal(mm,mm==='dark'?'accent2':'accent'));
+  r.style.colorScheme=mm==='dark'?'dark':'light';
+}
+window.__mtColors=applyThemeColors;
+
 
 function cover(p){
   const d=el('div','cover '+(GR.includes(p.g)?p.g:'c1')),im=p.cover;
@@ -1401,7 +1456,7 @@ function renderAdmin(){
   const lo=el('button','btn ghost','خروج');lo.type='button';lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   bar.append(el('h2',null,'لوحة التحكم'),nb,saveBtn,back,lo);
   statusEl=el('div','flash note',flash||(dirty?'فيه تعديلات غير محفوظة':''));flash='';
-  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel(),tagsPanel(),badgesPanel());
+  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel(),themePanel(),tagsPanel(),badgesPanel());
   state.projects.forEach((p,i)=>w.append(row(p,i)));
   if(!state.projects.length)w.append(el('p','sub','ما فيه مشاريع. اضغط "+ مشروع جديد".'));
   root.replaceChildren(w);
@@ -1439,6 +1494,88 @@ function heroPanel(){
   });
   if(!state.projects.length)pk.append(el('span','note','ما فيه مشاريع بعد.'));
   r.append(pk);return r;
+}
+let colorMode='light';
+function tprevCard(){
+  const box=el('div','tprev'),inr=el('div','tprev-in');
+  inr.append(el('b',null,'عنوان تجريبي'),el('p',null,'هذا شكل النصوص والخلفية والحدود في الوضع الحالي — شوفه قبل ما تنشر.'));
+  const row=el('div','tprow');
+  row.append(el('span','tprev-btn','زر أساسي'),el('span','tprev-ghost','زر ثانوي'),el('span','tprev-line','حدود'));
+  inr.append(row);box.append(inr);return box;
+}
+function themePanel(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  if(THEME_BASE[cur])colorMode=cur;
+  const r=el('div','arow'),h=el('div','ahead');
+  const resetAll=el('button','btn ghost','مسح كل التخصيص');resetAll.type='button';
+  resetAll.onclick=()=>{state.theme={light:{},wine:{},dark:{}};mark();applyThemeColors();renderAdmin()};
+  h.append(el('b',null,'ألوان الموقع (فاتح · بريفيو · داكن)'),resetAll);r.append(h);
+  r.append(el('p','note','اختر لوحة جاهزة بضغطة، أو نزّل على كل لون وحدده بنفسك — التغيير يظهر على الموقع فورًا أثناء التعديل، ويكون للزوار بعد «حفظ ونشر». لكل وضع (فاتح · بريفيو · داكن) ألوانه الخاصة.'));
+
+  const tabs=el('div','pick');
+  MODES.forEach(([k,label])=>{
+    const b=el('button','pk',label);b.type='button';
+    b.setAttribute('aria-pressed',String(colorMode===k));
+    b.onclick=()=>{
+      colorMode=k;
+      const sw=document.querySelector('#themeMode button[data-mode="'+k+'"]');
+      if(sw)sw.click(); else applyThemeColors(k);
+      renderAdmin();
+    };
+    tabs.append(b);
+  });
+  r.append(tabs);
+
+  r.append(el('b','alab','لوحات جاهزة (تطبّق على الأوضاع الثلاثة)'));
+  const pre=el('div','pick');
+  PRESETS.forEach(p=>{
+    const b=el('button','tchip');b.type='button';
+    b.title='طبّق لوحة «'+p.name+'»';
+    b.innerHTML='<i style="background:'+p.light.accent+'"></i><i style="background:'+p.light.bg+'"></i><i style="background:'+p.dark.bg+'"></i><i style="background:'+p.dark.accent+'"></i>';
+    b.append(el('span',null,p.name));
+    b.onclick=()=>{state.theme={light:Object.assign({},p.light),wine:Object.assign({},p.wine),dark:Object.assign({},p.dark)};mark();applyThemeColors();renderAdmin()};
+    pre.append(b);
+  });
+  const orig=el('button','tchip');orig.type='button';orig.title='رجّع اللوحة الأصلية بالكامل';
+  orig.innerHTML='<i style="background:#6d4aff"></i><i style="background:#f4f2ff"></i><i style="background:#0E0B14"></i><i style="background:#5B0015"></i>';
+  orig.append(el('span',null,'اللوحة الأصلية'));
+  orig.onclick=()=>{state.theme={light:{},wine:{},dark:{}};mark();applyThemeColors();renderAdmin()};
+  pre.append(orig);r.append(pre);
+
+  r.append(tprevCard());
+
+  const roles=el('div','troles');
+  TKEYS.forEach(k=>{
+    const rw=el('div','trow');
+    rw.append(el('span','albl',TROLE_LABELS[k]));
+    const cp=el('input');cp.type='color';cp.value=themeVal(colorMode,k).toLowerCase();cp.setAttribute('aria-label',TROLE_LABELS[k]);
+    const hx=el('input','thex');hx.type='text';hx.dir='ltr';hx.maxLength=7;hx.autocomplete='off';hx.spellcheck=false;
+    hx.value=themeVal(colorMode,k).toLowerCase();hx.setAttribute('aria-label',TROLE_LABELS[k]+' — كود اللون');
+    const set=v=>{
+      if(!/^#[0-9a-f]{6}$/i.test(v))return false;
+      v=v.toLowerCase();
+      state.theme=state.theme||{};state.theme[colorMode]=state.theme[colorMode]||{};
+      state.theme[colorMode][k]=v;
+      cp.value=v;hx.value=v;applyThemeColors(colorMode);mark();
+      return true;
+    };
+    cp.oninput=()=>set(cp.value);
+    hx.oninput=()=>set(hx.value.trim());
+    const clear=ib('↺','إرجاع هذا اللون للوضع الافتراضي',()=>{
+      if(state.theme&&state.theme[colorMode])delete state.theme[colorMode][k];
+      mark();applyThemeColors(colorMode);renderAdmin();
+    });
+    rw.append(cp,hx,clear);
+    roles.append(rw);
+  });
+  r.append(roles);
+
+  const foot=el('p','note');
+  foot.textContent=themeCustomized(colorMode)
+    ? 'الوضع الحالي: فيه تخصيص محفوظ. زر ↺ بجانب أي لون يرجّعه للافتراضي.'
+    : 'الوضع الحالي على ألوانه الافتراضية — أي تغيير تبدأه ينحفظ على هذا الوضع فقط.';
+  r.append(foot);
+  return r;
 }
 function tagsPanel(){
   const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn ghost','+ نوع جديد');
@@ -1703,7 +1840,7 @@ async function save(){
       tree.push({path:'images/'+id+'.webp',mode:'100644',type:'blob',sha:bl.sha});
     }
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     /* Keep the embedded fallback JSON in index.html in sync so the static
@@ -1737,6 +1874,14 @@ async function save(){
   }catch(e){statusEl.textContent='تعذر النشر: '+e.message;saveBtn.disabled=false}
 }
 window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest?e.target.closest('#themeMode button'):null;
+  if(!b)return;
+  const m=b.getAttribute('data-mode');
+  if(!m||m===colorMode)return;
+  colorMode=m;
+  if(!$('#admin').hidden)renderAdmin();
+});
 (async()=>{
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
   renderGrid();renderClients();renderHero();renderAccounts();renderBadges();
