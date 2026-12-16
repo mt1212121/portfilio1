@@ -462,6 +462,15 @@ body{background-image:radial-gradient(var(--line) 1.5px,transparent 1.6px);backg
 .cset{display:flex;gap:44px;padding-inline-end:44px}
 .citem{flex:none;height:64px;padding:0 12px;display:grid;place-items:center;font-weight:700;font-size:20px}
 .citem img{height:52px;width:auto;max-width:170px;object-fit:contain;display:block}
+.citem .clogo{display:block;height:52px;width:150px;background:#141414;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+html[data-theme="dark"] .citem .clogo{background:#fff}
+.cthumb .clogo{display:block;height:44px;width:110px;background:#141414;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+html[data-theme="dark"] .cthumb .clogo{background:#fff}
+.navrow{display:flex;gap:4px;align-items:center}
+.navrow .dshnavb{flex:1;min-width:0}
+.navrow .ib{min-width:30px;height:30px;padding:0 4px;font-size:12px}
+.ribbonprev{margin-top:10px}
+.ribbonprev .pk{font-size:12.5px;padding:5px 12px}
 @keyframes cm{to{transform:translateX(50%)}}
 #clients{padding:26px 0}
 @media (prefers-reduced-motion:reduce){.ctrack{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.cset.dup{display:none}.cset{flex-wrap:wrap;justify-content:center}.cmarq{-webkit-mask:none;mask:none}}
@@ -716,7 +725,7 @@ img,svg,video,canvas{max-width:100%}
 </div>
 </div>
 
-<div class="ribbon" aria-hidden="true"><div><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span><span>هويات بصرية</span><span>شعارات</span><span>تصاميم سوشيال ميديا</span><span>بانرات وبوسترات</span><span>مطبوعات</span><span>تصميم تغليف</span><span>أغلفة ومنشورات</span></div></div>
+<div class="ribbon" id="ribbon" aria-hidden="true"><div></div></div>
 <section id="works"><div class="wrap">
   <h2>أعمالي</h2>
   <p class="sub">مختارات من الهويات والمواقع والتصاميم.</p>
@@ -1243,6 +1252,9 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   if(!Array.isArray(state.badges)||!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.badges=state.badges.filter(b=>b&&typeof b==='object');
   state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text='';if(b.img&&!(b.img.id&&/^[0-9a-f]{32}$/.test(b.img.id)))b.img=null});
+  if(!Array.isArray(state.ribbon)||!state.ribbon.length)state.ribbon=RIBBON_DEFAULTS.slice();
+  state.ribbon=state.ribbon.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,40)).slice(0,14);
+  if(!state.ribbon.length)state.ribbon=RIBBON_DEFAULTS.slice();
   if(!Array.isArray(state.cats)||!state.cats.length)state.cats=CAT_DEFAULTS.map(c=>Object.assign({},c));
   state.cats=state.cats.filter(c=>c&&typeof c==='object'&&c.id);
   const seenC={};
@@ -1306,6 +1318,7 @@ const TAG_DEFAULTS=Object.keys(ICONS).map(k=>({id:k,name:ICONS[k][1],icon:k}));
 const tagById=id=>{const t=(state.tags||[]).find(x=>x&&x.id===id);return t||null};
 const TKEYS=['bg','panel','panel2','text','muted','accent','accent2','line','btnText'];
 const CAT_DEFAULTS=[{id:'brand',name:'الهويات البصرية'},{id:'web',name:'مواقع وتطبيقات'},{id:'social',name:'سوشيال وبانرات'},{id:'print',name:'كتب ومطبوعات'}];
+const RIBBON_DEFAULTS=['هويات بصرية','شعارات','تصاميم سوشيال ميديا','بانرات وبوسترات','مطبوعات','تصميم تغليف','أغلفة ومنشورات'];
 norm();
 const GR=['c1','c2','c3','c4','c5','c6','c7','c8'];
 const okId=i=>typeof i==='string'&&/^[0-9a-f]{32}$/.test(i);
@@ -1608,7 +1621,7 @@ async function sync(){
   GH.branch=GH.branch||rp.default_branch;
   try{
     const t=await api('/contents/data.json?ref='+encodeURIComponent(GH.branch),{raw:true,headers:{Accept:'application/vnd.github.raw+json'}});
-    setState(JSON.parse(t));renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();renderLogo();renderFavicon();
+    setState(JSON.parse(t));renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();renderLogo();renderFavicon();renderRibbon();
   }catch(e){if(e.status!==404)throw e}
   synced=true;
 }
@@ -1684,7 +1697,8 @@ const ADM_ICONS={
   users:'<circle cx="9.2" cy="9" r="3.3"/><path d="M3.4 19.6c.6-3.1 2.9-4.8 5.8-4.8s5.2 1.7 5.8 4.8"/><path d="M16.4 6.4a3.2 3.2 0 0 1 0 6.2"/><path d="M17.8 19.6c-.2-1.7-.7-3-1.6-3.9"/>',
   palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.2-.3-.4-.6-.4-1 0-.8.7-1.4 1.4-1.4h2.4c1.9 0 3.4-1.5 3.4-3.5 0-4.6-4-8.2-8.1-8.2Z"/><circle cx="8.2" cy="10.2" r="1"/><circle cx="11.2" cy="7.5" r="1"/><circle cx="15.2" cy="9.4" r="1"/>',
   badge:'<circle cx="12" cy="9.4" r="5.1"/><path d="m8.5 13.4-1 6.6 4.5-2.5 4.5 2.5-1-6.6"/>',
-  flag:'<path d="M6 20.5V3.6"/><path d="M6 4.6h10.3l-1.7 3.5 1.7 3.5H6"/>'
+  flag:'<path d="M6 20.5V3.6"/><path d="M6 4.6h10.3l-1.7 3.5 1.7 3.5H6"/>',
+  roll:'<path d="M3.5 7.5h11.5a3 3 0 0 1 0 6H8"/><path d="m6 10.6-2.6 2.9L6 16.4"/><path d="M20.5 16.5H9a3 3 0 0 1 0-6h7"/>'
 };
 const ADM_TABS=[
   ['overview','نظرة عامة','home'],
@@ -1693,12 +1707,30 @@ const ADM_TABS=[
   ['tags','أنواع الأعمال','tag'],
   ['badges','الأوسمة','star'],
   ['hero','الهيرو','flag'],
-  ['clients','العملاء','users'],
+  ['ribbon','الشريط المائل','roll'],
+  ['clients','شريط الشركات','users'],
   ['accounts','الحسابات','flag'],
   ['theme','الألوان','palette'],
   ['brand','الشعار والأيقونة','image']
 ];
 let admTab='overview';
+const NAV_KEY='mt_navorder';
+let navEdit=false;
+function navIds(){
+  let o=[];
+  try{o=JSON.parse(localStorage.getItem(NAV_KEY)||'[]')}catch(e){}
+  if(!Array.isArray(o))o=[];
+  const ids=ADM_TABS.map(t=>t[0]);
+  o=o.filter((id,i)=>ids.indexOf(id)>-1&&o.indexOf(id)===i);
+  ids.forEach(id=>{if(o.indexOf(id)<0)o.push(id)});
+  return o;
+}
+function setNavOrder(o){try{localStorage.setItem(NAV_KEY,JSON.stringify(o))}catch(e){}}
+function navMove(id,d){
+  const o=navIds(),i=o.indexOf(id),j=i+d;
+  if(i<0||j<0||j>=o.length)return;
+  const t=o[i];o[i]=o[j];o[j]=t;setNavOrder(o);renderAdmin();
+}
 const SIMPLE_UI=/[?&]simple=1/.test(location.search);
 const admIcon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ADM_ICONS[k]||ADM_ICONS.home)+'</svg>';
 const admCount=id=>id==='projects'?state.projects.length:id==='cats'?(state.cats||[]).filter(c=>!c.hidden).length:id==='tags'?(state.tags||[]).length:id==='badges'?(state.badges||[]).length:id==='clients'?state.clients.length:0;
@@ -1795,20 +1827,27 @@ function renderAdminInner(){
   const brand=el('a','dshbrand');brand.href='#works';brand.setAttribute('aria-label','رجوع للموقع');
   brand.innerHTML='<i class="mk"></i>';brand.append(el('span',null,'لوحة التحكم'));
   const nav=el('div','dshnav');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','أقسام اللوحة');
-  ADM_TABS.forEach(([id,label,ic])=>{
+  navIds().forEach(id=>{
+    const t=ADM_TABS.find(x=>x[0]===id)||ADM_TABS[0];const label=t[1],ic=t[2];
     const b=el('button','dshnavb');b.type='button';
     b.innerHTML=admIcon(ic);b.append(el('span',null,label));
     const n=admCount(id);
     if(n)b.append(el('i','nb',String(n)));
     if(admTab===id){b.classList.add('on');b.setAttribute('aria-current','page')}
     b.onclick=()=>{admTab=id;renderAdmin();const a=$('#admin');if(a&&a.scrollIntoView)a.scrollIntoView({behavior:'smooth',block:'start'})};
-    nav.append(b);
+    if(navEdit){
+      const rw=el('div','navrow');
+      rw.append(ib('↑','تحريك لأعلى',()=>navMove(id,-1)),b,ib('↓','تحريك لأسفل',()=>navMove(id,1)));
+      nav.append(rw);
+    }else nav.append(b);
   });
   const foot=el('div','dshfoot');
   const back=el('a','btn ghost','رجوع للموقع');back.href='#works';
   const lo=el('button','btn ghost','خروج');lo.type='button';
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
-  foot.append(back,lo,el('div','dshver','v3.3'));
+  const edt=el('button','btn ghost',navEdit?'تم الترتيب ✓':'ترتيب القائمة');edt.type='button';
+  edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
+  foot.append(back,lo,edt,el('div','dshver','v3.6'));
   side.append(brand,nav,foot);
 
   const main=el('div','dshmain');
@@ -1831,8 +1870,6 @@ function renderAdminInner(){
     if(admTab==='projects'){
       p.append(el('p','note','مشاريع الواجهة (الهيرو): اضغط اسم المشروع عشان يظهر في السلايدر أعلى الموقع أو ينشال منه.'));
       p.append(heroChips());
-      p.append(el('p','note','الأقسام: اضغط على أي قسم عشان تظهره أو تخفيه للزوار — الرقم اللي جنبه هو عدد الأعمال فيه.'));
-      p.append(catsChips());
       const nb=el('button','btn ghost','+ مشروع جديد');nb.type='button';
       nb.onclick=()=>{
         const np={id:'p'+Date.now().toString(36),title:'مشروع جديد',desc:'',cat:(state.cats[0]||{id:'brand'}).id,icons:[],images:[],cover:null,g:GR[Math.floor(Math.random()*GR.length)]};
@@ -1846,6 +1883,7 @@ function renderAdminInner(){
     else if(admTab==='tags')p.append(tagsPanel());
     else if(admTab==='badges')p.append(badgesPanel());
     else if(admTab==='hero')p.append(heroPanel());
+    else if(admTab==='ribbon')p.append(ribbonPanel());
     else if(admTab==='clients')p.append(clientsPanel());
     else if(admTab==='accounts')p.append(accountsPanel());
     else if(admTab==='theme')p.append(themePanel());
@@ -1854,11 +1892,28 @@ function renderAdminInner(){
   }
   sh.append(side,main);wrap.append(sh);root.replaceChildren(wrap);
 }
+const logoUrl=l=>(pending[l.id]&&pending[l.id].url)||('images/'+l.id+'.'+(l.ext||'webp'));
+function logoSrc(l){
+  if(!l||!okId(l.id))return null;
+  const ext=l.ext||((pending[l.id]&&pending[l.id].ext)||'webp');
+  return {ext,url:logoUrl(l),svg:ext==='svg'};
+}
 function citem(c){
   const d=el('div','citem');
-  if(c.logo&&okId(c.logo.id)){const i=el('img');i.src=img(c.logo.id);i.alt=c.name||'';i.loading='lazy';d.append(i)}
+  const g=logoSrc(c.logo);
+  if(g){
+    if(g.svg){const i=el('i','clogo');i.style.setProperty('--logo','url("'+g.url+'")');d.append(i)}
+    else{const i=el('img');i.src=g.url;i.alt=c.name||'';i.loading='lazy';d.append(i)}
+  }
   else d.append(el('span',null,c.name||''));
   return d;
+}
+function renderRibbon(){
+  const box=document.getElementById('ribbon');if(!box)return;
+  const inner=box.firstElementChild||box.appendChild(el('div'));
+  const words=(state.ribbon&&state.ribbon.length)?state.ribbon:RIBBON_DEFAULTS;
+  inner.replaceChildren();
+  for(let k=0;k<4;k++)words.forEach(w=>inner.append(el('span',null,w)));
 }
 function renderClients(){
   const sec=$('#clients'),box=$('#cmarq'),cl=state.clients.filter(c=>c.name||(c.logo&&okId(c.logo.id)));
@@ -1999,14 +2054,14 @@ function brandCell(title,key,specTxt){
       state.brand=state.brand||{};
       state.brand[key]={id,ext:(pending[id]&&pending[id].ext)||'webp'};
       mark();flash='تم رفع '+(key==='logo'?'الشعار':'الأيقونة')+' — باقي «حفظ ونشر».';
-      renderLogo();renderFavicon();renderAdmin();
+      renderLogo();renderFavicon();renderRibbon();renderAdmin();
     }else renderAdmin();
   });
   c.append(z);
   const a=cur();
   if(a&&okId(a.id)){
     const rm=el('button','btn ghost','إزالة '+(key==='logo'?'الشعار':'الأيقونة'));rm.type='button';
-    rm.onclick=()=>{state.brand[key]=null;mark();renderLogo();renderFavicon();renderAdmin()};
+    rm.onclick=()=>{state.brand[key]=null;mark();renderLogo();renderFavicon();renderRibbon();renderAdmin()};
     c.append(rm);
   }
   if(a&&okId(a.id)){
@@ -2030,24 +2085,65 @@ function brandPanel(){
   return r;
 }
 function catsPanel(){
-  const r=el('div','arow'),h=el('div','ahead');
-  h.append(el('b',null,'أقسام الأعمال (التبويبات)'));r.append(h);
-  r.append(el('p','note','هذي التبويبات اللي تظهر فوق «أعمالي». قسّم كل مشروع من حقل «التصنيف» داخل نموذج المشروع، وأي قسم تبيه يختفي من الموقع (فاضي أو ما تبيه) اضغط «إخفاء» — التبويب يختفي فورًا ويرجع بضغطة «إظهار».'));
-  (state.cats||[]).forEach(c=>{
+  const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn fill','+ إضافة قسم');
+  add.type='button';add.onclick=()=>{catForm(null)};
+  h.append(el('b',null,'أقسام الأعمال (التبويبات)'),add);r.append(h);
+  r.append(el('p','note','هذي التبويبات اللي تظهر فوق «أعمالي». اضغط أي كبسولة عشان تظهر أو تختفي من الموقع، والرقم جنبها عدد الأعمال فيها. رتّب الأقسام بالأسهم ↑ ↓ — الترتيب هو نفسه اللي يطلع للزوار.'));
+  r.append(catsChips());
+  if(!(state.cats||[]).length)r.append(el('p','note','ما فيه أقسام — اضغط «+ إضافة قسم».'));
+  (state.cats||[]).forEach((c,i)=>{
     const n=(state.projects||[]).filter(p=>p.cat===c.id).length;
     const rw=el('div','crow');
-    const nm=el('span','albl',c.name||c.id);
-    const cnt=el('span','note',n?('عدد الأعمال: '+n):'ما فيه أعمال في هذا القسم');
-    if(c.hidden)cnt.textContent+=' · مخفي الآن';
-    const tg=ib(c.hidden?'إظهار':'إخفاء',c.hidden?'إظهار التبويب في الموقع':'إخفاء التبويب من الموقع',()=>{
-      c.hidden=!c.hidden;mark();renderTabs();renderAdmin();
-    });
+    const nm=el('input');nm.value=c.name||'';nm.setAttribute('aria-label','اسم القسم');
+    nm.oninput=()=>{c.name=nm.value;mark();renderTabs()};
+    nm.onchange=()=>{mark();renderTabs();renderAdmin()};
+    const cnt=el('span','note',(n?('عدد الأعمال: '+n):'ما فيه أعمال')+(c.hidden?' · مخفي الآن':''));
+    const btns=el('div','abtns');
+    const tg=ib(c.hidden?'إظهار':'إخفاء',c.hidden?'إظهار التبويب في الموقع':'إخفاء التبويب من الموقع',()=>{c.hidden=!c.hidden;mark();renderTabs();renderAdmin()});
     if(c.hidden)tg.classList.add('warn');
-    const btns=el('div','abtns');btns.append(tg);
+    const del=ib(SVG_TRASH,'حذف القسم');let armed=false;
+    del.onclick=()=>{
+      if(n&&!armed){armed=true;del.textContent='تأكيد؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000);return}
+      if(n){const first=(state.cats.find(x=>x.id!==c.id)||{}).id;
+        if(!first){flash='ما ينفع تحذف آخر قسم — أضف قسم أول.';renderAdmin();return}
+        state.projects.forEach(pr=>{if(pr.cat===c.id)pr.cat=first});}
+      state.cats.splice(i,1);mark();renderTabs();renderGrid();renderAdmin();
+    };
+    const up=ib('↑','تحريك لأعلى',()=>{if(i>0){const t=state.cats[i-1];state.cats[i-1]=state.cats[i];state.cats[i]=t;mark();renderTabs();renderAdmin()}},i===0);
+    const dn=ib('↓','تحريك لأسفل',()=>{if(i<state.cats.length-1){const t=state.cats[i+1];state.cats[i+1]=state.cats[i];state.cats[i]=t;mark();renderTabs();renderAdmin()}},i===state.cats.length-1);
+    btns.append(up,dn,tg,del);
     rw.append(nm,cnt,btns);
     r.append(rw);
   });
-  if(!(state.cats||[]).length)r.append(el('p','note','ما فيه أقسام.'));
+  return r;
+}
+function catForm(){
+  const id='c'+Date.now().toString(36);
+  state.cats=state.cats||[];
+  state.cats.push({id,name:'قسم جديد',hidden:false});
+  mark();renderTabs();renderAdmin();
+  const last=$('#admin .dshpanel .crow:last-of-type input');
+  if(last){last.focus();last.select&&last.select()}
+}
+function ribbonPanel(){
+  const r=el('div','arow'),h=el('div','ahead');
+  h.append(el('b',null,'الشريط المائل المتحرك'));r.append(h);
+  r.append(el('p','note','كل سطر = عبارة تظهر في الشريط المائل بين الأقسام. خلّها قصيرة (كلمتين إلى أربع) واستخدم ٤ إلى ٨ عبارات — تتكرر تلقائيًا على عرض الشاشة.'));
+  const ta=el('textarea');ta.rows=Math.min(12,Math.max(6,(state.ribbon||[]).length+2));ta.value=(state.ribbon||[]).join('\n');ta.dir='rtl';
+  const pv=el('div','pick ribbonprev');
+  const paint=()=>{
+    pv.replaceChildren();
+    (state.ribbon||[]).forEach(w=>pv.append(el('span','pk',w)));
+    if(!(state.ribbon||[]).length)pv.append(el('span','note','ما فيه عبارات — الشريط ما راح يظهر.'));
+  };
+  paint();
+  ta.oninput=()=>{state.ribbon=ta.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,14);mark();renderRibbon();paint()};
+  r.append(ta,pv);
+  const bt=el('div','abtns');
+  const rs=el('button','btn ghost','رجّع الكلمات الافتراضية');rs.type='button';
+  rs.onclick=()=>{state.ribbon=RIBBON_DEFAULTS.slice();mark();renderRibbon();renderAdmin()};
+  bt.append(rs);r.append(bt);
+  r.append(el('p','note','التعديل يظهر فورًا لك في الصفحة، وما يوصل للزوار إلا بعد «حفظ ونشر».'));
   return r;
 }
 function tagsPanel(){
@@ -2182,18 +2278,21 @@ function accountsPanel(){
   });
   return r;
 }
+function renderClientPreview(){try{renderClients()}catch(e){}}
 function clientsPanel(){
   const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn ghost','+ إضافة شركة');add.type='button';
   add.onclick=()=>{state.clients.push({id:'c'+Date.now().toString(36),name:'',logo:null});mark();renderAdmin()};
   h.append(el('b',null,'شركات صممت لها (الشريط المتحرك في الموقع)'),add);r.append(h);
-  r.append(el('p','note','مقاس الشعار المطلوب: ملف PNG بخلفية شفافة بمقاس 480×150 بكسل تقريباً (العرض ضعف الارتفاع مرتين إلى ثلاث)، والشعار يملأ الإطار بدون مساحة فاضية حوله. كل الشعارات تظهر بارتفاع ثابت فتصير على مستوى واحد. استخدم النسخة الغامقة أو الملونة لأن خلفية الموقع فاتحة.'));
+  r.append(el('p','note','ارفع شعارات الشركات: PNG بخلفية شفافة 480×150 بكسل (أو SVG). كل الشعارات تظهر بارتفاع ثابت فتصير على مستوى واحد. إذا رفعت SVG يتلوّن تلقائيًا: أسود في الوضع الفاتح وأبيض في الوضع الداكن (عشان التباين)، وإذا رفعت PNG يبقى بألوانه كما هو.'));
   state.clients.forEach((c,i)=>{
     const rw=el('div','crow'),th=el('div','cthumb');
-    if(c.logo&&okId(c.logo.id)){const g=el('img');g.src=img(c.logo.id);g.alt='';th.append(g)}else th.textContent=(c.name||'؟')[0];
+    const gl=logoSrc(c.logo);
+    if(gl){if(gl.svg){const i=el('i','clogo');i.style.setProperty('--logo','url("'+gl.url+'")');th.append(i)}else{const g=el('img');g.src=gl.url;g.alt='';th.append(g)}}
+    else th.textContent=(c.name||'؟')[0];
     const ni=el('input');ni.value=c.name||'';ni.placeholder='اسم الشركة';ni.setAttribute('aria-label','اسم الشركة');ni.oninput=()=>{c.name=ni.value;mark()};
     const up=el('label','ib','رفع شعار'),fi=el('input');fi.type='file';fi.accept='image/*';fi.hidden=true;up.append(fi);
     fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;up.textContent='جاري الرفع...';
-      const id=await put(f);if(id){c.logo={id};mark();flash='تم رفع الشعار.'}renderAdmin()};
+      const id=await put(f,1800,{svg:true,raw:true});if(id){c.logo={id,ext:(pending[id]&&pending[id].ext)||'webp'};mark();flash='تم رفع الشعار.'}renderClientPreview();renderAdmin()};
     const bt=el('div','abtns'),del=ib(SVG_TRASH,'حذف الشركة');let armed=false;
     del.onclick=()=>{
       if(!armed){armed=true;del.textContent='تأكيد الحذف؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000)}
@@ -2321,7 +2420,7 @@ async function save(){
       tree.push({path:'images/'+id+'.'+((pending[id]&&pending[id].ext)||'webp'),mode:'100644',type:'blob',sha:bl.sha});
     }
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     /* Keep the embedded fallback JSON in index.html in sync so the static
@@ -2350,7 +2449,7 @@ async function save(){
       try{await api('/git/refs/heads/'+GH.branch,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});break}
       catch(e){if(e.status!==422||attempt===3)throw e;statusEl.textContent='تحدّث الفرع أثناء النشر، جاري إعادة المحاولة ('+(attempt+1)+' من 3)...'}
     }
-    todo.forEach(id=>{pending[id].saved=true});dirty=false;renderAccounts();renderBadges();renderLogo();renderFavicon();
+    todo.forEach(id=>{pending[id].saved=true});dirty=false;renderAccounts();renderBadges();renderLogo();renderFavicon();renderRibbon();
     statusEl.textContent='تم الحفظ. التغييرات تظهر للزوار خلال دقيقة أو دقيقتين.';
   }catch(e){statusEl.textContent='تعذر النشر: '+e.message;saveBtn.disabled=false}
 }
@@ -2365,7 +2464,7 @@ document.addEventListener('click',e=>{
 });
 (async()=>{
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
-  renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();renderLogo();renderFavicon();
+  renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();renderLogo();renderFavicon();renderRibbon();
   /* scroll reveal */
   const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .tags-strip');
   if('IntersectionObserver' in window){
