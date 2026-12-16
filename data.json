@@ -241,5 +241,27 @@
  "social": {
   "instagram": "",
   "behance": ""
- }
+ },
+ "badges": [
+  {
+   "id": "b1",
+   "text": "تصميم بهوية",
+   "shape": "pill"
+  },
+  {
+   "id": "b2",
+   "text": "ألوان تحكي",
+   "shape": "soft"
+  },
+  {
+   "id": "b3",
+   "text": "هوية كاملة",
+   "shape": "corner"
+  },
+  {
+   "id": "b4",
+   "text": "تنفيذ سريع",
+   "shape": "outline"
+  }
+ ]
 }

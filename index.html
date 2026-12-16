@@ -203,9 +203,15 @@ section{padding:64px 0}
 .t5{--r:-5deg;top:6px;inset-inline-end:1%}
 .tg.ico{width:56px;height:56px;padding:0;display:grid;place-items:center;font-size:25px;border-radius:20px 8px 20px 8px;background:#ffffffd6}
 /* custom unified SVG icons: one fixed colour, solid silhouette style */
-.tg .ic{width:22px;height:22px;flex:none;color:var(--accent);fill:currentColor;stroke:none}
-.tg.ico .ic{width:30px;height:30px}
-@media(max-width:720px){.tags-strip{height:104px}.tg{font-size:14px;padding:7px 13px}.t4{display:none}.t2{inset-inline-start:10%}.t3{inset-inline-start:48%}.t5{display:none}.tg.ico{width:46px;height:46px;font-size:20px}}
+.tg.sh-pill{border-radius:14px;background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid var(--line);color:var(--text)}
+.tg.sh-soft{border-radius:16px;background:color-mix(in srgb,var(--accent) 15%,var(--panel));border:1px solid transparent;color:var(--text)}
+.tg.sh-outline{border-radius:999px;background:transparent;border:2px solid var(--accent);color:var(--text)}
+.tg.sh-block{border-radius:999px;background:var(--accent);border:1px solid var(--accent);color:var(--btn-text)}
+.tg.sh-corner{border-radius:16px 6px 16px 6px;background:var(--panel);border:1px solid var(--accent);color:var(--text)}
+.tags-strip.flow{height:auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 0}
+.tags-strip.flow .tg{position:static}
+.bprev{position:static!important;font-size:13px;padding:6px 12px;box-shadow:none;opacity:1!important;transform:none!important;animation:none!important;white-space:nowrap;min-width:96px;justify-content:center}
+@media(max-width:720px){.tags-strip{height:104px}.tg{font-size:14px;padding:7px 13px}.t4{display:none}.t2{inset-inline-start:10%}.t3{inset-inline-start:48%}.t5{display:none}}
 @media (prefers-reduced-motion:reduce){.tg{animation:none!important;opacity:1!important}}
 .chip span{width:8px;height:18px;border-radius:4px 2px 4px 2px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}.hero-wm{animation:none!important}.card.pop,.modal,.mbox{animation:none!important}}
@@ -444,7 +450,6 @@ label.ib{display:inline-flex;align-items:center}
   .tags-strip{height:auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:16px 6px 2px}
   .tags-strip .tg{position:static}
   .tags-strip .t4,.tags-strip .t5{display:inline-flex}
-  .tags-strip .tg.ico{display:grid}
 }
 /* hero headline in Arabic (brand mark becomes a companion, not the title) */
 .brandline{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);font-weight:600;font-size:14px;margin-bottom:20px;align-self:flex-start}
@@ -585,7 +590,7 @@ img,svg,video,canvas{max-width:100%}
 
 <section id="clients" hidden=""><div class="cmarq" id="cmarq" data-dyn=""></div></section>
 
-<div class="tags-strip" aria-hidden="true"><span class="tg ico t1"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2.1-.95 2.1-2.1 0-.55-.2-1.05-.55-1.45-.3-.35-.48-.8-.48-1.28 0-.95.77-1.72 1.72-1.72h2.9a3.9 3.9 0 0 0 3.9-3.9C21.6 6.1 17.3 2.8 12 2.8ZM7.7 9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3-3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3 3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/></svg></span><span class="tg t2"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.6L16.9 3.8a1.9 1.9 0 0 1 2.7 0l.6.6a1.9 1.9 0 0 1 0 2.7L8.1 19.2 3.5 20.5Z"/></svg>تصميم بهوية</span><span class="tg t3"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2.1-.95 2.1-2.1 0-.55-.2-1.05-.55-1.45-.3-.35-.48-.8-.48-1.28 0-.95.77-1.72 1.72-1.72h2.9a3.9 3.9 0 0 0 3.9-3.9C21.6 6.1 17.3 2.8 12 2.8ZM7.7 9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3-3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3 3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/></svg>ألوان تحكي</span><span class="tg ico t4"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3.5 20.5v-17l17 17h-17Zm4.2-6.8v2.6h2.6L7.7 13.7Z"/></svg></span><span class="tg t5"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2.5a6.5 6.5 0 0 1 3.6 11.9c-.7.53-1.1 1.2-1.2 2.1H9.6c-.1-.9-.5-1.57-1.2-2.1A6.5 6.5 0 0 1 12 2.5ZM9.2 18.6h5.6v1a2.4 2.4 0 0 1-2.4 2.4h-.8a2.4 2.4 0 0 1-2.4-2.4v-1Z"/></svg>فكرة وتنفيذ</span></div>
+<div class="tags-strip" id="badges" aria-label="أوسمة وتاقات"></div>
 <section id="services"><div class="wrap">
   <h2>خدماتي</h2>
   <p class="sub">مجموعة خدمات للأفراد والمشاريع والعلامات التجارية.</p>
@@ -600,7 +605,7 @@ img,svg,video,canvas{max-width:100%}
   </div>
 </div></section>
 
-<div class="tags-strip" aria-hidden="true"><span class="tg t1"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5l6.2 16.7L12 15.8l-6.2 3.4L12 2.5Zm0 6.6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>لمسة فنية</span><span class="tg ico t2"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 3.2a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6Zm0 3a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/></svg></span><span class="tg t3"><svg class="ic" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2.1-.95 2.1-2.1 0-.55-.2-1.05-.55-1.45-.3-.35-.48-.8-.48-1.28 0-.95.77-1.72 1.72-1.72h2.9a3.9 3.9 0 0 0 3.9-3.9C21.6 6.1 17.3 2.8 12 2.8ZM7.7 9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3-3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3 3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/></svg>ذوق بالألوان</span><span class="tg ico t4"><svg class="ic" viewBox="0 0 24 24"><path d="M10.5 3l1.8 5.2 5.2 1.8-5.2 1.8L10.5 17l-1.8-5.2L3.5 10l5.2-1.8L10.5 3Z"/><path d="M18.8 14.5l.95 2.55 2.55.95-2.55.95-.95 2.55-.95-2.55-2.55-.95 2.55-.95.95-2.55Z"/></svg></span><span class="tg t5"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9.5 5L12 13 2.5 8 12 3Z"/><path d="M12 16.1l7.1-3.7 2 1.05L12 18.3l-9.1-4.85 2-1.05L12 16.1Z"/><path d="M12 19.9l7.1-3.7 2 1.05L12 22.1l-9.1-4.85 2-1.05L12 19.9Z"/></svg>تركيب وهوية</span></div>
+<div class="tags-strip" id="badges2" aria-hidden="true"></div>
 <section id="faq"><div class="wrap">
   <h2>أسئلة شائعة</h2>
   <p class="sub">إجابات سريعة قبل ما نبدأ.</p>
@@ -970,7 +975,29 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
  "social": {
   "instagram": "",
   "behance": ""
- }
+ },
+ "badges": [
+  {
+   "id": "b1",
+   "text": "تصميم بهوية",
+   "shape": "pill"
+  },
+  {
+   "id": "b2",
+   "text": "ألوان تحكي",
+   "shape": "soft"
+  },
+  {
+   "id": "b3",
+   "text": "هوية كاملة",
+   "shape": "corner"
+  },
+  {
+   "id": "b4",
+   "text": "تنفيذ سريع",
+   "shape": "outline"
+  }
+ ]
 }</script>
 <script>
 (()=>{
@@ -981,8 +1008,19 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.social=(state.social&&typeof state.social==='object')?state.social:{};
   if(typeof state.social.instagram!=='string')state.social.instagram='';
   if(typeof state.social.behance!=='string')state.social.behance='';
+  if(!Array.isArray(state.badges)||!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
+  state.badges=state.badges.filter(b=>b&&typeof b==='object');
+  state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text=''});
+  if(!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.projects.forEach(p=>{if(p.cover===undefined)p.cover=(p.images||[]).shift()||null})}
-function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;norm()}
+const BADGE_SHAPES=[['pill','كبسولة'],['soft','ناعم'],['outline','إطار'],['block','كتلة'],['corner','زاوية']];
+const BADGE_DEFAULTS=[
+  {id:'b1',text:'تصميم بهوية',shape:'pill'},
+  {id:'b2',text:'ألوان تحكي',shape:'soft'},
+  {id:'b3',text:'هوية كاملة',shape:'corner'},
+  {id:'b4',text:'تنفيذ سريع',shape:'outline'}
+];
+function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;norm()}
 norm();
 const CATS={brand:'هويات بصرية',web:'مواقع وتطبيقات',social:'سوشيال وبانرات',print:'كتب ومطبوعات'};
 const ICON_PATHS={
@@ -1051,6 +1089,25 @@ function renderAccounts(){
     nodes.push(chip);
   });
   row.replaceChildren(...nodes);
+}
+function renderBadges(){
+  const list=(state.badges||[]).filter(b=>b&&(b.text||'').trim());
+  const rots=['-6deg','4deg','-3deg','6deg','-5deg'];
+  const paint=(box,items)=>{
+    if(!box)return;
+    box.replaceChildren();
+    box.classList.toggle('flow',items.length>5);
+    items.slice(0,5).forEach((b,i)=>{
+      const sp=el('span','tg sh-'+(b.shape||'pill')+' t'+(i+1));
+      sp.textContent=String(b.text).trim();
+      sp.style.setProperty('--r',rots[i]||'0deg');
+      box.append(sp);
+    });
+    box.hidden=!items.length;
+    if(items.length)box.classList.add('in');
+  };
+  paint($('#badges'),list);
+  paint($('#badges2'),list.slice().reverse());
 }
 function renderHero(){
   const box=$('#slider');if(!box)return;
@@ -1185,7 +1242,7 @@ async function sync(){
   GH.branch=GH.branch||rp.default_branch;
   try{
     const t=await api('/contents/data.json?ref='+encodeURIComponent(GH.branch),{raw:true,headers:{Accept:'application/vnd.github.raw+json'}});
-    setState(JSON.parse(t));renderGrid();renderClients();renderHero();renderAccounts();
+    setState(JSON.parse(t));renderGrid();renderClients();renderHero();renderAccounts();renderBadges();
   }catch(e){if(e.status!==404)throw e}
   synced=true;
 }
@@ -1228,7 +1285,7 @@ const SVG_IMG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="even
 const SVG_UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l6.2 6.2h-4v8.2h-4.4V9h-4L12 2.8Z"/><path d="M4 19.4h16v2.1H4v-2.1Z"/></svg>';
 function ziSpan(s){const e=el('span','zi');e.innerHTML=s;return e}
 const ib=(t,label,fn,dis)=>{const b=el('button','ib');if(t&&t[0]==='<')b.innerHTML=t;else b.textContent=t||'';b.type='button';b.setAttribute('aria-label',label);b.title=label;b.disabled=!!dis;if(fn)b.onclick=fn;return b};
-function move(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];mark();renderAdmin()}
+function move(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];mark();renderAdmin();renderBadges()}
 
 function renderAdmin(){
   const root=$('#admin'),w=el('div','wrap'),bar=el('div','abar');
@@ -1240,7 +1297,7 @@ function renderAdmin(){
   const lo=el('button','btn ghost','خروج');lo.type='button';lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   bar.append(el('h2',null,'لوحة التحكم'),nb,saveBtn,back,lo);
   statusEl=el('div','flash note',flash||(dirty?'فيه تعديلات غير محفوظة':''));flash='';
-  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel());
+  w.append(bar,statusEl,clientsPanel(),heroPanel(),accountsPanel(),badgesPanel());
   state.projects.forEach((p,i)=>w.append(row(p,i)));
   if(!state.projects.length)w.append(el('p','sub','ما فيه مشاريع. اضغط "+ مشروع جديد".'));
   root.replaceChildren(w);
@@ -1278,6 +1335,39 @@ function heroPanel(){
   });
   if(!state.projects.length)pk.append(el('span','note','ما فيه مشاريع بعد.'));
   r.append(pk);return r;
+}
+function badgesPanel(){
+  const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn ghost','+ إضافة وسم');
+  add.type='button';
+  add.onclick=()=>{
+    state.badges=Array.isArray(state.badges)?state.badges:[];
+    if(state.badges.length>=8)return;
+    state.badges.push({id:'b'+Date.now().toString(36),text:'وسم جديد',shape:'pill'});
+    mark();renderAdmin();renderBadges();
+  };
+  h.append(el('b',null,'الأوسمة والتاقات (الشريط العائم)'),add);r.append(h);
+  r.append(el('p','note','اكتب الاسم واختر الشكل: كبسولة · ناعم · إطار · كتلة · زاوية. تظهر أول ٥ أوسمة في الشريط العائم فوق «خدماتي»، وأكثر من ٥ يترتب تلقائيًا في صفوف. الشكل يتحدث في المعاينة الصغيرة فورًا، وفي الموقع بعد «حفظ ونشر». الحد الأقصى ٨.'));
+  (state.badges||[]).forEach((b,i)=>{
+    const rw=el('div','crow');
+    const prev=el('span','tg sh-'+(b.shape||'pill')+' bprev');
+    prev.textContent=(b.text||'وسم');
+    const inp=el('input');inp.value=b.text||'';inp.placeholder='اسم الوسم';inp.setAttribute('aria-label','اسم الوسم');
+    inp.oninput=()=>{b.text=inp.value;prev.textContent=inp.value||'وسم';mark();renderBadges()};
+    const sel=el('select');sel.setAttribute('aria-label','شكل الوسم');
+    BADGE_SHAPES.forEach(([k,label])=>{const o=el('option',null,label);o.value=k;sel.append(o)});
+    sel.value=b.shape||'pill';
+    sel.onchange=()=>{b.shape=sel.value;prev.className='tg sh-'+b.shape+' bprev';mark();renderBadges()};
+    const btns=el('div','abtns'),del=ib(SVG_TRASH,'حذف الوسم');let armed=false;
+    del.onclick=()=>{
+      if(!armed){armed=true;del.textContent='تأكيد؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000)}
+      else{state.badges.splice(i,1);mark();renderAdmin();renderBadges()}
+    };
+    btns.append(ib('↑','للأعلى',()=>move(state.badges,i,-1),i===0),ib('↓','للأسفل',()=>move(state.badges,i,1),i===state.badges.length-1),del);
+    rw.append(prev,inp,sel,btns);
+    r.append(rw);
+  });
+  if(!(state.badges||[]).length)r.append(el('p','note','ما فيه أوسمة. اضغط «+ إضافة وسم».'));
+  return r;
 }
 function accountsPanel(){
   const r=el('div','arow'),h=el('div','ahead');
@@ -1425,7 +1515,7 @@ async function save(){
       tree.push({path:'images/'+id+'.webp',mode:'100644',type:'blob',sha:bl.sha});
     }
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     /* Keep the embedded fallback JSON in index.html in sync so the static
@@ -1454,14 +1544,14 @@ async function save(){
       try{await api('/git/refs/heads/'+GH.branch,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});break}
       catch(e){if(e.status!==422||attempt===3)throw e;statusEl.textContent='تحدّث الفرع أثناء النشر، جاري إعادة المحاولة ('+(attempt+1)+' من 3)...'}
     }
-    todo.forEach(id=>{pending[id].saved=true});dirty=false;renderAccounts();
+    todo.forEach(id=>{pending[id].saved=true});dirty=false;renderAccounts();renderBadges();
     statusEl.textContent='تم الحفظ. التغييرات تظهر للزوار خلال دقيقة أو دقيقتين.';
   }catch(e){statusEl.textContent='تعذر النشر: '+e.message;saveBtn.disabled=false}
 }
 window.addEventListener('hashchange',route);
 (async()=>{
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
-  renderGrid();renderClients();renderHero();renderAccounts();
+  renderGrid();renderClients();renderHero();renderAccounts();renderBadges();
   /* scroll reveal */
   const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .tags-strip');
   if('IntersectionObserver' in window){
