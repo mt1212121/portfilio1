@@ -284,6 +284,7 @@ a.dshver:hover{color:var(--accent)}
 .dshwrap{max-width:1280px}
 .dsh{display:grid;grid-template-columns:248px minmax(0,1fr);gap:18px;padding:20px 0 0;align-items:start}
 .dshside{position:sticky;top:78px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:13px;display:grid;gap:12px}
+.demobadge{font-style:normal;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--accent);color:var(--btn-text);margin-inline-start:4px;white-space:nowrap}
 .dshbrand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--text);padding:2px 6px}
 .dshbrand .mk{width:26px;height:26px;flex:none}
 .dshnav{display:grid;gap:3px}
@@ -1690,6 +1691,10 @@ if(!GH.owner||!GH.repo){
   if(m){const seg=location.pathname.split('/').filter(Boolean)[0];GH.owner=m[1];GH.repo=(seg&&!/\./.test(seg))?seg:m[1]+'.github.io'}
 }
 const saveGH=()=>{try{localStorage.setItem(LS,JSON.stringify(GH))}catch(e){}};
+/* ---------- وضع العرض (بدون توكن) ---------- */
+const DEMO_KEY='mt_admin_demo';
+let DEMO=false;try{DEMO=sessionStorage.getItem(DEMO_KEY)==='1'}catch(e){}
+function setDemo(v){DEMO=!!v;try{if(DEMO)sessionStorage.setItem(DEMO_KEY,'1');else sessionStorage.removeItem(DEMO_KEY)}catch(e){}}
 /* ---------- بوابة اسم المستخدم وكلمة المرور ---------- */
 const AUTH_USER='mt_admin',AUTH_HASH='f455dd4aeb6020142a8067fd3518ce9999732c69ca6adafb451c37b798a24c6f',AUTH_KEY='mt_admin_auth';
 const isAuthed=()=>{try{return sessionStorage.getItem(AUTH_KEY)==='1'}catch(e){return false}};
@@ -1760,7 +1765,11 @@ function renderLogin(err){
   };
   const hint=el('div','hint');
   hint.innerHTML='طريقة إنشاء التوكن: افتح github.com/settings/personal-access-tokens/new ، اختر <b>Only select repositories</b> وحدد مستودع الموقع، ومن <b>Permissions ← Repository permissions</b> خل <b>Contents</b> على <b>Read and write</b> ثم اضغط Generate token وانسخه هنا. التوكن يُحفظ في هذا المتصفح فقط.';
-  f.append(el('h2',null,'ربط النشر بحساب GitHub (مرة واحدة)'),field('التوكن (Token)',tk),field('المستودع',rp),go,msg,hint);
+  const demoBtn=el('button','btn ghost','دخول بدون توكن — عرض فقط');demoBtn.type='button';
+  demoBtn.onclick=()=>{setDemo(true);lastAuthErr='';dirty=false;renderAdmin()};
+  const demoNote=el('div','hint');
+  demoNote.textContent='وضع العرض: تفتح اللوحة كاملة وتشوف كل شي وتجرّب، لكن النشر معطّل ولا يُطلب منك أي توكن — أي تعديل يبقى في هذا المتصفح فقط وينمسح مع تحديث الصفحة. مناسب لعرض الموقع على العملاء.';
+  f.append(el('h2',null,'ربط النشر بحساب GitHub (مرة واحدة)'),field('التوكن (Token)',tk),field('المستودع',rp),go,demoBtn,msg,hint,demoNote);
   w.append(f);root.replaceChildren(w);
 }
 /* ---------- admin ---------- */
@@ -1782,8 +1791,8 @@ async function routeInner(){
   $('#admin').hidden=!on;$('main').hidden=on;$('footer').hidden=on;
   if(!on)return;
   if(!isAuthed()){renderAuth();return}
-  if(!GH.token){renderLogin(lastAuthErr||'تم التحقق من كلمة المرور ✅ باقي خطوة لمرة واحدة لربط النشر (التوكن بالأسفل) — بعدها يكفي اسم المستخدم وكلمة المرور على هذا المتصفح.');return}
-  if(!synced){
+  if(!GH.token&&!DEMO){renderLogin(lastAuthErr||'تم التحقق من كلمة المرور ✅ باقي خطوة لمرة واحدة لربط النشر — أو ادخل «عرض فقط» بدون توكن.');return}
+  if(!synced&&!DEMO){
     $('#admin').replaceChildren(el('div','wrap',''),);
     const ld=el('div','dshloading');
     ld.append(el('span','dshspin'),el('p','sub','جاري تحميل بيانات الموقع من جيت هب...'));
@@ -1952,7 +1961,8 @@ function renderAdmin(){
 function renderAdminInner(){
   const root=$('#admin');
   saveBtn=el('button','btn fill','حفظ ونشر');saveBtn.type='button';saveBtn.disabled=!dirty;saveBtn.onclick=save;
-  statusEl=el('div','flash note dshflash',flash||(dirty?'فيه تعديلات غير محفوظة':'كل التعديلات محفوظة'));flash='';
+  if(DEMO){saveBtn.textContent='حفظ ونشر (معطّل في العرض)';saveBtn.disabled=true;saveBtn.title='وضع العرض بدون توكن — ما يمكن النشر'}
+  statusEl=el('div','flash note dshflash',flash||(DEMO?'👁 وضع العرض — تقدر تتصفّح وتجرّب، والنشر معطّل.':'')||(dirty?'فيه تعديلات غير محفوظة':'كل التعديلات محفوظة'));flash='';
   const wrap=el('div','wrap dshwrap'),sh=el('div','dsh'+(SIMPLE_UI?' simple':''));
   sh.style.setProperty('display','grid','important');
   if(SIMPLE_UI)sh.setAttribute('data-simple','1');
@@ -1961,6 +1971,7 @@ function renderAdminInner(){
   side.style.setProperty('display','grid','important');
   const brand=el('a','dshbrand');brand.href='#works';brand.setAttribute('aria-label','رجوع للموقع');
   brand.innerHTML='<i class="mk"></i>';brand.append(el('span',null,'لوحة التحكم'));
+  if(DEMO)brand.append(el('i','demobadge','عرض فقط'));
   const nav=el('div','dshnav');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','أقسام اللوحة');
   const hiddenNav=navHidden();
   if(!navEdit&&hiddenNav.indexOf(admTab)>-1)admTab='overview';
@@ -1985,10 +1996,10 @@ function renderAdminInner(){
   const foot=el('div','dshfoot');
   const back=el('a','btn ghost','رجوع للموقع');back.href='#works';
   const lo=el('button','btn ghost','خروج');lo.type='button';
-  lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
+  lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v4.5'));
+  foot.append(back,lo,edt,el('div','dshver','v4.6'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2621,6 +2632,7 @@ async function shrink(f,max){
   return await new Promise(r=>c.toBlob(b=>r(b||f),'image/webp',.88));
 }
 async function save(){
+  if(DEMO){if(statusEl)statusEl.textContent='وضع العرض — النشر معطّل. افتح اللوحة بربط التوكن عشان تنشر.';return}
   saveBtn.disabled=true;statusEl.textContent='جاري النشر...';
   try{
     const used=new Set(),u=x=>{if(x&&x.id)used.add(x.id)};
