@@ -494,7 +494,7 @@ body{background-image:radial-gradient(var(--line) 1.5px,transparent 1.6px);backg
 @keyframes sp{to{transform:rotate(360deg)}}
 .num{position:absolute;top:8px;inset-inline-end:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:12px}
 .cmarq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.ctrack{display:flex;width:max-content;animation:cm var(--d,40s) linear infinite}
+.ctrack{display:flex;width:max-content;direction:ltr;animation:cm var(--d,40s) linear infinite;will-change:transform}
 .cmarq:hover .ctrack{animation-play-state:paused}
 .cset{display:flex;gap:44px;padding-inline-end:44px}
 .citem{flex:none;height:64px;padding:0 12px;display:grid;place-items:center;font-weight:700;font-size:20px}
@@ -516,7 +516,7 @@ html[data-theme="dark"] .cthumb .clogo{background:#fff}
 .ib.del{color:#b42318;border-color:#b4231855}
 .ib.del.warn{background:#b42318;color:#fff;border-color:#b42318}
 .crow .cthumb{width:74px;height:52px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none}
-@keyframes cm{to{transform:translateX(50%)}}
+@keyframes cm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 #clients{padding:26px 0}
 @media (prefers-reduced-motion:reduce){.ctrack{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.cset.dup{display:none}.cset{flex-wrap:wrap;justify-content:center}.cmarq{-webkit-mask:none;mask:none}}
 label.ib{display:inline-flex;align-items:center}
@@ -774,12 +774,21 @@ img,svg,video,canvas{max-width:100%}
   #admin .login{margin:16px auto}
 }
 
-/* ===== language switch ===== */
-.langbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;cursor:pointer;letter-spacing:.03em;transition:border-color .2s,color .2s,background .2s}
-.langbtn:hover{border-color:var(--accent);color:var(--accent)}
-html[dir="ltr"] body{font-family:"thmanyah sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
-html[dir="ltr"] .hero h1,html[dir="ltr"] h2,html[dir="ltr"] .sec-head b{letter-spacing:0}
-@media(max-width:720px){.langbtn{height:32px;min-width:38px;font-size:12px;padding:0 9px}}
+/* ===== language switch (segmented slider, same language as .tmode) ===== */
+.langseg{position:relative;display:inline-flex;flex:none;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--panel);--step:38px}
+.langseg button{position:relative;z-index:1;width:36px;height:28px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;transition:color .2s}
+.langseg button[aria-pressed="true"]{color:var(--btn-text)}
+.langseg-thumb{position:absolute;top:3px;inset-inline-start:calc(3px + var(--i,0) * var(--step));width:36px;height:28px;border-radius:999px;background:var(--accent);transition:inset-inline-start .26s cubic-bezier(.2,.75,.3,1)}
+@media(max-width:720px){.langseg{--step:34px}.langseg button{width:32px;height:26px;font-size:11.5px}.langseg-thumb{width:32px;height:26px}}
+@media (prefers-reduced-motion:reduce){.langseg-thumb{transition:none!important}}
+/* English hero: a touch smaller and airier so the first screen is not crowded */
+html[data-lang="en"] .hero h1.ar-h{font-size:clamp(34px,4.4vw,54px);line-height:1.16;letter-spacing:-.01em;font-weight:800}
+html[data-lang="en"] .hero p.lead{max-width:46ch;font-size:clamp(15px,1.7vw,17.5px);margin-bottom:26px;padding-top:14px}
+html[data-lang="en"] .brandline{font-size:13px;margin-bottom:16px}
+html[data-lang="en"] .hero .cta .btn{padding:13px 26px;font-size:16px}
+/* English text inside the same RTL layout: let each block pick its own bidi base */
+html[data-lang="en"] body{font-family:"thmanyah sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
+html[data-lang="en"] p,html[data-lang="en"] li,html[data-lang="en"] summary,html[data-lang="en"] blockquote,html[data-lang="en"] .lead,html[data-lang="en"] .sub,html[data-lang="en"] .note,html[data-lang="en"] h1,html[data-lang="en"] h2,html[data-lang="en"] h3,html[data-lang="en"] .t,html[data-lang="en"] b{unicode-bidi:plaintext;letter-spacing:0}
 </style>
 <script>
 /* theme bootstrap — runs before paint so there is no flash */
@@ -819,7 +828,7 @@ html[dir="ltr"] .hero h1,html[dir="ltr"] h2,html[dir="ltr"] .sec-head b{letter-s
     <li><a href="#services">الخدمات</a></li>
     <li><a href="#faq">أسئلة شائعة</a></li>
   </ul>
-  <div class="nav-end"><button class="langbtn" id="langBtn" type="button" aria-label="Switch to English" title="Switch to English">EN</button><div class="tmode" id="themeMode" role="group" aria-label="وضع الألوان"><span class="tmode-thumb" aria-hidden="true"></span><button type="button" data-mode="light" aria-pressed="true" aria-label="النهاري" title="النهاري"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.7v2.3M12 19v2.3M2.7 12H5M19 12h2.3M5.6 5.6 7.2 7.2M16.8 16.8l1.6 1.6M18.4 5.6 16.8 7.2M7.2 16.8 5.6 18.4"/></svg></button><button type="button" data-mode="wine" aria-pressed="false" aria-label="البريفيو" title="البريفيو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 12h10.4"/></svg></button><button type="button" data-mode="dark" aria-pressed="false" aria-label="الليلي" title="الليلي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.7A8.7 8.7 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1Z"/></svg></button></div><button class="menubtn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.2A1.2 1.2 0 0 1 5.2 6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 7.2Zm0 4.8a1.2 1.2 0 0 1 1.2-1.2h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 12Zm0 4.8A1.2 1.2 0 0 1 5.2 15.6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 16.8Z"/></svg></button><span id="adminlink" data-dyn=""></span>
+  <div class="nav-end"><div class="langseg" id="langSeg" role="group" aria-label="اللغة / Language"><span class="langseg-thumb" aria-hidden="true"></span><button type="button" data-lang="ar" aria-pressed="true" aria-label="العربية" title="العربية">ع</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English">EN</button></div><div class="tmode" id="themeMode" role="group" aria-label="وضع الألوان"><span class="tmode-thumb" aria-hidden="true"></span><button type="button" data-mode="light" aria-pressed="true" aria-label="النهاري" title="النهاري"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.7v2.3M12 19v2.3M2.7 12H5M19 12h2.3M5.6 5.6 7.2 7.2M16.8 16.8l1.6 1.6M18.4 5.6 16.8 7.2M7.2 16.8 5.6 18.4"/></svg></button><button type="button" data-mode="wine" aria-pressed="false" aria-label="البريفيو" title="البريفيو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 12h10.4"/></svg></button><button type="button" data-mode="dark" aria-pressed="false" aria-label="الليلي" title="الليلي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.7A8.7 8.7 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1Z"/></svg></button></div><button class="menubtn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.2A1.2 1.2 0 0 1 5.2 6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 7.2Zm0 4.8a1.2 1.2 0 0 1 1.2-1.2h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 12Zm0 4.8A1.2 1.2 0 0 1 5.2 15.6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 16.8Z"/></svg></button><span id="adminlink" data-dyn=""></span>
     <a class="btn fill" href="#contact">تواصل معي</a>
   </div>
 </nav></div></header>
@@ -1432,15 +1441,31 @@ function rerenderSite(){
 }
 function applyLangMeta(){
   const h=document.documentElement;
+  /* keep the layout direction fixed (RTL) — only the words change */
   h.setAttribute('lang',LANG==='en'?'en':'ar');
-  h.setAttribute('dir',LANG==='en'?'ltr':'rtl');
+  h.setAttribute('dir','rtl');
   h.setAttribute('data-lang',LANG);
-  const t=LANG==='en'?'التبديل إلى العربية':'Switch to English';
-  const b=$('#langBtn');
-  if(b){b.textContent=LANG==='en'?'ع':'EN';b.setAttribute('aria-label',t);b.setAttribute('title',t)}
-  const ab=$('#langBtnAdmin');
-  if(ab){ab.textContent=LANG==='en'?'ع':'EN';ab.setAttribute('title',t)}
+  document.querySelectorAll('.langseg').forEach(seg=>{
+    seg.style.setProperty('--i',LANG==='en'?'1':'0');
+    seg.querySelectorAll('button[data-lang]').forEach(b=>{
+      const on=b.getAttribute('data-lang')===LANG;
+      b.setAttribute('aria-pressed',String(on));
+    });
+  });
   document.title=LANG==='en'?'MT | Graphic Designer':'MT | مصمم جرافيك';
+}
+try{(function(){const h1=$('.hero h1'),lead=$('.hero .lead');if(h1&&lead)window.__heroOrig={h1:h1.innerHTML,lead:lead.textContent}})()}catch(e){}
+function heroCopy(){
+  const h1=$('.hero h1'),lead=$('.hero .lead');
+  if(!h1||!lead)return;
+  if(!window.__heroOrig)window.__heroOrig={h1:h1.innerHTML,lead:lead.textContent};
+  if(LANG==='en'){
+    h1.innerHTML='Design that<br><i>is</i> unforgettable';
+    lead.textContent="I'm MT — a graphic designer crafting identities, campaigns and visuals that people actually remember.";
+  }else{
+    h1.innerHTML=window.__heroOrig.h1;
+    lead.textContent=window.__heroOrig.lead;
+  }
 }
 function setLang(l){
   LANG=(l==='en')?'en':'ar';
@@ -1448,7 +1473,7 @@ function setLang(l){
   stopObs();
   if(LANG==='en'){rerenderSite();trNode(document.body);startObs()}
   else{rerenderSite();untranslateAll()}
-  applyLangMeta();
+  applyLangMeta();heroCopy();
 }
 window.__setLang=setLang;
 
@@ -2179,7 +2204,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.1'));
+  foot.append(back,lo,edt,el('div','dshver','v5.2'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2195,10 +2220,14 @@ function renderAdminInner(){
       side.append(box);
     }
   }
-  const langB=el('button','btn ghost',LANG==='en'?'ع':'EN');langB.type='button';langB.id='langBtnAdmin';
-  langB.title=LANG==='en'?'التبديل إلى العربية':'Switch to English';
-  langB.onclick=()=>setLang(LANG==='en'?'ar':'en');
-  foot.append(langB);
+  const seg=el('div','langseg');seg.id='langBtnAdmin';seg.setAttribute('role','group');seg.setAttribute('aria-label','اللغة / Language');
+  seg.append(el('span','langseg-thumb'));
+  [['ar','ع','العربية'],['en','EN','English']].forEach(([code,label,name])=>{
+    const b=el('button',null,label);b.type='button';b.setAttribute('data-lang',code);
+    b.setAttribute('aria-pressed',String(LANG===code));b.setAttribute('aria-label',name);b.title=name;seg.append(b);
+  });
+  seg.style.setProperty('--i',LANG==='en'?'1':'0');
+  foot.append(seg);
   side.append(brand,nav,foot);
   setTimeout(()=>{try{const on=nav.querySelector('.dshnavb.on');if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2,behavior:'auto'})}catch(e){}},0);
 
@@ -2275,11 +2304,21 @@ function renderClients(){
     return;
   }
   sec.hidden=false;
-  const reps=Math.max(1,Math.ceil(10/cl.length));
-  const set=dup=>{const s=el('div','cset'+(dup?' dup':''));if(dup)s.setAttribute('aria-hidden','true');
-    for(let r=0;r<reps;r++)cl.forEach(c=>{const it=citem(c);if(dup||r>0)it.setAttribute('aria-hidden','true');s.append(it)});return s};
-  const t=el('div','ctrack');t.style.setProperty('--d',(cl.length*reps*6)+'s');
-  t.append(set(false),set(true));box.append(t);
+  const t=el('div','ctrack');
+  const setA=el('div','cset');
+  cl.forEach(c=>setA.append(citem(c)));
+  t.append(setA);box.append(t);
+  /* widen one copy until it comfortably outruns the viewport, so the seam never shows */
+  const vw=Math.max(box.clientWidth||0,window.innerWidth||1200);
+  const minItems=Math.max(12,cl.length*3);
+  let guard=0;
+  while(setA.children.length<minItems&&guard<12){cl.forEach(c=>setA.append(citem(c)));guard++}
+  guard=0;
+  while(setA.scrollWidth&&setA.scrollWidth<vw*1.8&&guard<12){cl.forEach(c=>setA.append(citem(c)));guard++}
+  const dup=setA.cloneNode(true);dup.classList.add('dup');dup.setAttribute('aria-hidden','true');
+  t.append(dup);
+  const w=setA.scrollWidth||vw;
+  t.style.setProperty('--d',Math.max(20,Math.round(w/70))+'s');
 }
 function heroPanel(){
   const r=el('div','arow'),h=el('div','ahead');
@@ -2883,7 +2922,9 @@ document.addEventListener('click',e=>{
       if(e.target.classList.contains('card'))setTimeout(()=>{e.target.classList.remove('rv','in');e.target.style.transitionDelay=''},850)}}),{threshold:.1});
     rvEls.forEach((e,i)=>{e.classList.add('rv');if(e.classList.contains('card'))e.style.transitionDelay=((i%3)*70)+'ms';rvIO.observe(e)});
   }
-  try{applyLangMeta();if(LANG==='en')setLang('en');const lb=$('#langBtn');if(lb)lb.addEventListener('click',()=>setLang(LANG==='en'?'ar':'en'))}catch(e){}
+  try{applyLangMeta();if(LANG==='en')setLang('en');
+    document.addEventListener('click',ev=>{const b=ev.target&&ev.target.closest?ev.target.closest('.langseg button[data-lang]'):null;if(b){ev.preventDefault();setLang(b.getAttribute('data-lang'))}});
+  }catch(e){}
   route();
 })();
 })();
