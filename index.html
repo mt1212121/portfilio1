@@ -67,6 +67,7 @@ a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 html[data-hdr="flip"] nav{flex-direction:row-reverse}
+nav .nav-end{flex-direction:row-reverse}
 .logo{font-weight:700;font-size:22px;letter-spacing:1px}
 .logo span{color:var(--accent)}
 nav ul{display:flex;gap:26px;list-style:none;padding:0}
@@ -249,16 +250,16 @@ section{padding:64px 0}
 .ipk-img{padding:4px;overflow:hidden}
 .ipk-img img{width:100%;height:100%;object-fit:contain;display:block}
 .ipk.busy{opacity:.45;pointer-events:none}
-.mkimg{display:block;height:40px;width:auto;max-width:170px;object-fit:contain;object-position:right center}
-.logo .mk{width:40px;height:40px}
-.logo .mk.ar{width:auto;height:40px;aspect-ratio:var(--ar,1)}
-@media(max-width:720px){.mkimg{height:34px;max-width:130px}.logo .mk{width:34px;height:34px}.logo .mk.ar{width:auto;height:34px}}
+.mkimg{display:block;height:40px;width:auto;max-width:170px;flex:none;object-fit:contain;object-position:right center}
+.logo .mk{width:40px;height:40px;flex:none}
+.logo .mk.ar{width:calc(40px * var(--ar,1));height:40px;max-width:170px;flex:none;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@media(max-width:720px){.mkimg{height:34px;max-width:130px}.logo .mk{width:34px;height:34px}.logo .mk.ar{width:calc(34px * var(--ar,1));height:34px;max-width:130px}}
 .brow{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
 .bcell{flex:1 1 280px;display:grid;gap:9px;min-width:0}
 .bcell>b{font-size:14px}
 .boxprev{display:grid;place-items:center;height:96px;border-radius:16px;border:1px dashed var(--line);background:repeating-conic-gradient(#0000 0% 25%,color-mix(in srgb,var(--line) 45%,transparent) 0% 50%) 50%/18px 18px}
 .boxprev .mk{width:64px;height:64px}
-.boxprev .mk.ar{width:auto;height:88px;aspect-ratio:var(--ar,1)}
+.boxprev .mk.ar{width:calc(88px * var(--ar,1));height:88px;max-width:90%}
 .boxprev img{max-height:88px;max-width:100%;object-fit:contain}
 .bspec{font-size:12.5px;line-height:1.75;color:var(--muted)}
 /* ---------- admin dashboard (v3.0) ---------- */
@@ -1923,7 +1924,7 @@ function renderAdminInner(){
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v4.2'));
+  foot.append(back,lo,edt,el('div','dshver','v4.3'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
