@@ -1697,6 +1697,8 @@ let DEMO=false;try{DEMO=sessionStorage.getItem(DEMO_KEY)==='1'}catch(e){}
 function setDemo(v){DEMO=!!v;try{if(DEMO)sessionStorage.setItem(DEMO_KEY,'1');else sessionStorage.removeItem(DEMO_KEY)}catch(e){}}
 /* ---------- بوابة اسم المستخدم وكلمة المرور ---------- */
 const AUTH_USER='mt_admin',AUTH_HASH='f455dd4aeb6020142a8067fd3518ce9999732c69ca6adafb451c37b798a24c6f',AUTH_KEY='mt_admin_auth';
+/* حساب عرض للعملاء: يفتح اللوحة للعرض فقط، وما يقدر ينشر ولا يطلب توكن */
+const DEMO_USER='demo',DEMO_HASH='95392bb57801f5c1fd2360c5c2c2b6012a3d11c48283c1117ff1d2de50c08be0';
 const isAuthed=()=>{try{return sessionStorage.getItem(AUTH_KEY)==='1'}catch(e){return false}};
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function renderAuth(err){
@@ -1712,14 +1714,15 @@ function renderAuth(err){
     go.disabled=true;msg.textContent='جاري التحقق...';
     try{
       const h=await sha256(u+':'+p);
-      if(u===AUTH_USER&&h===AUTH_HASH){try{sessionStorage.setItem(AUTH_KEY,'1')}catch(e){}route()}
+      if(u===AUTH_USER&&h===AUTH_HASH){setDemo(false);try{sessionStorage.setItem(AUTH_KEY,'1')}catch(e){}route()}
+      else if(u===DEMO_USER&&h===DEMO_HASH){setDemo(true);try{sessionStorage.setItem(AUTH_KEY,'1')}catch(e){}route()}
       else{go.disabled=false;msg.textContent='اسم المستخدم أو كلمة المرور غير صحيحة.'}
     }catch(e){go.disabled=false;msg.textContent='صارت مشكلة بالتحقق، حدّث الصفحة وجرّب مرة ثانية.'}
   };
   go.onclick=submit;
   [us,pw].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')submit()}));
   const hint=el('div','hint');
-  hint.textContent='هذه البوابة تحمي الدخول للوحة التحكم على متصفحك. بعد الدخول أول مرة وربط مفتاح النشر، يكفي اسم المستخدم وكلمة المرور هنا على نفس المتصفح، وزر «خروج» ينهي الجلسة ويمسح الربط.';
+  hint.textContent='في حساب عرض جاهز للعملاء (يفتح اللوحة بلا توكن وبلا نشر). هذه البوابة تحمي الدخول للوحة التحكم على متصفحك. بعد الدخول أول مرة وربط مفتاح النشر، يكفي اسم المستخدم وكلمة المرور هنا على نفس المتصفح، وزر «خروج» ينهي الجلسة ويمسح الربط.';
   f.append(el('h2',null,'دخول لوحة التحكم'),field('اسم المستخدم',us),field('كلمة المرور',pw),go,msg,hint);
   w.append(f);root.replaceChildren(w);us.focus();
 }
@@ -1999,7 +2002,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v4.7'));
+  foot.append(back,lo,edt,el('div','dshver','v4.8'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
