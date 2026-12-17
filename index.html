@@ -1471,7 +1471,8 @@ function card(p){
 function renderGrid(){$('#grid').replaceChildren(...state.projects.map(card))}
 /* ---------- brand logo + favicon ---------- */
 const DEFAULT_FAVICON=(document.querySelector('link[rel="icon"]')||{getAttribute:()=>''}).getAttribute('href')||'';
-const brandUrl=a=>{const id=a.id;return (pending[id]&&pending[id].url)||('images/'+id+'.'+(a.ext||'webp'))};
+const BRAND_V='45';
+const brandUrl=a=>{const id=a.id;return (pending[id]&&pending[id].url)||('images/'+id+'.'+(a.ext||'webp')+'?v='+BRAND_V)};
 function applySvgAspect(node,url){
   try{
     if(!url||/^blob:/.test(url))return;
@@ -1987,7 +1988,7 @@ function renderAdminInner(){
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v4.4'));
+  foot.append(back,lo,edt,el('div','dshver','v4.5'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
