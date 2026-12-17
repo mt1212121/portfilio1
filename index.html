@@ -469,6 +469,10 @@ html[data-theme="dark"] .cthumb .clogo{background:#fff}
 .navrow{display:flex;gap:4px;align-items:center}
 .navrow .dshnavb{flex:1;min-width:0}
 .navrow .ib{min-width:30px;height:30px;padding:0 4px;font-size:12px}
+.navrow.off{opacity:.55}
+.navrow.off .dshnavb{text-decoration:line-through}
+.navtip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);line-height:1.7;padding:2px 4px}
+.navtip .pk{font-size:11.5px;padding:3px 10px}
 .ribbonprev{margin-top:10px}
 .ribbonprev .pk{font-size:12.5px;padding:5px 12px}
 .ib.wide{min-width:auto;padding:0 12px;font-size:12.5px;white-space:nowrap}
@@ -1641,6 +1645,7 @@ const SVG_IMG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="even
 const SVG_UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l6.2 6.2h-4v8.2h-4.4V9h-4L12 2.8Z"/><path d="M4 19.4h16v2.1H4v-2.1Z"/></svg>';
 const SVG_UPIMG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 4.2h10.6v2.2H5.8v11.4h11.4v-8.4h2.2v10.6H3.6V4.2Z"/><path d="M17.3 2.2h2.2v3.1h3.1v2.2h-3.1V10.6h-2.2V7.5h-3.1V5.3h3.1V2.2Z"/></svg>';
 function ziSpan(s){const e=el('span','zi');e.innerHTML=s;return e}
+const moveBtn=(txt,label,fn,dis)=>{const b=el('button','ib wide',txt);b.type='button';b.setAttribute('aria-label',label);b.title=label;b.disabled=!!dis;if(fn)b.onclick=fn;return b};
 const ib=(t,label,fn,dis)=>{const b=el('button','ib');if(t&&t[0]==='<')b.innerHTML=t;else b.textContent=t||'';b.type='button';b.setAttribute('aria-label',label);b.title=label;b.disabled=!!dis;if(fn)b.onclick=fn;return b};
 function move(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];mark();refreshAll();renderAdmin()}
 
@@ -1683,6 +1688,19 @@ function navIds(){
   return o;
 }
 function setNavOrder(o){try{localStorage.setItem(NAV_KEY,JSON.stringify(o))}catch(e){}}
+const NAV_HIDE_KEY='mt_navhidden';
+function navHidden(){
+  try{const a=JSON.parse(localStorage.getItem(NAV_HIDE_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}
+}
+function setNavHidden(a){try{localStorage.setItem(NAV_HIDE_KEY,JSON.stringify(a))}catch(e){}}
+function navToggleHide(id){
+  if(id==='overview')return;
+  const h=navHidden(),i=h.indexOf(id);
+  if(i<0)h.push(id);else h.splice(i,1);
+  setNavHidden(h);
+  if(h.indexOf(admTab)>-1)admTab='overview';
+  renderAdmin();
+}
 function navMove(id,d){
   const o=navIds(),i=o.indexOf(id),j=i+d;
   if(i<0||j<0||j>=o.length)return;
@@ -1784,7 +1802,9 @@ function renderAdminInner(){
   const brand=el('a','dshbrand');brand.href='#works';brand.setAttribute('aria-label','رجوع للموقع');
   brand.innerHTML='<i class="mk"></i>';brand.append(el('span',null,'لوحة التحكم'));
   const nav=el('div','dshnav');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','أقسام اللوحة');
-  navIds().forEach(id=>{
+  const hiddenNav=navHidden();
+  if(!navEdit&&hiddenNav.indexOf(admTab)>-1)admTab='overview';
+  navIds().filter(id=>navEdit||hiddenNav.indexOf(id)<0).forEach(id=>{
     const t=ADM_TABS.find(x=>x[0]===id)||ADM_TABS[0];const label=t[1],ic=t[2];
     const b=el('button','dshnavb');b.type='button';
     b.innerHTML=admIcon(ic);b.append(el('span',null,label));
@@ -1793,8 +1813,12 @@ function renderAdminInner(){
     if(admTab===id){b.classList.add('on');b.setAttribute('aria-current','page')}
     b.onclick=()=>{admTab=id;renderAdmin();const a=$('#admin');if(a&&a.scrollIntoView)a.scrollIntoView({behavior:'smooth',block:'start'})};
     if(navEdit){
-      const rw=el('div','navrow');
-      rw.append(ib('↑','تحريك لأعلى',()=>navMove(id,-1)),b,ib('↓','تحريك لأسفل',()=>navMove(id,1)));
+      const off=hiddenNav.indexOf(id)>-1;
+      const rw=el('div','navrow'+(off?' off':''));
+      const vis=id==='overview'
+        ? (()=>{const x=el('button','ib','•');x.type='button';x.disabled=true;x.title='«نظرة عامة» ما تنحذف';return x})()
+        : (()=>{const x=el('button','ib',off?'↺':'✕');x.type='button';x.title=off?'أرجِعها للقائمة':'احذفها من القائمة';x.onclick=()=>navToggleHide(id);return x})();
+      rw.append(vis,b,ib('↑','تحريك لأعلى',()=>navMove(id,-1)),ib('↓','تحريك لأسفل',()=>navMove(id,1)));
       nav.append(rw);
     }else nav.append(b);
   });
@@ -1802,9 +1826,24 @@ function renderAdminInner(){
   const back=el('a','btn ghost','رجوع للموقع');back.href='#works';
   const lo=el('button','btn ghost','خروج');lo.type='button';
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
-  const edt=el('button','btn ghost',navEdit?'تم الترتيب ✓':'ترتيب القائمة');edt.type='button';
+  const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v3.7'));
+  foot.append(back,lo,edt,el('div','dshver','v3.8'));
+  if(navEdit){
+    const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
+    side.append(tip);
+    const anyHidden=navHidden().filter(id=>id!=='overview');
+    if(anyHidden.length){
+      const box=el('div','navtip');
+      box.append(el('b',null,'محذوفة من القائمة: '));
+      anyHidden.forEach(id=>{
+        const t=ADM_TABS.find(x=>x[0]===id)||[id,id];
+        const rb=el('button','pk',t[1]);rb.type='button';rb.onclick=()=>navToggleHide(id);
+        box.append(rb);
+      });
+      side.append(box);
+    }
+  }
   side.append(brand,nav,foot);
 
   const main=el('div','dshmain');
@@ -2058,16 +2097,16 @@ function catsPanel(){
     const btns=el('div','abtns');
     const tg=ib(c.hidden?'إظهار':'إخفاء',c.hidden?'إظهار التبويب في الموقع':'إخفاء التبويب من الموقع',()=>{c.hidden=!c.hidden;mark();renderTabs();renderAdmin()});
     if(c.hidden)tg.classList.add('warn');
-    const del=ib(SVG_TRASH,'حذف القسم');let armed=false;
+    const del=el('button','ib wide del','حذف');let armed=false;del.type='button';del.title='حذف القسم';
     del.onclick=()=>{
-      if(n&&!armed){armed=true;del.textContent='تأكيد؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000);return}
+      if(n&&!armed){armed=true;del.textContent='تأكيد الحذف؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.textContent='حذف';del.classList.remove('warn')},3000);return}
       if(n){const first=(state.cats.find(x=>x.id!==c.id)||{}).id;
         if(!first){flash='ما ينفع تحذف آخر قسم — أضف قسم أول.';renderAdmin();return}
         state.projects.forEach(pr=>{if(pr.cat===c.id)pr.cat=first});}
       state.cats.splice(i,1);mark();renderTabs();renderGrid();renderAdmin();
     };
-    const up=ib('↑','تحريك لأعلى',()=>{if(i>0){const t=state.cats[i-1];state.cats[i-1]=state.cats[i];state.cats[i]=t;mark();renderTabs();renderAdmin()}},i===0);
-    const dn=ib('↓','تحريك لأسفل',()=>{if(i<state.cats.length-1){const t=state.cats[i+1];state.cats[i+1]=state.cats[i];state.cats[i]=t;mark();renderTabs();renderAdmin()}},i===state.cats.length-1);
+    const up=moveBtn('↑ فوق','تحريك لأعلى',()=>{if(i>0){const t=state.cats[i-1];state.cats[i-1]=state.cats[i];state.cats[i]=t;mark();renderTabs();renderAdmin()}},i===0);
+    const dn=moveBtn('↓ تحت','تحريك لأسفل',()=>{if(i<state.cats.length-1){const t=state.cats[i+1];state.cats[i+1]=state.cats[i];state.cats[i]=t;mark();renderTabs();renderAdmin()}},i===state.cats.length-1);
     btns.append(up,dn,tg,del);
     rw.append(nm,cnt,btns);
     r.append(rw);
@@ -2136,12 +2175,12 @@ function tagsPanel(){
     pickBtn.title='اختر شكل الأيقونة أو ارفع صورتك';pickBtn.setAttribute('aria-label','اختر شكل الأيقونة — '+(ICON_LABELS[t.icon]||t.icon));
     pickBtn.setAttribute('aria-expanded',String(tagIconOpen===t.id));
     pickBtn.onclick=()=>{tagIconOpen=tagIconOpen===t.id?null:t.id;renderAdmin()};
-    const btns=el('div','abtns'),del=ib(SVG_TRASH,'حذف النوع');let armed=false;
+    const btns=el('div','abtns'),del=el('button','ib wide del','حذف');let armed=false;del.type='button';del.title='حذف النوع';
     del.onclick=()=>{
-      if(!armed){armed=true;del.textContent='تأكيد؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000)}
+      if(!armed){armed=true;del.textContent='تأكيد الحذف؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.textContent='حذف';del.classList.remove('warn')},3000)}
       else{state.tags.splice(i,1);mark();renderAdmin();renderGrid()}
     };
-    btns.append(ib('↑','للأعلى',()=>move(state.tags,i,-1),i===0),ib('↓','للأسفل',()=>move(state.tags,i,1),i===state.tags.length-1),del);
+    btns.append(moveBtn('↑ فوق','للأعلى',()=>move(state.tags,i,-1),i===0),moveBtn('↓ تحت','للأسفل',()=>move(state.tags,i,1),i===state.tags.length-1),del);
     rw.append(prev,inp,pickBtn,btns);
     if(tagIconOpen===t.id){
       const pk=el('div','ipick');pk.setAttribute('role','group');pk.setAttribute('aria-label','أشكال الأيقونات');
@@ -2219,12 +2258,12 @@ function badgesPanel(){
       else renderAdmin();
     };
     up.append(bfi);
-    const btns=el('div','abtns'),del=ib(SVG_TRASH,'حذف الوسم');let armed=false;
+    const btns=el('div','abtns'),del=el('button','ib wide del','حذف');let armed=false;del.type='button';del.title='حذف الوسم';
     del.onclick=()=>{
-      if(!armed){armed=true;del.textContent='تأكيد؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000)}
+      if(!armed){armed=true;del.textContent='تأكيد الحذف؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.textContent='حذف';del.classList.remove('warn')},3000)}
       else{state.badges.splice(i,1);mark();renderAdmin();renderBadges()}
     };
-    btns.append(ib('↑','للأعلى',()=>move(state.badges,i,-1),i===0),ib('↓','للأسفل',()=>move(state.badges,i,1),i===state.badges.length-1));
+    btns.append(moveBtn('↑ فوق','للأعلى',()=>move(state.badges,i,-1),i===0),moveBtn('↓ تحت','للأسفل',()=>move(state.badges,i,1),i===state.badges.length-1));
     if(hasImg(b))btns.append(ib('✕','إزالة صورة الوسم',()=>{b.img=null;mark();renderAdmin();renderBadges()}));
     btns.append(del);
     rw.append(prev,inp,sel,up,btns);
@@ -2280,11 +2319,11 @@ function clientsPanel(){
 function row(p,i){
   const r=el('div','arow'),h=el('div','ahead'),th=cover(p);th.classList.add('thumb');
   const t=el('b',null,p.title||'بدون عنوان'),bt=el('div','abtns');
-  const del=ib(SVG_TRASH,'حذف المشروع');let armed=false;
+  const del=el('button','ib wide del','حذف');let armed=false;del.type='button';del.title='حذف المشروع';
   del.onclick=()=>{
-    if(!armed){armed=true;del.textContent='تأكيد الحذف؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000)}
+    if(!armed){armed=true;del.textContent='تأكيد الحذف؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.textContent='حذف';del.classList.remove('warn')},3000)}
     else{state.projects.splice(i,1);mark();renderAdmin();renderGrid();renderTabs()}};
-  bt.append(ib('↑','للأعلى',()=>move(state.projects,i,-1),i===0),ib('↓','للأسفل',()=>move(state.projects,i,1),i===state.projects.length-1),
+  bt.append(moveBtn('↑ فوق','للأعلى',()=>move(state.projects,i,-1),i===0),moveBtn('↓ تحت','للأسفل',()=>move(state.projects,i,1),i===state.projects.length-1),
     ib(openId===p.id?'إغلاق':'تعديل','تعديل',()=>{openId=openId===p.id?null:p.id;renderAdmin()}),del);
   h.append(th,t,bt);r.append(h);
   if(openId===p.id)r.append(form(p,t));
