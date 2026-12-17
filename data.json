@@ -211,9 +211,10 @@
  "clients": [
   {
    "id": "cmxlsn2l1",
-   "name": "NOVATECH",
+   "name": "TAMER ELSAWI",
    "logo": {
-    "id": "2816ba2a3a9f7796ee0142ad76102694"
+    "id": "1ee53c3172f61edb7132e2593a8c6906",
+    "ext": "svg"
    }
   },
   {
@@ -236,38 +237,22 @@
    "logo": {
     "id": "1d3afd1e910a78e6bb563331c5f51652"
    }
-  },
-  {
-   "id": "cmxqsju3h",
-   "name": "paypal",
-   "logo": {
-    "id": "06262e0d13b2918fbbbd5602da7fc03c",
-    "ext": "svg"
-   }
-  },
-  {
-   "id": "cmxqskevh",
-   "name": "whatsapp",
-   "logo": {
-    "id": "2b8280cf0f1b7c34be83adebe91af246",
-    "ext": "svg"
-   }
   }
  ],
  "social": {
   "instagram": "",
-  "behance": ""
+  "behance": "https://www.behance.net/0f1ed84f"
  },
  "badges": [
   {
    "id": "b1",
    "text": "تصميم بهوية",
-   "shape": "pill"
+   "shape": "corner"
   },
   {
    "id": "b2",
    "text": "ألوان تحكي",
-   "shape": "soft"
+   "shape": "corner"
   },
   {
    "id": "b3",
@@ -277,34 +262,23 @@
   {
    "id": "b4",
    "text": "تنفيذ سريع",
-   "shape": "outline"
+   "shape": "corner"
   },
   {
-   "id": "bmxqs24wp",
-   "text": "وسم جديد",
-   "shape": "pill"
-  },
-  {
-   "id": "bmxqs2573",
-   "text": "وسم جديد",
-   "shape": "pill"
-  },
-  {
-   "id": "bmxqs25h7",
-   "text": "وسم جديد",
-   "shape": "pill"
-  },
-  {
-   "id": "bmxqs25sj",
-   "text": "وسم جديد",
-   "shape": "pill"
+   "id": "bmxquvvzx",
+   "text": "",
+   "shape": "corner",
+   "img": {
+    "id": "4e75b247fe13a0afb2ac41f2f1391e9d"
+   }
   }
  ],
  "tags": [
   {
    "id": "design",
    "name": "تصميم",
-   "icon": "design"
+   "icon": "design",
+   "img": null
   },
   {
    "id": "brand",
@@ -361,17 +335,17 @@
   {
    "id": "web",
    "name": "مواقع وتطبيقات",
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "social",
    "name": "سوشيال وبانرات",
-   "hidden": false
+   "hidden": true
   },
   {
    "id": "print",
    "name": "كتب ومطبوعات",
-   "hidden": false
+   "hidden": true
   }
  ],
  "brand": {

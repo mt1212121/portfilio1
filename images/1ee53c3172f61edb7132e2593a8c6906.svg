@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        font-family: LEMONMILK-Bold, 'LEMON MILK';
+        font-size: 63.84px;
+        font-weight: 700;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M182.2,186.32v49.84h-16.2c-18.57,0-33.63,15.06-33.63,33.63v18.8c-9.17,9.17-14.33,14.33-23.47,23.47-9.14-9.14-14.3-14.3-23.47-23.47v-18.8c0-18.57-15.06-33.63-33.63-33.63h-16.21v-49.84h40.59c18.06,0,32.71,14.65,32.71,32.71,0-18.06,14.65-32.71,32.72-32.71h40.59Z"/>
+  <text class="cls-2" transform="translate(203.68 236.59)"><tspan x="0" y="0">TAMER</tspan><tspan x="0" y="76.61">ELSAWy</tspan></text>
+</svg>
