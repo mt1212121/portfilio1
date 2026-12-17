@@ -66,6 +66,7 @@ a{color:inherit;text-decoration:none}
 /* nav */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+html[data-hdr="flip"] nav{flex-direction:row-reverse}
 .logo{font-weight:700;font-size:22px;letter-spacing:1px}
 .logo span{color:var(--accent)}
 nav ul{display:flex;gap:26px;list-style:none;padding:0}
@@ -229,6 +230,10 @@ section{padding:64px 0}
 .bipk.none{width:auto;padding:0 12px;font-size:12px;font-family:inherit}
 .tg .bico{display:inline-flex;align-items:center;vertical-align:-2px;margin-inline-end:5px}
 .tg .bico svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tg.bico-only{width:46px;height:46px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
+.tg.bico-only .bico{margin:0}
+.tg.bico-only .bico svg{width:20px;height:20px}
+.sidesel{margin:2px 0 14px}
 .bprev{position:static!important;font-size:13px;padding:6px 12px;box-shadow:none;opacity:1!important;transform:none!important;animation:none!important;white-space:nowrap;min-width:96px;justify-content:center}
 .mprev{min-width:112px;justify-content:center;text-align:center}
 .tagib{width:44px;height:38px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;flex:none}
@@ -1233,7 +1238,7 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   if(!state.tags.length)state.tags=TAG_DEFAULTS.map(t=>Object.assign({},t));
   if(!Array.isArray(state.badges)||!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.badges=state.badges.filter(b=>b&&typeof b==='object');
-  state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text='';if(b.icon&&BADGE_ICON_KEYS.indexOf(b.icon)<0)b.icon='';if(b.img&&!(b.img.id&&/^[0-9a-f]{32}$/.test(b.img.id)))b.img=null});
+  state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text='';if(b.icon&&BADGE_ICON_KEYS.indexOf(b.icon)<0)b.icon='';b.only=!!b.only;if(b.img&&!(b.img.id&&/^[0-9a-f]{32}$/.test(b.img.id)))b.img=null});
   if(!Array.isArray(state.ribbon)||!state.ribbon.length)state.ribbon=RIBBON_DEFAULTS.slice();
   state.ribbon=state.ribbon.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,40)).slice(0,14);
   if(!state.ribbon.length)state.ribbon=RIBBON_DEFAULTS.slice();
@@ -1244,7 +1249,7 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.cats.forEach(c=>{c.name=String(c.name||c.id);c.hidden=!!c.hidden});
   if(!state.cats.length)state.cats=CAT_DEFAULTS.map(c=>Object.assign({},c));
   state.projects.forEach(p=>{if(!state.cats.some(c=>c.id===p.cat)){const d=CAT_DEFAULTS.find(x=>x.id===p.cat);state.cats.push({id:p.cat||'brand',name:(d&&d.name)||'قسم',hidden:false})}});
-  state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};
+  state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};state.brand.side=(state.brand.side==='right')?'right':'flip';
   ['logo','favicon'].forEach(k=>{const v=state.brand[k];
     if(!(v&&typeof v==='object'&&/^[0-9a-f]{32}$/.test(v.id||''))){state.brand[k]=null;return}
     state.brand[k]={id:v.id,ext:(['svg','png','jpg','webp'].indexOf(v.ext)>-1?v.ext:'webp')}});
@@ -1421,7 +1426,12 @@ function applySvgAspect(node,url){
     }).catch(()=>{});
   }catch(e){}
 }
+function applyHeaderSide(){
+  const side=(state.brand&&state.brand.side)==='right'?'right':'flip';
+  document.documentElement.setAttribute('data-hdr',side==='flip'?'flip':'right');
+}
 function renderLogo(){
+  applyHeaderSide();
   const a=$('.logo');if(!a)return;
   const b=state.brand&&state.brand.logo;
   a.replaceChildren();
@@ -1503,10 +1513,16 @@ function renderBadges(){
     items.slice(0,5).forEach((b,i)=>{
       const sp=el('span','tg sh-'+(b.shape||'pill')+' t'+(i+1));
       const pic=hasImg(b);
+      const only=!!(b.only&&b.icon&&BADGE_ICONS[b.icon]&&!pic);
       if(pic){const im=el('img','tgi');im.src=img(b.img.id);im.alt=String(b.text||'');sp.append(im)}
       else if(b.icon&&BADGE_ICONS[b.icon]){const ic=el('span','bico');ic.innerHTML=badgeIconSvg(b.icon);sp.append(ic)}
-      const tx=String(b.text||'').trim();
-      if(tx||!pic)sp.append(document.createTextNode(tx));
+      if(only){
+        sp.classList.add('bico-only');
+        sp.setAttribute('aria-label',String(b.text||''));sp.title=String(b.text||'');
+      }else{
+        const tx=String(b.text||'').trim();
+        if(tx||!pic)sp.append(document.createTextNode(tx));
+      }
       sp.style.setProperty('--r',rots[i]||'0deg');
       box.append(sp);
     });
@@ -1907,7 +1923,7 @@ function renderAdminInner(){
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v4.1'));
+  foot.append(back,lo,edt,el('div','dshver','v4.2'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2151,6 +2167,15 @@ function brandPanel(){
   const r=el('div','arow'),h=el('div','ahead');
   h.append(el('b',null,'الشعار والأيقونة (الهيدر + تاب المتصفح)'));r.append(h);
   r.append(el('p','note','ارفع شعارك ويحل مكان شعار MT أعلى الصفحة. لو رفعته SVG ياخذ لون الموقع تلقائيًا ويتغيّر مع الأوضاع الثلاثة، ولو رفعته PNG يبقى بألوانه. والأيقونة الصغيرة هي اللي تطلع في تاب المتصفح.')); 
+  const sideRow=el('div','pick sidesel');
+  [['flip','الشعار على اليسار'],['right','الشعار على اليمين (الافتراضي)']].forEach(([k,lab])=>{
+    const b=el('button','pk',lab);b.type='button';
+    const cur=((state.brand&&state.brand.side)==='right')?'right':'flip';
+    b.setAttribute('aria-pressed',String(cur===k));
+    b.onclick=()=>{state.brand=state.brand||{};state.brand.side=k;mark();applyHeaderSide();renderAdmin()};
+    sideRow.append(b);
+  });
+  r.append(el('p','note','موضع الشعار في الهيدر:'),sideRow);
   const row=el('div','brow');
   row.append(
     brandCell('الشعار (أعلى الصفحة)','logo','المقاس المثالي — SVG: مربّع، viewBox="0 0 64 64" بدون width/height، كل الأشكال بلون واحد (بدون تدرّجات أو صور داخله) عشان يتحوّل بلون الموقع. PNG: 512×512 بخلفية شفافة. يُعرض في الهيدر بارتفاع ٤٠ بكسل وعرض يتناسب مع نسبة شعارك (حتى ١٧٠ بكسل) — و٣٤ على الجوال.'),
@@ -2316,10 +2341,11 @@ function badgesPanel(){
     const fill=()=>{
       prev.replaceChildren();
       const pic=hasImg(b);
+      const only=!!(b.only&&b.icon&&BADGE_ICONS[b.icon]&&!pic);
       if(pic){const im=el('img','tgi');im.src=img(b.img.id);im.alt='';prev.append(im)}
       else if(b.icon&&BADGE_ICONS[b.icon]){const ic=el('span','bico');ic.innerHTML=badgeIconSvg(b.icon);prev.append(ic)}
-      const tx=(b.text||'').trim();
-      if(tx||!pic)prev.append(document.createTextNode(tx||'وسم'));
+      if(only){prev.classList.add('bico-only')}
+      else{const tx=(b.text||'').trim();if(tx||!pic)prev.append(document.createTextNode(tx||'وسم'))}
     };
     fill();
     const inp=el('input');inp.value=b.text||'';inp.placeholder='اسم الوسم';inp.setAttribute('aria-label','اسم الوسم');
@@ -2348,6 +2374,11 @@ function badgesPanel(){
     const icb=el('button','ib wide',(b.icon?'أيقونة ✓':'أيقونة'));icb.type='button';icb.title='اختر أيقونة للوسم';
     icb.onclick=()=>{badgeIconOpen=badgeIconOpen===b.id?null:b.id;renderAdmin()};
     btns.append(icb);
+    const onb=el('button','ib wide',(b.only?'أيقونة فقط ✓':'نص + أيقونة'));onb.type='button';
+    onb.title=b.icon?'بدّل بين النص مع الأيقونة أو الأيقونة لحالها':'اختر أيقونة أول عشان تقدر تخليه أيقونة فقط';
+    onb.disabled=!b.icon;
+    onb.onclick=()=>{b.only=!b.only;mark();renderBadges();renderAdmin()};
+    btns.append(onb);
     if(hasImg(b))btns.append(ib('✕','إزالة صورة الوسم',()=>{b.img=null;mark();renderAdmin();renderBadges()}));
     btns.append(del);
     rw.append(prev,inp,sel,up,btns);
