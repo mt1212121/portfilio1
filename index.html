@@ -1948,10 +1948,25 @@ function admQuick(){
     const i=el('span','ic');i.innerHTML=admIcon(ic);
     const col=el('div','txt');col.append(el('b',null,title),el('span',null,sub));
     b.append(i,col);
-    b.onclick=()=>{admTab=id;renderAdmin();const a=$('#admin');if(a&&a.scrollIntoView)a.scrollIntoView({behavior:'smooth',block:'start'})};
+    b.onclick=()=>goTab(id)
     box.append(b);
   });
   return box;
+}
+function goTab(id){
+  admTab=id;renderAdmin();
+  const doScroll=()=>{
+    try{
+      const root=$('#admin');if(!root)return;
+      const p=root.querySelector('.dshpanel')||root.querySelector('.dshhero')||root.querySelector('.dshmain');
+      if(!p)return;
+      const yOff=(window.pageYOffset||window.scrollY||0);
+      const top=Math.max(0,Math.round(p.getBoundingClientRect().top+yOff-14));
+      if(typeof window.scrollTo==='function')window.scrollTo({top:top,behavior:'smooth'});
+    }catch(e){}
+  };
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(doScroll));
+  else doScroll();
 }
 function renderAdmin(){
   try{
@@ -1985,7 +2000,7 @@ function renderAdminInner(){
     const n=admCount(id);
     if(n)b.append(el('i','nb',String(n)));
     if(admTab===id){b.classList.add('on');b.setAttribute('aria-current','page')}
-    b.onclick=()=>{admTab=id;renderAdmin();const a=$('#admin');if(a&&a.scrollIntoView)a.scrollIntoView({behavior:'smooth',block:'start'})};
+    b.onclick=()=>goTab(id)
     if(navEdit){
       const off=hiddenNav.indexOf(id)>-1;
       const rw=el('div','navrow'+(off?' off':''));
@@ -2002,7 +2017,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v4.8'));
+  foot.append(back,lo,edt,el('div','dshver','v4.9'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
