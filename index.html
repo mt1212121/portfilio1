@@ -244,14 +244,17 @@ section{padding:64px 0}
 .ipk-img{padding:4px;overflow:hidden}
 .ipk-img img{width:100%;height:100%;object-fit:contain;display:block}
 .ipk.busy{opacity:.45;pointer-events:none}
-.mkimg{display:block;width:40px;height:40px;object-fit:contain}
-@media(max-width:720px){.mkimg{width:34px;height:34px}}
+.mkimg{display:block;height:40px;width:auto;max-width:170px;object-fit:contain;object-position:right center}
+.logo .mk{width:40px;height:40px}
+.logo .mk.ar{width:auto;height:40px;aspect-ratio:var(--ar,1)}
+@media(max-width:720px){.mkimg{height:34px;max-width:130px}.logo .mk{width:34px;height:34px}.logo .mk.ar{width:auto;height:34px}}
 .brow{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
 .bcell{flex:1 1 280px;display:grid;gap:9px;min-width:0}
 .bcell>b{font-size:14px}
 .boxprev{display:grid;place-items:center;height:96px;border-radius:16px;border:1px dashed var(--line);background:repeating-conic-gradient(#0000 0% 25%,color-mix(in srgb,var(--line) 45%,transparent) 0% 50%) 50%/18px 18px}
-.boxprev .mk{width:46px;height:46px}
-.boxprev img{max-height:64px;max-width:150px;object-fit:contain}
+.boxprev .mk{width:64px;height:64px}
+.boxprev .mk.ar{width:auto;height:88px;aspect-ratio:var(--ar,1)}
+.boxprev img{max-height:88px;max-width:100%;object-fit:contain}
 .bspec{font-size:12.5px;line-height:1.75;color:var(--muted)}
 /* ---------- admin dashboard (v3.0) ---------- */
 .dshloading{display:grid;justify-items:center;gap:10px;padding:56px 0;color:var(--muted)}
@@ -1403,12 +1406,27 @@ function renderGrid(){$('#grid').replaceChildren(...state.projects.map(card))}
 /* ---------- brand logo + favicon ---------- */
 const DEFAULT_FAVICON=(document.querySelector('link[rel="icon"]')||{getAttribute:()=>''}).getAttribute('href')||'';
 const brandUrl=a=>{const id=a.id;return (pending[id]&&pending[id].url)||('images/'+id+'.'+(a.ext||'webp'))};
+function applySvgAspect(node,url){
+  try{
+    if(!url||/^blob:/.test(url))return;
+    fetch(url,{cache:'force-cache'}).then(r=>r.ok?r.text():'').then(t=>{
+      const m=/viewBox\s*=\s*["']([0-9.\-+\s,]+)["']/i.exec(t||'');
+      if(!m)return;
+      const p=m[1].trim().split(/[\s,]+/).map(Number);
+      if(p.length<4||!p[2]||!p[3])return;
+      const ar=p[2]/p[3];
+      if(!isFinite(ar)||ar<=0)return;
+      node.style.setProperty('--ar',ar.toFixed(4));
+      node.classList.add('ar');
+    }).catch(()=>{});
+  }catch(e){}
+}
 function renderLogo(){
   const a=$('.logo');if(!a)return;
   const b=state.brand&&state.brand.logo;
   a.replaceChildren();
   if(b&&okId(b.id)){
-    if(b.ext==='svg'){const i=el('i','mk');i.style.setProperty('--logo','url("'+brandUrl(b)+'")');a.append(i)}
+    if(b.ext==='svg'){const i=el('i','mk');i.style.setProperty('--logo','url("'+brandUrl(b)+'")');a.append(i);applySvgAspect(i,brandUrl(b))}
     else{const im=el('img','mkimg');im.src=brandUrl(b);im.alt='';a.append(im)}
   }else a.append(el('i','mk'));
 }
@@ -1889,7 +1907,7 @@ function renderAdminInner(){
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v4.0'));
+  foot.append(back,lo,edt,el('div','dshver','v4.1'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2099,7 +2117,7 @@ function brandCell(title,key,specTxt){
     box.replaceChildren();
     const a=cur();
     if(a&&okId(a.id)){
-      if(key==='logo'&&a.ext==='svg'){const i=el('i','mk');i.style.setProperty('--logo','url("'+brandUrl(a)+'")');box.append(i)}
+      if(key==='logo'&&a.ext==='svg'){const i=el('i','mk');i.style.setProperty('--logo','url("'+brandUrl(a)+'")');box.append(i);applySvgAspect(i,brandUrl(a))}
       else{const im=el('img');im.src=brandUrl(a);im.alt='';box.append(im)}
     }else box.append(el('span','note',key==='logo'?'شعار MT الحالي':'أيقونة الموقع الحالية'));
   };
@@ -2135,7 +2153,7 @@ function brandPanel(){
   r.append(el('p','note','ارفع شعارك ويحل مكان شعار MT أعلى الصفحة. لو رفعته SVG ياخذ لون الموقع تلقائيًا ويتغيّر مع الأوضاع الثلاثة، ولو رفعته PNG يبقى بألوانه. والأيقونة الصغيرة هي اللي تطلع في تاب المتصفح.')); 
   const row=el('div','brow');
   row.append(
-    brandCell('الشعار (أعلى الصفحة)','logo','المقاس المثالي — SVG: مربّع، viewBox="0 0 64 64" بدون width/height، كل الأشكال بلون واحد (بدون تدرّجات أو صور داخله) عشان يتحوّل بلون الموقع. PNG: 512×512 بخلفية شفافة. الحجم المعروض 40×40 بكسل (34 على الجوال).'),
+    brandCell('الشعار (أعلى الصفحة)','logo','المقاس المثالي — SVG: مربّع، viewBox="0 0 64 64" بدون width/height، كل الأشكال بلون واحد (بدون تدرّجات أو صور داخله) عشان يتحوّل بلون الموقع. PNG: 512×512 بخلفية شفافة. يُعرض في الهيدر بارتفاع ٤٠ بكسل وعرض يتناسب مع نسبة شعارك (حتى ١٧٠ بكسل) — و٣٤ على الجوال.'),
     brandCell('أيقونة التاب (favicon)','favicon','المقاس المثالي — SVG: viewBox="0 0 32 32" بأشكال بسيطة، أو PNG 512×512 شفاف. لازم يبان واضح بحجم 16×16، فتجنّب النصوص والتفاصيل الصغيرة.')
   );
   r.append(row);
