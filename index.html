@@ -471,6 +471,10 @@ html[data-theme="dark"] .cthumb .clogo{background:#fff}
 .navrow .ib{min-width:30px;height:30px;padding:0 4px;font-size:12px}
 .ribbonprev{margin-top:10px}
 .ribbonprev .pk{font-size:12.5px;padding:5px 12px}
+.ib.wide{min-width:auto;padding:0 12px;font-size:12.5px;white-space:nowrap}
+.ib.del{color:#b42318;border-color:#b4231855}
+.ib.del.warn{background:#b42318;color:#fff;border-color:#b42318}
+.crow .cthumb{width:74px;height:52px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none}
 @keyframes cm{to{transform:translateX(50%)}}
 #clients{padding:26px 0}
 @media (prefers-reduced-motion:reduce){.ctrack{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.cset.dup{display:none}.cset{flex-wrap:wrap;justify-content:center}.cmarq{-webkit-mask:none;mask:none}}
@@ -1670,7 +1674,11 @@ function renderLogin(err){
 }
 /* ---------- admin ---------- */
 let dragIdx=null,canEdit=false,dirty=false,openId=null,flash='',assets=null,saveBtn,statusEl,tagIconOpen=null;
-function mark(){dirty=true;if(saveBtn)saveBtn.disabled=false;if(statusEl)statusEl.textContent='فيه تعديلات غير محفوظة'}
+function refreshAll(){
+  const fns=[renderGrid,renderTabs,renderClients,renderHero,renderClients,renderAccounts,renderBadges,renderLogo,renderFavicon,renderRibbon];
+  fns.forEach(f=>{try{if(typeof f==='function')f()}catch(e){console.error(e)}});
+}
+function mark(){dirty=true;if(saveBtn)saveBtn.disabled=false;if(statusEl)statusEl.textContent='فيه تعديلات غير محفوظة';refreshAll()}
 async function route(){
   try{await routeInner()}
   catch(e){
@@ -1710,7 +1718,7 @@ const SVG_UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l6.2 6
 const SVG_UPIMG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 4.2h10.6v2.2H5.8v11.4h11.4v-8.4h2.2v10.6H3.6V4.2Z"/><path d="M17.3 2.2h2.2v3.1h3.1v2.2h-3.1V10.6h-2.2V7.5h-3.1V5.3h3.1V2.2Z"/></svg>';
 function ziSpan(s){const e=el('span','zi');e.innerHTML=s;return e}
 const ib=(t,label,fn,dis)=>{const b=el('button','ib');if(t&&t[0]==='<')b.innerHTML=t;else b.textContent=t||'';b.type='button';b.setAttribute('aria-label',label);b.title=label;b.disabled=!!dis;if(fn)b.onclick=fn;return b};
-function move(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];mark();renderAdmin();renderBadges()}
+function move(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];mark();refreshAll();renderAdmin()}
 
 const ADM_ICONS={
   home:'<path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-4.6v-6.2H9.6V21H5a1 1 0 0 1-1-1v-9.4Z"/>',
@@ -1872,7 +1880,7 @@ function renderAdminInner(){
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم الترتيب ✓':'ترتيب القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v3.6'));
+  foot.append(back,lo,edt,el('div','dshver','v3.7'));
   side.append(brand,nav,foot);
 
   const main=el('div','dshmain');
@@ -2152,22 +2160,35 @@ function catForm(){
 }
 function ribbonPanel(){
   const r=el('div','arow'),h=el('div','ahead');
-  h.append(el('b',null,'الشريط المائل المتحرك'));r.append(h);
-  r.append(el('p','note','كل سطر = عبارة تظهر في الشريط المائل بين الأقسام. خلّها قصيرة (كلمتين إلى أربع) واستخدم ٤ إلى ٨ عبارات — تتكرر تلقائيًا على عرض الشاشة.'));
-  const ta=el('textarea');ta.rows=Math.min(12,Math.max(6,(state.ribbon||[]).length+2));ta.value=(state.ribbon||[]).join('\n');ta.dir='rtl';
-  const pv=el('div','pick ribbonprev');
-  const paint=()=>{
-    pv.replaceChildren();
-    (state.ribbon||[]).forEach(w=>pv.append(el('span','pk',w)));
-    if(!(state.ribbon||[]).length)pv.append(el('span','note','ما فيه عبارات — الشريط ما راح يظهر.'));
+  const add=el('button','btn fill','+ إضافة عبارة');add.type='button';
+  add.onclick=()=>{
+    state.ribbon=state.ribbon||[];
+    if(state.ribbon.length>=14){flash='الحد الأقصى ١٤ عبارة.';renderAdmin();return}
+    state.ribbon.push('عبارة جديدة');mark();renderRibbon();renderAdmin();
   };
-  paint();
-  ta.oninput=()=>{state.ribbon=ta.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,14);mark();renderRibbon();paint()};
-  r.append(ta,pv);
-  const bt=el('div','abtns');
+  h.append(el('b',null,'الشريط المائل المتحرك'),add);r.append(h);
+  r.append(el('p','note','كل عبارة في سطر: عدّل النص، رتّب بـ«↑ فوق / ↓ تحت» (الأول يطلع أول)، واحذف بـ«حذف». خلّ العبارة قصيرة (كلمتين إلى أربع) — الشريط يتكرر تلقائيًا على عرض الشاشة.'));
+  (state.ribbon||[]).forEach((w,i)=>{
+    const rw=el('div','crow');
+    const inp=el('input');inp.value=w;inp.setAttribute('aria-label','عبارة الشريط');
+    inp.oninput=()=>{state.ribbon[i]=inp.value;mark();renderRibbon()};
+    inp.onchange=()=>{const v=(inp.value||'').trim();state.ribbon[i]=v||w;mark();renderRibbon();renderAdmin()};
+    const bt=el('div','abtns');
+    const uB=el('button','ib wide','↑ فوق');uB.type='button';uB.disabled=i===0;uB.onclick=()=>move(state.ribbon,i,-1);
+    const dB=el('button','ib wide','↓ تحت');dB.type='button';dB.disabled=i===state.ribbon.length-1;dB.onclick=()=>move(state.ribbon,i,1);
+    const del=el('button','ib wide del','حذف');del.type='button';
+    del.onclick=()=>{state.ribbon.splice(i,1);mark();renderRibbon();renderAdmin()};
+    bt.append(uB,dB,del);rw.append(inp,bt);r.append(rw);
+  });
+  if(!(state.ribbon||[]).length)r.append(el('p','note','ما فيه عبارات — اضغط «+ إضافة عبارة»، وإذا تركته فاضي يرجع للكلمات الافتراضية.'));
+  const pv=el('div','pick ribbonprev');
+  const words=(state.ribbon&&state.ribbon.length)?state.ribbon:RIBBON_DEFAULTS;
+  words.forEach(w=>pv.append(el('span','pk',w)));
+  r.append(el('p','note','معاينة:'),pv);
+  const bt2=el('div','abtns');
   const rs=el('button','btn ghost','رجّع الكلمات الافتراضية');rs.type='button';
   rs.onclick=()=>{state.ribbon=RIBBON_DEFAULTS.slice();mark();renderRibbon();renderAdmin()};
-  bt.append(rs);r.append(bt);
+  bt2.append(rs);r.append(bt2);
   r.append(el('p','note','التعديل يظهر فورًا لك في الصفحة، وما يوصل للزوار إلا بعد «حفظ ونشر».'));
   return r;
 }
@@ -2306,25 +2327,28 @@ function accountsPanel(){
 function renderClientPreview(){try{renderClients()}catch(e){}}
 function clientsPanel(){
   const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn ghost','+ إضافة شركة');add.type='button';
-  add.onclick=()=>{state.clients.push({id:'c'+Date.now().toString(36),name:'',logo:null});mark();renderAdmin()};
+  add.onclick=()=>{state.clients.push({id:'c'+Date.now().toString(36),name:'',logo:null});mark();renderClients();renderAdmin();flash='أُضيفت شركة جديدة — اكتب اسمها أو ارفع شعارها.';};
   h.append(el('b',null,'شركات صممت لها (الشريط المتحرك في الموقع)'),add);r.append(h);
   r.append(el('p','note','ارفع شعارات الشركات: PNG بخلفية شفافة 480×150 بكسل (أو SVG). كل الشعارات تظهر بارتفاع ثابت فتصير على مستوى واحد. إذا رفعت SVG يتلوّن تلقائيًا: أسود في الوضع الفاتح وأبيض في الوضع الداكن (عشان التباين)، وإذا رفعت PNG يبقى بألوانه كما هو.'));
+  r.append(el('p','note','الترتيب: زر «↑ فوق»/«↓ تحت» يحدّد مين يجي أول في الشريط — الأول هو أول شعار يطلع. وزر «حذف» يشيل الشركة (يطلب تأكيد مرة وحدة).'));
   state.clients.forEach((c,i)=>{
     const rw=el('div','crow'),th=el('div','cthumb');
     const gl=logoSrc(c.logo);
     if(gl){if(gl.svg){const i=el('i','clogo');i.style.setProperty('--logo','url("'+gl.url+'")');th.append(i)}else{const g=el('img');g.src=gl.url;g.alt='';th.append(g)}}
     else th.textContent=(c.name||'؟')[0];
-    const ni=el('input');ni.value=c.name||'';ni.placeholder='اسم الشركة';ni.setAttribute('aria-label','اسم الشركة');ni.oninput=()=>{c.name=ni.value;mark()};
+    const ni=el('input');ni.value=c.name||'';ni.placeholder='اسم الشركة';ni.setAttribute('aria-label','اسم الشركة');ni.oninput=()=>{c.name=ni.value;mark();renderClients()};
     const up=el('label','ib','رفع شعار'),fi=el('input');fi.type='file';fi.accept='image/*';fi.hidden=true;up.append(fi);
     fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;up.textContent='جاري الرفع...';
       const id=await put(f,1800,{svg:true,raw:true});if(id){c.logo={id,ext:(pending[id]&&pending[id].ext)||'webp'};mark();flash='تم رفع الشعار.'}renderClientPreview();renderAdmin()};
-    const bt=el('div','abtns'),del=ib(SVG_TRASH,'حذف الشركة');let armed=false;
+    const bt=el('div','abtns'),del=el('button','ib wide del','حذف');del.type='button';del.title='حذف الشركة';let armed=false;
     del.onclick=()=>{
-      if(!armed){armed=true;del.textContent='تأكيد الحذف؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.innerHTML=SVG_TRASH;del.classList.remove('warn')},3000)}
-      else{state.clients.splice(i,1);mark();renderAdmin()}};
-    bt.append(up);
-    if(c.logo)bt.append(ib('✕','إزالة الشعار',()=>{c.logo=null;mark();renderAdmin()}));
-    bt.append(ib('↑','للأعلى',()=>move(state.clients,i,-1),i===0),ib('↓','للأسفل',()=>move(state.clients,i,1),i===state.clients.length-1),del);
+      if(!armed){armed=true;del.textContent='تأكيد الحذف؟';del.classList.add('warn');setTimeout(()=>{armed=false;del.textContent='حذف';del.classList.remove('warn')},3000)}
+      else{state.clients.splice(i,1);mark();renderClients();renderAdmin()}};
+    const uB=el('button','ib wide','↑ فوق');uB.type='button';uB.title='حرّك لأعلى';uB.disabled=i===0;uB.onclick=()=>move(state.clients,i,-1);
+    const dB=el('button','ib wide','↓ تحت');dB.type='button';dB.title='حرّك لأسفل';dB.disabled=i===state.clients.length-1;dB.onclick=()=>move(state.clients,i,1);
+    bt.append(up,uB,dB);
+    if(c.logo){const rm=el('button','ib wide','إزالة الشعار');rm.type='button';rm.onclick=()=>{c.logo=null;mark();renderClients();renderAdmin()};bt.append(rm)}
+    bt.append(del);
     rw.append(th,ni,bt);r.append(rw)});
   if(!state.clients.length)r.append(el('p','note','ما فيه شركات. اضغط "+ إضافة شركة".'));
   return r;
@@ -2474,7 +2498,7 @@ async function save(){
       try{await api('/git/refs/heads/'+GH.branch,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});break}
       catch(e){if(e.status!==422||attempt===3)throw e;statusEl.textContent='تحدّث الفرع أثناء النشر، جاري إعادة المحاولة ('+(attempt+1)+' من 3)...'}
     }
-    todo.forEach(id=>{pending[id].saved=true});dirty=false;renderAccounts();renderBadges();renderLogo();renderFavicon();renderRibbon();
+    todo.forEach(id=>{pending[id].saved=true});dirty=false;refreshAll();
     statusEl.textContent='تم الحفظ. التغييرات تظهر للزوار خلال دقيقة أو دقيقتين.';
   }catch(e){statusEl.textContent='تعذر النشر: '+e.message;saveBtn.disabled=false}
 }
