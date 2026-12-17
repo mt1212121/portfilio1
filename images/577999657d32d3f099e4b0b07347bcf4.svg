@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2090.394 846.977">
+  <defs>
+    <style>
+      .cls-1{fill:#343334}
+      .cls-2{font-family:&apos;Abu Dhabi Pro.&apos;;font-size:13;font-weight:bold;fill:#343334;letter-spacing:1.04}
+    </style>
+  </defs>
+  <title>Untitled-1</title>
+  <g id="Asset_7" data-name="Asset 7">
+    <g>
+      <g>
+        <path d="M108.681 0 L765.246 0 L765.246 118.163 C765.246 178.186 716.588 226.844 656.565 226.844 L0 226.844 L0 108.681 C0 48.658 48.658 0 108.681 0 Z" class="cls-1"/>
+        <path d="M226.844 692.325 L226.844 269.614 L108.681 269.614 C48.658 269.614 0 318.272 0 378.295 L0 801.007 L118.163 801.007 C178.186 801.007 226.844 752.349 226.844 692.325 Z" class="cls-1"/>
+        <path d="M765.246 692.325 L765.246 269.614 L647.083 269.614 C587.06 269.614 538.402 318.272 538.402 378.295 L538.402 801.007 L656.565 801.007 C716.588 801.007 765.246 752.349 765.246 692.325 Z" class="cls-1"/>
+        <path d="M496.045 639.595 L496.045 269.614 L377.882 269.614 C317.859 269.614 269.201 318.272 269.201 378.295 L269.201 748.276 L387.364 748.276 C447.387 748.276 496.045 699.618 496.045 639.595 Z" class="cls-1"/>
+      </g>
+      <g>
+        <text transform="matrix(26.933 0 0 26.933 884.189 489.183)" x="0" y="0" xml:space="preserve" class="cls-2"><tspan x="0" y="0">DESIGN</tspan></text>
+        <text transform="matrix(24.087 0 0 24.087 884.189 779.966)" x="0" y="0" xml:space="preserve" class="cls-2"><tspan x="0" y="0">STUDIO</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>
