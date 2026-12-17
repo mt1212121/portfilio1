@@ -221,6 +221,14 @@ section{padding:64px 0}
 .tg.sh-corner{border-radius:16px 6px 16px 6px;background:var(--panel);border:1px solid var(--accent);color:var(--text)}
 .tags-strip.flow{height:auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:8px 0 0}
 .tags-strip.flow .tg{position:static}
+.biconbox{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}
+.bipk{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;display:grid;place-items:center;padding:0}
+.bipk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bipk:hover{border-color:var(--accent);color:var(--accent)}
+.bipk[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--btn-text)}
+.bipk.none{width:auto;padding:0 12px;font-size:12px;font-family:inherit}
+.tg .bico{display:inline-flex;align-items:center;vertical-align:-2px;margin-inline-end:5px}
+.tg .bico svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bprev{position:static!important;font-size:13px;padding:6px 12px;box-shadow:none;opacity:1!important;transform:none!important;animation:none!important;white-space:nowrap;min-width:96px;justify-content:center}
 .mprev{min-width:112px;justify-content:center;text-align:center}
 .tagib{width:44px;height:38px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;flex:none}
@@ -1272,7 +1280,7 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   if(!state.tags.length)state.tags=TAG_DEFAULTS.map(t=>Object.assign({},t));
   if(!Array.isArray(state.badges)||!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.badges=state.badges.filter(b=>b&&typeof b==='object');
-  state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text='';if(b.img&&!(b.img.id&&/^[0-9a-f]{32}$/.test(b.img.id)))b.img=null});
+  state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text='';if(b.icon&&BADGE_ICON_KEYS.indexOf(b.icon)<0)b.icon='';if(b.img&&!(b.img.id&&/^[0-9a-f]{32}$/.test(b.img.id)))b.img=null});
   if(!Array.isArray(state.ribbon)||!state.ribbon.length)state.ribbon=RIBBON_DEFAULTS.slice();
   state.ribbon=state.ribbon.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,40)).slice(0,14);
   if(!state.ribbon.length)state.ribbon=RIBBON_DEFAULTS.slice();
@@ -1294,6 +1302,47 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   if(!state.badges.length)state.badges=BADGE_DEFAULTS.map(b=>Object.assign({},b));
   state.projects.forEach(p=>{if(p.cover===undefined)p.cover=(p.images||[]).shift()||null})}
 const BADGE_SHAPES=[['pill','كبسولة'],['soft','ناعم'],['outline','إطار'],['block','كتلة'],['corner','زاوية']];
+const BADGE_ICONS={
+  star:'<path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.2 1 5.9L12 17.1 6.8 19.9l1-5.9L3.5 9.8l5.9-.8L12 3.6Z"/>',
+  heart:'<path d="M12 20.3S4.6 15.6 4.6 10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.4 2.8c0 5.2-7.4 9.9-7.4 9.9Z"/>',
+  bolt:'<path d="M13.4 2.5 5.8 13.2h5l-1.2 8.3 7.6-10.7h-5l1.2-8.3Z"/>',
+  crown:'<path d="M3.6 17.6h16.8"/><path d="m4.4 8.4 3.9 3.1L12 5.6l3.7 5.9 3.9-3.1-1.4 7.6H5.8L4.4 8.4Z"/>',
+  diamond:'<path d="M12 3.2 18.8 9 12 20.8 5.2 9 12 3.2Z"/><path d="M5.2 9h13.6"/>',
+  rocket:'<path d="M14.2 4.4c2.6 1.2 4.6 3.4 5.4 6.2l-6 6-4.2-4.2 4.8-8Z"/><path d="m9.4 16.4-1.8 1.8"/><path d="M5.2 18.8c-.8.8-1.4 2-1.6 2.8.8-.2 2-.8 2.8-1.6"/>',
+  shield:'<path d="M12 3.2 19 6v6.2c0 4-3 6.6-7 8.6-4-2-7-4.6-7-8.6V6l7-2.8Z"/><path d="m9 12 2.2 2.2L15.4 10"/>',
+  medal:'<circle cx="12" cy="9.2" r="4.6"/><path d="m8.6 13.2-1.4 7.4 4.8-2.6 4.8 2.6-1.4-7.4"/>',
+  fire:'<path d="M12 3.2c2.8 3.6 4.8 5.4 4.8 8.8a4.8 4.8 0 0 1-9.6 0c0-1.8 1-2.8 2-3.8 0 1.8.8 2.8 1.8 2.8 1-2 1-4.8 1-7.8Z"/>',
+  sparkle:'<path d="M12 3.4v5.2M12 15.4v5.2M3.4 12h5.2M15.4 12h5.2"/><path d="m6.4 6.4 2.2 2.2M15.4 15.4l2.2 2.2M17.6 6.4l-2.2 2.2M8.6 15.4l-2.2 2.2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/>',
+  moon:'<path d="M15.4 3.4a8.6 8.6 0 1 0 5.2 12.6A9.2 9.2 0 0 1 15.4 3.4Z"/>',
+  camera:'<rect x="3.4" y="7.4" width="17.2" height="12" rx="2.6"/><circle cx="12" cy="13.4" r="3.4"/><path d="M8.6 7.4 10 4.6h4l1.4 2.8"/>',
+  pen:'<path d="m4 20 4.4-1 10.2-10.2-3.4-3.4L5 15.6 4 20Z"/><path d="m13.8 5.8 3.4 3.4"/>',
+  brush:'<path d="M6.2 20.4c2.6 0 4-1.6 4-3.8l6-6-3.2-3.2-6 6c-2.2 0-3.8 1.4-3.8 4 0 1.6.8 3 3 3Z"/><path d="m14.6 6.2 3.2 3.2 2-2c.8-.8.8-2 0-2.8-.8-.8-2-.8-2.8 0l-2.4 1.6Z"/>',
+  scissors:'<circle cx="7" cy="17.4" r="2.6"/><circle cx="17" cy="17.4" r="2.6"/><path d="M8.8 15.4 16 3.6M15.2 15.4 8 3.6"/>',
+  layers:'<path d="m12 3.4 8.6 4.6L12 12.6 3.4 8 12 3.4Z"/><path d="m4.4 12.4 7.6 4 7.6-4"/><path d="m4.4 16.4 7.6 4 7.6-4"/>',
+  grid:'<rect x="4" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="13.6" width="6.4" height="6.4" rx="1.4"/>',
+  chat:'<path d="M4.6 5.4h14.8a1.8 1.8 0 0 1 1.8 1.8v7.6a1.8 1.8 0 0 1-1.8 1.8H9.6l-4.4 3.4v-3.4H4.6a1.8 1.8 0 0 1-1.8-1.8V7.2a1.8 1.8 0 0 1 1.8-1.8Z"/>',
+  eye:'<path d="M2.8 12S6 6.4 12 6.4 21.2 12 21.2 12 18 17.6 12 17.6 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.8"/>',
+  music:'<path d="M9 18V6.4l9-2v11.6"/><circle cx="6.6" cy="19" r="2.6"/><circle cx="15.6" cy="17" r="2.6"/>',
+  gift:'<rect x="3.6" y="9.4" width="16.8" height="10" rx="1.8"/><path d="M3.6 13.4h16.8M12 9.4v10"/><path d="M8.4 9.4C6.6 9.4 6 8 6.6 6.8c.8-1.4 2.8-1 5.4 2.6 2.6-3.6 4.6-4 5.4-2.6.6 1.2 0 2.6-1.8 2.6"/>',
+  trophy:'<path d="M8 4.4h8v5a4 4 0 0 1-8 0v-5Z"/><path d="M8 6.2H5.4v1.6A3 3 0 0 0 8 10.8M16 6.2h2.6v1.6a3 3 0 0 1-2.6 3"/><path d="M12 13.4v3.6M8.8 20.6h6.4"/>',
+  check:'<path d="m4.6 12.6 4.6 4.6 10.2-10.4"/>',
+  globe:'<circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.6 2.6 2.6 14.6 0 17.2M12 3.4c-2.6 2.6-2.6 14.6 0 17.2"/>',
+  clock:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/>',
+  tag:'<path d="M4 10.8V4h6.8l9.2 9.2-6.8 6.8L4 10.8Z"/><circle cx="8.2" cy="8.2" r="1.4"/>',
+  bookmark:'<path d="M7 4h10v16.2l-5-4-5 4V4Z"/>',
+  coffee:'<path d="M4.6 8.4h11.2v5.2a5.6 5.6 0 0 1-11.2 0V8.4Z"/><path d="M15.8 9.6h2.2a2.4 2.4 0 0 1 0 4.8h-2.2"/><path d="M4.6 20.4h11.2"/>',
+  leaf:'<path d="M4 20c0-8 6.4-14.4 16-14.4C20 15.2 13.6 20.8 4 20Z"/><path d="m4 20 10-10"/>',
+  palette:'<path d="M12 3.4A8.6 8.6 0 1 0 12 20.6c1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.2-.3-.4-.6-.4-1 0-.8.7-1.4 1.5-1.4h2.2c1.9 0 3.4-1.5 3.4-3.4 0-4.6-4-8.4-8-8.4Z"/><circle cx="8.4" cy="10.4" r="1"/><circle cx="11.4" cy="7.6" r="1"/><circle cx="15.2" cy="9.6" r="1"/>',
+  target:'<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1"/>',
+  send:'<path d="M21 3.4 3 10.4l6.6 2.6L12 20l3-6.2 6-10.4Z"/><path d="m9.6 13 4.2-4.2"/>',
+  search:'<circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.6 4.6"/>',
+  bulb:'<path d="M9.6 20.2h4.8M9 17.4h6"/><path d="M12 3.6a6 6 0 0 0-3.4 10.9c.5.4.8 1 .8 1.6h5.2c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3.6Z"/>'
+};
+const BADGE_ICON_KEYS=Object.keys(BADGE_ICONS);
+const BADGE_ICON_LABELS={star:'نجمة',heart:'قلب',bolt:'برق',crown:'تاج',diamond:'جوهرة',rocket:'صاروخ',shield:'درع',medal:'ميدالية',fire:'نار',sparkle:'لمعان',sun:'شمس',moon:'قمر',camera:'كاميرا',pen:'قلم',brush:'فرشاة',scissors:'مقص',layers:'طبقات',grid:'شبكة',chat:'محادثة',eye:'عين',music:'موسيقى',gift:'هدية',trophy:'كأس',check:'صح',globe:'كرة أرضية',clock:'ساعة',tag:'بطاقة',bookmark:'علامة',coffee:'قهوة',leaf:'ورقة',palette:'ألوان',target:'هدف',send:'إرسال',search:'بحث',bulb:'مصباح'};
+const badgeIconSvg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(BADGE_ICONS[k]||'')+'</svg>';
+
 const BADGE_DEFAULTS=[
   {id:'b1',text:'تصميم بهوية',shape:'pill'},
   {id:'b2',text:'ألوان تحكي',shape:'soft'},
@@ -1487,6 +1536,7 @@ function renderBadges(){
       const sp=el('span','tg sh-'+(b.shape||'pill')+' t'+(i+1));
       const pic=hasImg(b);
       if(pic){const im=el('img','tgi');im.src=img(b.img.id);im.alt=String(b.text||'');sp.append(im)}
+      else if(b.icon&&BADGE_ICONS[b.icon]){const ic=el('span','bico');ic.innerHTML=badgeIconSvg(b.icon);sp.append(ic)}
       const tx=String(b.text||'').trim();
       if(tx||!pic)sp.append(document.createTextNode(tx));
       sp.style.setProperty('--r',rots[i]||'0deg');
@@ -1889,7 +1939,7 @@ function renderAdminInner(){
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v3.9'));
+  foot.append(back,lo,edt,el('div','dshver','v4.0'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2280,6 +2330,7 @@ function tagsPanel(){
   if(!(state.tags||[]).length)r.append(el('p','note','ما فيه أنواع. اضغط «+ نوع جديد».'));
   return r;
 }
+let badgeIconOpen=null;
 function badgesPanel(){
   const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn ghost','+ إضافة وسم');
   add.type='button';
@@ -2290,7 +2341,7 @@ function badgesPanel(){
     mark();renderAdmin();renderBadges();
   };
   h.append(el('b',null,'الأوسمة والتاقات (الشريط العائم)'),add);r.append(h);
-  r.append(el('p','note','اكتب الاسم واختر الشكل: كبسولة · ناعم · إطار · كتلة · زاوية — أو اضغط زر الصورة لترفع صورة من تصميمك تظهر مكان النص (وتقدر تشيلها بأي وقت). تظهر أول ٥ أوسمة في الشريط العائم فوق «خدماتي»، وأكثر من ٥ يترتب تلقائيًا في صفوف. الشكل يتحدث في المعاينة الصغيرة فورًا، وفي الموقع بعد «حفظ ونشر». الحد الأقصى ٨.'));
+  r.append(el('p','note','اكتب الاسم واختر **الشكل** (كبسولة · ناعم · إطار · كتلة · زاوية) و**الأيقونة** من أكثر من ٣٠ أيقونة — الأيقونة تتلوّن تلقائيًا مع وضع الألوان (فاتح/داكن). أو ارفع صورة من تصميمك تظهر مكان النص (وتقدر تشيلها بأي وقت). تظهر أول ٥ أوسمة في الشريط العائم فوق «خدماتي»، وأكثر من ٥ يترتب تلقائيًا في صفوف. الشكل يتحدث في المعاينة الصغيرة فورًا، وفي الموقع بعد «حفظ ونشر». الحد الأقصى ٨.'));
   (state.badges||[]).forEach((b,i)=>{
     const rw=el('div','crow');
     const prev=el('span','tg sh-'+(b.shape||'pill')+' bprev');
@@ -2298,6 +2349,7 @@ function badgesPanel(){
       prev.replaceChildren();
       const pic=hasImg(b);
       if(pic){const im=el('img','tgi');im.src=img(b.img.id);im.alt='';prev.append(im)}
+      else if(b.icon&&BADGE_ICONS[b.icon]){const ic=el('span','bico');ic.innerHTML=badgeIconSvg(b.icon);prev.append(ic)}
       const tx=(b.text||'').trim();
       if(tx||!pic)prev.append(document.createTextNode(tx||'وسم'));
     };
@@ -2325,10 +2377,27 @@ function badgesPanel(){
       else{state.badges.splice(i,1);mark();renderAdmin();renderBadges()}
     };
     btns.append(moveBtn('↑ فوق','للأعلى',()=>move(state.badges,i,-1),i===0),moveBtn('↓ تحت','للأسفل',()=>move(state.badges,i,1),i===state.badges.length-1));
+    const icb=el('button','ib wide',(b.icon?'أيقونة ✓':'أيقونة'));icb.type='button';icb.title='اختر أيقونة للوسم';
+    icb.onclick=()=>{badgeIconOpen=badgeIconOpen===b.id?null:b.id;renderAdmin()};
+    btns.append(icb);
     if(hasImg(b))btns.append(ib('✕','إزالة صورة الوسم',()=>{b.img=null;mark();renderAdmin();renderBadges()}));
     btns.append(del);
     rw.append(prev,inp,sel,up,btns);
     r.append(rw);
+    if(badgeIconOpen===b.id){
+      const box=el('div','biconbox');
+      const none=el('button','bipk none','بدون');none.type='button';none.setAttribute('aria-pressed',String(!b.icon));
+      none.onclick=()=>{b.icon='';mark();renderBadges();renderAdmin()};
+      box.append(none);
+      BADGE_ICON_KEYS.forEach(k=>{
+        const bb=el('button','bipk');bb.type='button';bb.innerHTML=badgeIconSvg(k);
+        const lab=BADGE_ICON_LABELS[k]||k;bb.title=lab;bb.setAttribute('aria-label',lab);
+        bb.setAttribute('aria-pressed',String(b.icon===k));
+        bb.onclick=()=>{b.icon=k;b.img=null;mark();renderBadges();renderAdmin()};
+        box.append(bb);
+      });
+      r.append(box);
+    }
   });
   if(!(state.badges||[]).length)r.append(el('p','note','ما فيه أوسمة. اضغط «+ إضافة وسم».'));
   return r;
