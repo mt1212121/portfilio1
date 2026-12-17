@@ -306,6 +306,20 @@ a.dshver:hover{color:var(--accent)}
 .dshpanel .arow{background:transparent;border:0;border-radius:0;padding:0;margin-top:6px}
 .dshpanel .arow+.arow{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
 .dshpanel>.btn{margin-bottom:6px}
+.dshpanel .arow>.ahead{margin-bottom:4px}
+.dshpanel .arow>p.note{margin:0 0 12px;line-height:1.9}
+.dshpanel .arow>p.note:last-child{margin-bottom:0}
+.dshpanel .arow>.pick{margin:0 0 14px}
+.dshpanel .arow>.abtns{margin-top:14px;gap:8px;flex-wrap:wrap;align-items:center}
+.dshpanel .arow>textarea{margin:0 0 12px;display:block}
+.dshpanel .arow>textarea+*{margin-top:0}
+.dshpanel .btn{padding:9px 18px;font-size:14px}
+.dshpanel .abtns .btn{padding:8px 16px;font-size:13.5px}
+.pick .pk{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow{margin-top:14px}
+.crow:first-of-type{margin-top:0}
+.ribbonprev{margin-top:0}
+.catpick{margin:0 0 12px}
 @media(max-width:860px){
   .dsh{grid-template-columns:1fr;padding-top:12px}
   .dshside{position:static;padding:10px}
@@ -1829,9 +1843,6 @@ function catsChips(){
     b.onclick=()=>{c.hidden=!c.hidden;mark();renderTabs();renderAdmin()};
     box.append(b);
   });
-  const mg=el('button','pk more','إدارة الأقسام');mg.type='button';
-  mg.onclick=()=>{admTab='cats';renderAdmin()};
-  box.append(mg);
   return box;
 }
 function admQuick(){
@@ -1904,7 +1915,7 @@ function renderAdminInner(){
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v3.8'));
+  foot.append(back,lo,edt,el('div','dshver','v3.9'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
