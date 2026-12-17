@@ -65,7 +65,7 @@ a{color:inherit;text-decoration:none}
 
 /* nav */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:76px;height:auto;padding-block:8px}
 html[data-hdr="flip"] nav{flex-direction:row-reverse}
 nav .nav-end{flex-direction:row-reverse}
 .logo{font-weight:700;font-size:22px;letter-spacing:1px}
@@ -234,6 +234,10 @@ section{padding:64px 0}
 .tg.bico-only{width:46px;height:46px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
 .tg.bico-only .bico{margin:0}
 .tg.bico-only .bico svg{width:20px;height:20px}
+.siderow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 16px;max-width:460px}
+.sizerow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 16px;max-width:460px}
+.sizerow .rng{flex:1;min-width:180px;accent-color:var(--accent)}
+.sizeval{font-size:13px;color:var(--accent);min-width:44px}
 .sidesel{margin:2px 0 14px}
 .bprev{position:static!important;font-size:13px;padding:6px 12px;box-shadow:none;opacity:1!important;transform:none!important;animation:none!important;white-space:nowrap;min-width:96px;justify-content:center}
 .mprev{min-width:112px;justify-content:center;text-align:center}
@@ -250,10 +254,11 @@ section{padding:64px 0}
 .ipk-img{padding:4px;overflow:hidden}
 .ipk-img img{width:100%;height:100%;object-fit:contain;display:block}
 .ipk.busy{opacity:.45;pointer-events:none}
-.mkimg{display:block;height:40px;width:auto;max-width:170px;flex:none;object-fit:contain;object-position:right center}
-.logo .mk{width:40px;height:40px;flex:none}
-.logo .mk.ar{width:calc(40px * var(--ar,1));height:40px;max-width:170px;flex:none;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-@media(max-width:720px){.mkimg{height:34px;max-width:130px}.logo .mk{width:34px;height:34px}.logo .mk.ar{width:calc(34px * var(--ar,1));height:34px;max-width:130px}}
+.mkimg{display:block;height:var(--logoh);width:auto;max-width:calc(var(--logoh) * 4);flex:none;object-fit:contain;object-position:center}
+:root{--logoh:56px;--logoz:1}
+.logo .mk{width:var(--logoh);height:var(--logoh);flex:none}
+.logo .mk.ar{width:calc(var(--logoh) * var(--ar,1));height:var(--logoh);max-width:calc(var(--logoh) * 4);flex:none;-webkit-mask-size:calc(100% * var(--logoz)) auto;mask-size:calc(100% * var(--logoz)) auto;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-origin:content-box;mask-origin:content-box}
+@media(max-width:720px){.mkimg{height:calc(var(--logoh) * .72)}.logo .mk{width:calc(var(--logoh) * .72);height:calc(var(--logoh) * .72)}.logo .mk.ar{width:calc(var(--logoh) * .72 * var(--ar,1));height:calc(var(--logoh) * .72)}nav{min-height:64px}}
 .brow{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
 .bcell{flex:1 1 280px;display:grid;gap:9px;min-width:0}
 .bcell>b{font-size:14px}
@@ -1250,7 +1255,7 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.cats.forEach(c=>{c.name=String(c.name||c.id);c.hidden=!!c.hidden});
   if(!state.cats.length)state.cats=CAT_DEFAULTS.map(c=>Object.assign({},c));
   state.projects.forEach(p=>{if(!state.cats.some(c=>c.id===p.cat)){const d=CAT_DEFAULTS.find(x=>x.id===p.cat);state.cats.push({id:p.cat||'brand',name:(d&&d.name)||'قسم',hidden:false})}});
-  state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};state.brand.side=(state.brand.side==='right')?'right':'flip';
+  state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};state.brand.side=(state.brand.side==='right')?'right':'flip';state.brand.size=Math.max(28,Math.min(84,parseInt(state.brand.size,10)||56));
   ['logo','favicon'].forEach(k=>{const v=state.brand[k];
     if(!(v&&typeof v==='object'&&/^[0-9a-f]{32}$/.test(v.id||''))){state.brand[k]=null;return}
     state.brand[k]={id:v.id,ext:(['svg','png','jpg','webp'].indexOf(v.ext)>-1?v.ext:'webp')}});
@@ -1428,8 +1433,11 @@ function applySvgAspect(node,url){
   }catch(e){}
 }
 function applyHeaderSide(){
-  const side=(state.brand&&state.brand.side)==='right'?'right':'flip';
+  const b=state.brand||{};
+  const side=b.side==='right'?'right':'flip';
   document.documentElement.setAttribute('data-hdr',side==='flip'?'flip':'right');
+  const h=Math.max(28,Math.min(84,parseInt(b.size,10)||56));
+  document.documentElement.style.setProperty('--logoh',h+'px');
 }
 function renderLogo(){
   applyHeaderSide();
@@ -1924,7 +1932,7 @@ function renderAdminInner(){
   lo.onclick=()=>{GH.token='';synced=false;saveGH();try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v4.3'));
+  foot.append(back,lo,edt,el('div','dshver','v4.4'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2177,6 +2185,14 @@ function brandPanel(){
     sideRow.append(b);
   });
   r.append(el('p','note','موضع الشعار في الهيدر:'),sideRow);
+  const sizeRow=el('div','sizerow');
+  const rng=el('input','rng');rng.type='range';rng.min='28';rng.max='84';rng.step='2';
+  rng.value=String((state.brand&&state.brand.size)||56);
+  const val=el('b','sizeval',rng.value+'px');
+  rng.style.flex='1';rng.style.padding='0';
+  rng.oninput=()=>{state.brand=state.brand||{};state.brand.size=parseInt(rng.value,10)||56;val.textContent=rng.value+'px';mark();applyHeaderSide()};
+  sizeRow.append(el('span','note','حجم الشعار في الهيدر:'),rng,val);
+  r.append(sizeRow);
   const row=el('div','brow');
   row.append(
     brandCell('الشعار (أعلى الصفحة)','logo','المقاس المثالي — SVG: مربّع، viewBox="0 0 64 64" بدون width/height، كل الأشكال بلون واحد (بدون تدرّجات أو صور داخله) عشان يتحوّل بلون الموقع. PNG: 512×512 بخلفية شفافة. يُعرض في الهيدر بارتفاع ٤٠ بكسل وعرض يتناسب مع نسبة شعارك (حتى ١٧٠ بكسل) — و٣٤ على الجوال.'),
