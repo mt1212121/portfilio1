@@ -780,28 +780,6 @@ img,svg,video,canvas{max-width:100%}
   #admin .login{margin:16px auto}
 }
 
-/* ===== language switch (segmented slider, same language as .tmode) ===== */
-.langseg{position:relative;display:inline-flex;flex:none;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--panel);--step:38px}
-.langseg button{position:relative;z-index:1;width:36px;height:28px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;transition:color .2s}
-.langseg button[aria-pressed="true"]{color:var(--btn-text)}
-.langseg-thumb{position:absolute;top:3px;inset-inline-start:calc(3px + var(--i,0) * var(--step));width:36px;height:28px;border-radius:999px;background:var(--accent);transition:inset-inline-start .26s cubic-bezier(.2,.75,.3,1)}
-@media(max-width:720px){.langseg{--step:34px}.langseg button{width:32px;height:26px;font-size:11.5px}.langseg-thumb{width:32px;height:26px}}
-@media (prefers-reduced-motion:reduce){.langseg-thumb{transition:none!important}}
-/* English hero: right-aligned like the rest of the RTL page, copy and buttons kept together */
-html[data-lang="en"] .hero>div:first-child{text-align:right}
-html[data-lang="en"] .hero h1.ar-h,
-html[data-lang="en"] .hero p.lead{text-align:right}
-html[data-lang="en"] .brandline{margin-bottom:14px}
-html[data-lang="en"] .chip{flex-direction:row-reverse}
-html[data-lang="en"] .chip span{margin-inline-end:0}
-/* English hero: a touch smaller and airier so the first screen is not crowded */
-html[data-lang="en"] .hero h1.ar-h{font-size:clamp(34px,4.4vw,54px);line-height:1.16;letter-spacing:-.01em;font-weight:800}
-html[data-lang="en"] .hero p.lead{max-width:46ch;font-size:clamp(15px,1.7vw,17.5px);margin-bottom:26px;padding-top:14px}
-html[data-lang="en"] .brandline{font-size:13px;margin-bottom:16px}
-html[data-lang="en"] .hero .cta .btn{padding:13px 26px;font-size:16px}
-/* English text inside the same RTL layout: let each block pick its own bidi base */
-html[data-lang="en"] body{font-family:"thmanyah sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:0}
-html[data-lang="en"] p,html[data-lang="en"] li,html[data-lang="en"] summary,html[data-lang="en"] blockquote,html[data-lang="en"] .lead,html[data-lang="en"] .sub,html[data-lang="en"] .note,html[data-lang="en"] h1,html[data-lang="en"] h2,html[data-lang="en"] h3,html[data-lang="en"] .t,html[data-lang="en"] b{unicode-bidi:plaintext;letter-spacing:0}
 </style>
 <script>
 /* theme bootstrap — runs before paint so there is no flash */
@@ -841,7 +819,7 @@ html[data-lang="en"] p,html[data-lang="en"] li,html[data-lang="en"] summary,html
     <li><a href="#services">الخدمات</a></li>
     <li><a href="#faq">أسئلة شائعة</a></li>
   </ul>
-  <div class="nav-end"><div class="langseg" id="langSeg" role="group" aria-label="اللغة / Language"><span class="langseg-thumb" aria-hidden="true"></span><button type="button" data-lang="ar" aria-pressed="true" aria-label="العربية" title="العربية">ع</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English" title="English">EN</button></div><div class="tmode" id="themeMode" role="group" aria-label="وضع الألوان"><span class="tmode-thumb" aria-hidden="true"></span><button type="button" data-mode="light" aria-pressed="true" aria-label="النهاري" title="النهاري"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.7v2.3M12 19v2.3M2.7 12H5M19 12h2.3M5.6 5.6 7.2 7.2M16.8 16.8l1.6 1.6M18.4 5.6 16.8 7.2M7.2 16.8 5.6 18.4"/></svg></button><button type="button" data-mode="wine" aria-pressed="false" aria-label="البريفيو" title="البريفيو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 12h10.4"/></svg></button><button type="button" data-mode="dark" aria-pressed="false" aria-label="الليلي" title="الليلي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.7A8.7 8.7 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1Z"/></svg></button></div><button class="menubtn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.2A1.2 1.2 0 0 1 5.2 6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 7.2Zm0 4.8a1.2 1.2 0 0 1 1.2-1.2h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 12Zm0 4.8A1.2 1.2 0 0 1 5.2 15.6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 16.8Z"/></svg></button><span id="adminlink" data-dyn=""></span>
+  <div class="nav-end"><div class="tmode" id="themeMode" role="group" aria-label="وضع الألوان"><span class="tmode-thumb" aria-hidden="true"></span><button type="button" data-mode="light" aria-pressed="true" aria-label="النهاري" title="النهاري"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.7v2.3M12 19v2.3M2.7 12H5M19 12h2.3M5.6 5.6 7.2 7.2M16.8 16.8l1.6 1.6M18.4 5.6 16.8 7.2M7.2 16.8 5.6 18.4"/></svg></button><button type="button" data-mode="wine" aria-pressed="false" aria-label="البريفيو" title="البريفيو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.8 12h10.4"/></svg></button><button type="button" data-mode="dark" aria-pressed="false" aria-label="الليلي" title="الليلي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.7A8.7 8.7 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1Z"/></svg></button></div><button class="menubtn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.2A1.2 1.2 0 0 1 5.2 6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 7.2Zm0 4.8a1.2 1.2 0 0 1 1.2-1.2h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 12Zm0 4.8A1.2 1.2 0 0 1 5.2 15.6h13.6a1.2 1.2 0 1 1 0 2.4H5.2A1.2 1.2 0 0 1 4 16.8Z"/></svg></button><span id="adminlink" data-dyn=""></span>
     <a class="btn fill" href="#contact">تواصل معي</a>
   </div>
 </nav></div></header>
@@ -1394,102 +1372,6 @@ const $=(q,r=document)=>r.querySelector(q);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const state=JSON.parse($('#data').textContent);
 
-/* ================= i18n — عربي / English ================= */
-const EN={"خطأ:":"Error:","إغلاق القائمة":"Close menu","فتح القائمة":"Open menu","طلب جديد من موقع MT":"New request from MT site","إرسال الطلب":"Send request","الأعمال":"Works","الخدمات":"Services","أسئلة شائعة":"FAQ","تواصل معي":"Contact me","MT | مصمم جرافيك":"MT | Graphic Designer","MT · مصمم جرافيك":"MT · Graphic Designer","تترك أثرًا":"Leaves a mark","لا يُنسى":"you never forget","ابدأ مشروعك":"Start your project","شوف أعمالي":"See my work","أعمالي":"My work","مختارات من الهويات والمواقع والتصاميم.":"A selection of identities, websites and designs.","خدماتي":"My services","مجموعة خدمات للأفراد والمشاريع والعلامات التجارية.":"A set of services for individuals, projects and brands.","هويات بصرية وشعارات":"Visual identities & logos","مواقع بورتفوليو":"Portfolio websites","مواقع وتطبيقات جوال":"Websites & mobile apps","سكربتات وأتمتة":"Scripts & automation","إجابات سريعة قبل ما نبدأ.":"Quick answers before we start.","عندك فكرة؟":"Got an idea?","عبّ النموذج وبيوصلني طلبك مباشرة، وبرد عليك بأقرب وقت.":"Fill the form and your request comes straight to me — I will reply as soon as I can.","جميع الحقوق محفوظة © 2026 | MT":"All rights reserved © 2026 | MT","العودة للأعلى":"Back to top","إغلاق العرض":"Close viewer","الصورة السابقة":"Previous image","الصورة التالية":"Next image","حساباتي":"My accounts","— يفتح في تبويب جديد":"— opens in a new tab","شوف تفاصيل المشروع":"View project details","شريحة":"Slide","إغلاق":"Close","تكبير الصورة":"Zoom image","الشعار":"Logo","الكل":"All","وضع الألوان":"Colour mode","النهاري":"Day","البريفيو":"Preview","الليلي":"Night","اسمك":"Your name","رقم جوالك (واتساب) — عشان نتواصل معك":"Your phone (WhatsApp) — so we can reach you","رقم جوالك":"Your phone","الخدمة المطلوبة":"Service needed","قل لي عن مشروعك":"Tell me about your project","تفاصيل المشروع":"Project details","هوية بصرية":"Visual identity","تصاميم سوشيال":"Social designs","موقع أو بورتفوليو":"Website or portfolio","تطبيق أو سكربت":"App or script","أخرى":"Other","بنرد عليك واتساب على رقمك في حال قبول الطلب.":"We will reply on WhatsApp at your number if the request is accepted.","تم إرسال طلبك بنجاح":"Your request was sent successfully","وصلنا طلبك وبنراجعه، وإذا ناسبنا بنتواصل معك واتساب على رقمك قريبًا.":"We received your request and will review it. If it is a fit, we will contact you on WhatsApp soon.","تنبيه: لا تكرر إرسال الطلب — طلبك وصل، والإرسال المتكرر ما يسرّع الرد.":"Note: please do not resend — your request arrived, and resending does not speed up the reply.","هويات بصرية":"Brand identities","مواقع وتطبيقات":"Websites & apps","سوشيال وبانرات":"Social & banners","كتب ومطبوعات":"Books & print","الهويات البصرية":"Brand Identities","تصميم":"Design","هوية":"Brand","موقع":"Web","تطبيق":"App","برمجة":"Code","مونتاج":"Video","مطبوعات":"Print","سوشيال":"Social","كتابة":"Writing","تصميم بهوية":"Brand-first design","ألوان تحكي":"Colours that speak","هوية كاملة":"Full identity","تنفيذ سريع":"Fast delivery","شعارات":"Logos","تصاميم سوشيال ميديا":"Social media designs","بانرات وبوسترات":"Banners & posters","تصميم تغليف":"Packaging design","أغلفة ومنشورات":"Covers & publications","قسم":"Pill","كبسولة":"Capsule","ناعم":"Soft","إطار":"Outline","كتلة":"Block","زاوية":"Corner","نجمة":"Star","قلب":"Heart","برق":"Bolt","تاج":"Crown","جوهرة":"Diamond","صاروخ":"Rocket","درع":"Shield","ميدالية":"Medal","نار":"Fire","لمعان":"Sparkle","شمس":"Sun","قمر":"Moon","كاميرا":"Camera","قلم":"Pen","فرشاة":"Brush","مقص":"Scissors","طبقات":"Layers","شبكة":"Grid","محادثة":"Chat","عين":"Eye","موسيقى":"Music","هدية":"Gift","كأس":"Trophy","صح":"Check","كرة أرضية":"Globe","ساعة":"Clock","بطاقة":"Card","علامة":"Tag","قهوة":"Coffee","ورقة":"Leaf","ألوان":"Palette","هدف":"Target","إرسال":"Send","بحث":"Search","مصباح":"Bulb","بريق":"Spark","قطرة":"Drop","مربعات":"Squares","صندوق":"Box","إحصاء":"Chart","الخلفية":"Background","سطح البطاقات":"Card surface","سطح ثانوي":"Secondary surface","النص":"Text","نص ثانوي":"Muted text","اللون الأساسي":"Accent","التمييز والروابط":"Highlight & links","الحدود":"Borders","نص الأزرار":"Button text","فاتح":"Light","بريفيو":"Preview","داكن":"Dark","أرجواني":"Purple","أزرق":"Blue","سماوي":"Sky","أخضر":"Green","ذهبي":"Gold","وردي":"Pink","رمادي":"Grey","نبيذي":"Wine","حَبري":"Ink","دخول":"Sign in","اسم المستخدم":"Username","كلمة المرور":"Password","اكتب اسم المستخدم وكلمة المرور.":"Enter your username and password.","افتح الموقع من رابط https الرسمي عشان يشتغل التحقق الآمن.":"Open the site from its official https link so secure verification works.","جاري التحقق...":"Verifying...","اسم المستخدم أو كلمة المرور غير صحيحة.":"Wrong username or password.","صارت مشكلة بالتحقق، حدّث الصفحة وجرّب مرة ثانية.":"Verification failed — refresh the page and try again.","دخول لوحة التحكم":"Admin sign in","انتهى وقت الاتصال بجيت هب — تحقق من الشبكة وأعد المحاولة":"GitHub connection timed out — check your network and retry","تعذر الاتصال بجيت هب — تحقق من الشبكة":"Could not reach GitHub — check your network","التوكن ما عنده صلاحية الكتابة على هذا المستودع":"This token has no write access to the repository","اكتب التوكن واسم المستودع بصيغة اسم-الحساب/اسم-المستودع.":"Enter the token and the repository as owner/repository.","تعذر الدخول:":"Could not sign in: ","دخول بدون توكن — عرض فقط":"Enter without a token — view only","ربط النشر بحساب GitHub (مرة واحدة)":"Connect publishing to GitHub (one time)","التوكن (Token)":"Token","المستودع":"Repository","فيه تعديلات غير محفوظة":"Unsaved changes","تم التحقق من كلمة المرور ✅ باقي خطوة لمرة واحدة لربط النشر — أو ادخل «عرض فقط» بدون توكن.":"Password verified ✅ one last step to connect publishing — or enter view-only without a token.","جاري تحميل بيانات الموقع من جيت هب...":"Loading site data from GitHub...","ما قدرت أعرض اللوحة":"Could not open the dashboard","صار خطأ أثناء بناء الصفحة. انسخ النص تحت وأرسله لي:":"Something broke while building the page. Copy the text below and send it to me:","إعادة المحاولة":"Try again","نظرة عامة":"Overview","المشاريع":"Projects","الأقسام":"Categories","أنواع الأعمال":"Work types","الأوسمة":"Badges","الهيرو":"Hero","الشريط المائل":"Ticker","شريط الشركات":"Clients strip","الحسابات":"Accounts","الألوان":"Colours","الشعار والأيقونة":"Logo & favicon","العملاء":"Clients","لوحة التحكم":"Dashboard","عرض فقط":"View only","حفظ ونشر":"Save & publish","حفظ ونشر (معطّل في العرض)":"Save & publish (disabled in view mode)","وضع العرض بدون توكن — ما يمكن النشر":"View mode without a token — publishing disabled","كل التعديلات محفوظة":"All changes saved","رجوع للموقع":"Back to site","أقسام اللوحة":"Dashboard sections","«نظرة عامة» ما تنحذف":"Overview cannot be removed","أرجِعها للقائمة":"Restore to menu","احذفها من القائمة":"Remove from menu","تحريك لأعلى":"Move up","تحريك لأسفل":"Move down","خروج":"Exit","تم ✓":"Done ✓","ترتيب/حذف القائمة":"Reorder / remove tabs","↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع":"↑ ↓ reorder · ✕ remove · ↺ restore","محذوفة من القائمة:":"Removed from the menu:","موقع MT · لوحة التحكم":"MT site · Dashboard","أهلًا بك 👋":"Welcome 👋","عرض الموقع":"View site","مشروع منشور":"Published project","صورة في المعرض":"Gallery image","أقسام ظاهرة":"Visible categories","نوع عمل":"Work type","وسم عائم":"Floating badge","عميل":"Client","إضافة وتعديل الأعمال والصور":"Add and edit work and images","تبويبات الأعمال وإخفاء الفاضي":"Work tabs, hide the empty ones","أسماء وأيقونات تظهر على الكروت":"Names and icons shown on cards","الشريط العائم فوق الخدمات":"The floating strip above services","المشاريع اللي تظهر في السلايدر":"Projects shown in the slider","شعارات العملاء المتحركة":"Animated client logos","روابط إنستقرام وبيهانس":"Instagram and Behance links","الفاتح والداكن واللوحات الجاهزة":"Light, dark and ready-made palettes","شعار الهيدر وأيقونة التاب":"Header logo and favicon","الصفحة انبنت فاضية":"The page rendered empty","+ مشروع جديد":"+ New project","مشروع جديد":"New project","مشاريع الواجهة (الهيرو)":"Hero projects","ما فيه مشاريع بعد.":"No projects yet.","ما فيه مشاريع. اضغط «+ مشروع جديد».":"No projects. Tap “+ New project”.","ما فيه مشاريع بعد — أضف مشروع أول.":"No projects yet — add one first.","بدون عنوان":"Untitled","ظاهر في السلايدر — اضغط لإنزاله":"In the slider — tap to remove","مو في السلايدر — اضغط لإضافته":"Not in the slider — tap to add","مخفي — اضغط لإظهاره":"Hidden — tap to show","ظاهر — اضغط لإخفائه":"Visible — tap to hide","حذف المشروع":"Delete project","تعديل":"Edit","(مخفي)":"(hidden)","عنوان المشروع":"Project title","التصنيف":"Category","الوصف":"Description","الأنشطة (أيقونات المشروع)":"Activities (project icons)","تغيير الغلاف":"Change cover","ارفع الغلاف":"Upload cover","اسحب صورة وفلتها هنا أو اضغط للاختيار":"Drag an image here or tap to choose","جاري رفع الغلاف...":"Uploading cover...","تم تحديث الغلاف.":"Cover updated.","إزالة الغلاف":"Remove cover","تقديم":"Earlier","تأخير":"Later","إزالة الصورة":"Remove image","أضف صور المشروع":"Add project images","اسحب عدة صور وفلتها هنا أو اضغط للاختيار":"Drag several images here or tap to choose","جاري رفع":"Uploading","من":"of","فشل":"failed","صورة.":"image(s).","حذف":"Delete","تأكيد الحذف؟":"Confirm delete?","إغلاق ✕":"Close ✕","+ إضافة قسم":"+ Add category","قسم جديد":"New category","أقسام الأعمال (التبويبات)":"Work categories (tabs)","ما فيه أقسام — اضغط «+ إضافة قسم».":"No categories — tap “+ Add category”.","اسم القسم":"Category name","عدد الأعمال:":"Projects:","ما فيه أعمال":"No work","· مخفي الآن":"· hidden now","إظهار":"Show","إخفاء":"Hide","إظهار التبويب في الموقع":"Show this tab on the site","إخفاء التبويب من الموقع":"Hide this tab from the site","حذف القسم":"Delete category","ما ينفع تحذف آخر قسم — أضف قسم أول.":"You cannot delete the last category — add one first.","↑ فوق":"↑ Up","↓ تحت":"↓ Down","للأعلى":"Up","للأسفل":"Down","+ إضافة عبارة":"+ Add phrase","عبارة جديدة":"New phrase","الشريط المائل المتحرك":"Animated ticker","عبارة الشريط":"Ticker phrase","معاينة:":"Preview:","الحد الأقصى ١٤ عبارة.":"Maximum 14 phrases.","ما فيه عبارات — اضغط «+ إضافة عبارة»، وإذا تركته فاضي يرجع للكلمات الافتراضية.":"No phrases — tap “+ Add phrase”. If left empty the default words come back.","رجّع الكلمات الافتراضية":"Restore default words","+ نوع جديد":"+ New type","نوع جديد":"New type","أنواع الأعمال (أيقونات المشاريع)":"Work types (project icons)","اسم النوع":"Type name","حذف النوع":"Delete type","أشكال الأيقونات":"Icon shapes","ارفع أيقونة من جهازك (PNG أو JPG أو WebP)":"Upload an icon from your device (PNG, JPG or WebP)","رفع أيقونة من جهازك":"Upload an icon","تم رفع الأيقونة — باقي «حفظ ونشر».":"Icon uploaded — still need “Save & publish”.","صورتك مستخدمة الآن — اضغط للإزالة والعودة للأشكال":"Your image is in use — tap to remove and go back to shapes","ما فيه أنواع. اضغط «+ نوع جديد».":"No types. Tap “+ New type”.","اختر شكل الأيقونة أو ارفع صورتك":"Pick an icon shape or upload your own","+ إضافة وسم":"+ Add badge","وسم جديد":"New badge","الأوسمة والتاقات (الشريط العائم)":"Badges & tags (floating strip)","وسم":"Badge","اسم الوسم":"Badge text","شكل الوسم":"Badge shape","حذف الوسم":"Delete badge","أيقونة":"Icon","أيقونة ✓":"Icon ✓","أيقونة فقط ✓":"Icon only ✓","نص + أيقونة":"Text + icon","بدّل بين النص مع الأيقونة أو الأيقونة لحالها":"Switch between text with icon or icon alone","اختر أيقونة أول عشان تقدر تخليه أيقونة فقط":"Pick an icon first to use icon-only","اختر أيقونة للوسم":"Pick an icon for the badge","إزالة صورة الوسم":"Remove badge image","بدون":"None","ما فيه أوسمة. اضغط «+ إضافة وسم».":"No badges. Tap “+ Add badge”.","ارفع صورة للوسم من جهازك":"Upload a badge image from your device","تم رفع صورة الوسم — باقي «حفظ ونشر».":"Badge image uploaded — still need “Save & publish”.","+ إضافة شركة":"+ Add company","أُضيفت شركة جديدة — اكتب اسمها أو ارفع شعارها.":"A new company was added — write its name or upload its logo.","شركات صممت لها (الشريط المتحرك في الموقع)":"Brands I designed for (the site marquee)","اسم الشركة":"Company name","رفع شعار":"Upload logo","جاري الرفع...":"Uploading...","تم رفع الشعار.":"Logo uploaded.","حذف الشركة":"Delete company","حرّك لأعلى":"Move up","حرّك لأسفل":"Move down","إزالة الشعار":"Remove logo","روابط حساباتي (أزرار الهيرو)":"My account links (hero buttons)","رابط حساب":"Account link","وضع العرض — النشر معطّل. افتح اللوحة بربط التوكن عشان تنشر.":"View mode — publishing is disabled. Connect a token to publish.","جاري النشر...":"Publishing...","جاري حفظ البيانات...":"Saving data...","جاري تحديث الملف الرئيسي...":"Updating the main file...","تعذر تحديث الملف الرئيسي:":"Could not update the main file: ","تحديث الموقع من لوحة التحكم":"Updating the site from the dashboard","تم الحفظ. التغييرات تظهر للزوار خلال دقيقة أو دقيقتين.":"Saved. Changes appear for visitors within a minute or two.","تعذر النشر:":"Could not publish: ","نسخ":"Copy","تم النسخ ✓":"Copied ✓","تعذر النسخ":"Could not copy","ارفع الشعار":"Upload logo","ارفع الأيقونة":"Upload favicon","اضغط أو اسحب الملف هنا":"Tap or drop the file here","تم رفع":"Uploaded","الأيقونة":"Favicon","إزالة":"Remove","SVG — يتلوّن مع ألوان الموقع تلقائيًا.":"SVG — takes the site colours automatically.","PNG/WebP — يبقى بألوانه مثل ما رفعته.":"PNG/WebP — keeps the colours you uploaded.","الشعار على اليسار":"Logo on the left","الشعار على اليمين (الافتراضي)":"Logo on the right (default)","موضع الشعار في الهيدر:":"Logo position in the header:","حجم الشعار في الهيدر:":"Logo size in the header:","الشعار (أعلى الصفحة)":"Logo (top of the page)","أيقونة التاب (favicon)":"Favicon","مسح كل التخصيص":"Clear all customisation","ألوان الموقع (فاتح · بريفيو · داكن)":"Site colours (light · preview · dark)","لوحات جاهزة (تطبّق على الأوضاع الثلاثة)":"Ready palettes (apply to all three modes)","مخصصة":"Custom","اللوحة الأصلية":"Default palette","طبّق لوحة «":"Apply the palette “","رجّع اللوحة الأصلية بالكامل":"Restore the full default palette","مخصصة: اختر كل لون بنفسك من الأسفل":"Custom: pick every colour yourself below","— كود اللون":"— colour code","إرجاع هذا اللون للوضع الافتراضي":"Reset this colour to default","؟":"?","في حساب عرض جاهز للعملاء (يفتح اللوحة بلا توكن وبلا نشر). هذه البوابة تحمي الدخول للوحة التحكم على متصفحك. بعد الدخول أول مرة وربط مفتاح النشر، يكفي اسم المستخدم وكلمة المرور هنا على نفس المتصفح، وزر «خروج» ينهي الجلسة ويمسح الربط.":"A demo account is ready for clients (opens the dashboard with no token and no publishing). This gate protects dashboard access on your browser. After the first sign-in and connecting the publish token, your username and password are enough on this browser, and “Exit” ends the session and clears the connection.","وضع العرض: تفتح اللوحة كاملة وتشوف كل شي وتجرّب، لكن النشر معطّل ولا يُطلب منك أي توكن — أي تعديل يبقى في هذا المتصفح فقط وينمسح مع تحديث الصفحة. مناسب لعرض الموقع على العملاء.":"View mode: the full dashboard opens, you can browse and try everything, but publishing is off and no token is requested — any change stays in this browser only and disappears on refresh. Great for showing the site to clients.","👁 وضع العرض — تقدر تتصفّح وتجرّب، والنشر معطّل.":"👁 View mode — browse and try freely, publishing is off.","اختر قسم من القائمة أو من البطاقات — وكل تغيير يوصّل للزوار بعد «حفظ ونشر».":"Pick a section from the menu or the cards — changes reach visitors after “Save & publish”.","مشاريع الواجهة (الهيرو): اضغط اسم المشروع عشان يظهر في السلايدر أعلى الموقع أو ينشال منه.":"Hero projects: tap a project name to add it to the slider at the top of the site or remove it.","اختر المشاريع اللي تظهر بالسلايدر أعلى الموقع. الأفضل من ٣ إلى ٥ مشاريع، وترتيب ظهورها حسب ترتيب المشاريع بالأسفل (غيّره بأزرار الأسهم ↑ ↓ عند كل مشروع). إذا ما اخترت أي مشروع، يظهر أول ٣ مشاريع تلقائيًا.":"Choose which projects appear in the slider at the top. Three to five works best; their order follows the project list below (change it with the ↑ ↓ arrows). With nothing selected, the first three projects show automatically.","عنوان تجريبي":"Sample heading","هذا شكل النصوص والخلفية والحدود في الوضع الحالي — شوفه قبل ما تنشر.":"This is how text, background and borders look in the current mode — check it before publishing.","زر أساسي":"Primary button","زر ثانوي":"Secondary button","حدود":"Border","اختر لوحة جاهزة بضغطة، أو «مخصصة» وحدّد كل لون بنفسك — التغيير يظهر على الموقع فورًا أثناء التعديل، ويكون للزوار بعد «حفظ ونشر». لكل وضع (فاتح · بريفيو · داكن) ألوانه الخاصة.":"Pick a ready palette in one tap, or “Custom” and set every colour yourself — changes show on the site instantly while editing and reach visitors after “Save & publish”. Each mode (light · preview · dark) has its own colours.","الوضع الحالي: فيه تخصيص محفوظ. زر ↺ بجانب أي لون يرجّعه للافتراضي.":"Current mode: custom colours saved. The ↺ button next to any colour resets it to default.","الوضع الحالي على ألوانه الافتراضية — أي تغيير تبدأه ينحفظ على هذا الوضع فقط.":"Current mode uses its default colours — any change you make is saved for this mode only.","شعار MT الحالي":"Current MT logo","أيقونة الموقع الحالية":"Current favicon","— باقي «حفظ ونشر».":"— still needs “Save & publish”.","الشعار والأيقونة (الهيدر + تاب المتصفح)":"Logo & favicon (header + browser tab)","ارفع شعارك ويحل مكان شعار MT أعلى الصفحة. لو رفعته SVG ياخذ لون الموقع تلقائيًا ويتغيّر مع الأوضاع الثلاثة، ولو رفعته PNG يبقى بألوانه. والأيقونة الصغيرة هي اللي تطلع في تاب المتصفح.":"Upload your logo to replace the MT mark at the top. An SVG takes the site colour automatically and follows all three modes; a PNG keeps its own colours. The small icon is what appears in the browser tab.","المقاس المثالي — SVG: مربّع، viewBox=\"0 0 64 64\" بدون width/height، كل الأشكال بلون واحد (بدون تدرّجات أو صور داخله) عشان يتحوّل بلون الموقع. PNG: 512×512 بخلفية شفافة. يُعرض في الهيدر بارتفاع ٤٠ بكسل افتراضيًا (قابل للتغيير من ٢٤ إلى ٧٢) وبعرض يتناسب مع نسبة شعارك — و٧٢٪ من الارتفاع على الجوال.":"Best size — SVG: square, viewBox=\"0 0 64 64\" with no width/height, all shapes in one colour (no gradients or embedded images) so it can take the site colour. PNG: 512×512 with a transparent background. It renders in the header at 40px tall by default (adjustable 24–72) with the width matching your logo ratio — and 72% of that height on phones.","المقاس المثالي — SVG: viewBox=\"0 0 32 32\" بأشكال بسيطة، أو PNG 512×512 شفاف. لازم يبان واضح بحجم 16×16، فتجنّب النصوص والتفاصيل الصغيرة.":"Best size — SVG: viewBox=\"0 0 32 32\" with simple shapes, or a transparent 512×512 PNG. It must stay clear at 16×16, so avoid text and tiny details.","هذي التبويبات اللي تظهر فوق «أعمالي». اضغط أي كبسولة عشان تظهر أو تختفي من الموقع، والرقم جنبها عدد الأعمال فيها. رتّب الأقسام بالأسهم ↑ ↓ — الترتيب هو نفسه اللي يطلع للزوار.":"These are the tabs above “My work”. Tap any pill to show or hide it on the site; the number beside it is how many projects it holds. Reorder with ↑ ↓ — visitors see the same order.","كل عبارة في سطر: عدّل النص، رتّب بـ«↑ فوق / ↓ تحت» (الأول يطلع أول)، واحذف بـ«حذف». خلّ العبارة قصيرة (كلمتين إلى أربع) — الشريط يتكرر تلقائيًا على عرض الشاشة.":"One phrase per line: edit the text, reorder with “↑ Up / ↓ Down” (the first shows first), and delete with “Delete”. Keep phrases short (two to four words) — the ticker repeats automatically across the screen.","التعديل يظهر فورًا لك في الصفحة، وما يوصل للزوار إلا بعد «حفظ ونشر».":"Edits show for you instantly; visitors see them only after “Save & publish”.","هذي الأيقونات اللي تظهر على الكروت وداخل المشروع تحت «الأنشطة». عدّل الاسم، واضغط مربّع الأيقونة بجانب الاسم لتفتح لوحة الأشكال وتختار الشكل اللي تبيه بنفسك (٢٥ شكلًا)، أو اضغط مربّع الرفع لتحط صورة من تصميمك — المعاينة تتحدّث فورًا. تحذف أي نوع ما تبيه فيختفي من المشاريع تلقائيًا.":"These icons appear on the cards and inside a project under “Activities”. Edit the name, tap the icon box beside it to open the shapes panel and pick a shape yourself (25 shapes), or tap the upload box to use an image of your own — the preview updates instantly. Deleting a type removes it from projects automatically.","اختر شكل الأيقونة —":"Pick an icon shape —","اكتب الاسم واختر **الشكل** (كبسولة · ناعم · إطار · كتلة · زاوية) و**الأيقونة** من أكثر من ٣٠ أيقونة — الأيقونة تتلوّن تلقائيًا مع وضع الألوان (فاتح/داكن). أو ارفع صورة من تصميمك تظهر مكان النص (وتقدر تشيلها بأي وقت). تظهر أول ٥ أوسمة في الشريط العائم فوق «خدماتي»، وأكثر من ٥ يترتب تلقائيًا في صفوف. الشكل يتحدث في المعاينة الصغيرة فورًا، وفي الموقع بعد «حفظ ونشر». الحد الأقصى ٨.":"Write the name, pick the **shape** (capsule · soft · outline · block · corner) and an **icon** from 30+ options — the icon follows the colour mode (light/dark) automatically. Or upload your own image to stand in for the text (removable anytime). The first five badges show in the floating strip above “My services”; more than five wrap into rows. The shape updates instantly in the preview, and on the site after “Save & publish”. Maximum 8.","حط رابط الحساب كامل مثل https://instagram.com/username — وتقدر تكتب instagram.com/username بدون https وهو يضبطها. الحقل الفاضي يعني الأيقونة تظهر بدون رابط. الروابط تفتح في تبويب جديد. الحفظ يحتاج ضغط «حفظ ونشر» فوق.":"Use the full account link like https://instagram.com/username — you can also type instagram.com/username without https and it fixes it. An empty field means the icon shows without a link. Links open in a new tab. Saving needs “Save & publish” above.","ارفع شعارات الشركات: PNG بخلفية شفافة 480×150 بكسل (أو SVG). كل الشعارات تظهر بارتفاع ثابت فتصير على مستوى واحد. إذا رفعت SVG يتلوّن تلقائيًا: أسود في الوضع الفاتح وأبيض في الوضع الداكن (عشان التباين)، وإذا رفعت PNG يبقى بألوانه كما هو.":"Upload company logos: transparent PNG at 480×150 (or SVG). All logos render at a fixed height so they line up. An SVG colourises automatically — black in light mode and white in dark mode (for contrast) — while a PNG keeps its own colours.","الترتيب: زر «↑ فوق»/«↓ تحت» يحدّد مين يجي أول في الشريط — الأول هو أول شعار يطلع. وزر «حذف» يشيل الشركة (يطلب تأكيد مرة وحدة).":"Order: “↑ Up”/“↓ Down” decides who comes first in the strip — the first item is the first logo. “Delete” removes the company (it asks for confirmation once).","ما فيه شركات. اضغط \"+ إضافة شركة\".":"No companies. Tap “+ Add company”.","الغلاف (يظهر على بطاقة المشروع فقط، الأفضل صورة عرضية 16:10)":"Cover (shown on the project card only — a 16:10 landscape image is best)","صور المشروع (تظهر داخل المشروع بالترتيب، اسحبها لتغيير الترتيب)":"Project images (shown inside the project in order; drag to reorder)","الصيغة غير مدعومة (":"Unsupported format (","تعذر معالجة":"Could not process","جاري رفع 0 من":"Uploading 0 of","جاري رفع الصور (":"Uploading images (","تحدّث الفرع أثناء النشر، جاري إعادة المحاولة (":"The branch changed during publishing, retrying (","من 3)...":"of 3)...","كيف أبدأ مشروعي معك؟":"How do I start a project with you?","عبّ نموذج «عندك فكرة؟» تحت وقل لي فكرتك والهدف منها، وبتواصل معك واتساب على الرقم اللي كتبته بخطة وسعر.":"Fill the “Got an idea?” form below with your idea and its goal, and I will reach you on WhatsApp at the number you left with a plan and a price.","كيف تمشي مراحل العمل؟":"How do the phases work?","نبدأ بفهم المطلوب والجمهور، بعدها أقدم لك المفهوم الأولي، وبعد ما تعتمده أنفذ وأسلم الملفات النهائية.":"We start by understanding the need and the audience, then I present the first concept. Once approved, I produce and deliver the final files.","كيف الدفع؟":"How does payment work?","اكتب هنا نظام الدفع اللي تبيه، مثلاً دفعة مقدمة ودفعة عند التسليم.":"Describe your payment terms here — for example a deposit up front and the rest on delivery.","أنا MT، مصمم جرافيك أصمم شعارات وهويات وتصاميم سوشيال وبانرات ومطبوعات، وأحوّل الفكرة لشي تشوفه وتحس فيه.":"I am MT, a graphic designer crafting logos, identities, social designs, banners and print — turning an idea into something you can see and feel.","خيال | هوية بصرية":"Khayal | Visual identity","خيال هي استوديو تصميم":"Khayal is a design studio","نزل | مطعم شعبي":"Nazl | Traditional restaurant","هوية مطعم شعبي فاخر يقدم الوجبات الشعبية بطابع عصري فاخر":"A premium identity for a traditional restaurant serving classic dishes with a modern, upscale feel.","ملذ | معمل حلويات":"Maladh | Sweets workshop","هوية بصرية دافئة لمعمل حلويات: شعار خطي بخط الثلث، وتطبيقات كاملة على الأكواب وأكياس التغليف بدرجات ترابية هادئة.":"A warm visual identity for a sweets workshop: a lettering mark in Thuluth script, with full applications on cups and packaging bags in calm earthy tones.","تامر الصاوي | منصة تعليمية":"Tamer Elsawi | Learning platform","هوية بصرية لتامر الصاوي هي منصة تعليمية لتعليم اختبار القدرات و التحصيلي الشكل مستوحى من الكتاب و القلم و حرف T و ايضا قمت بتصميم موقع الكتروني":"A visual identity for Tamer Elsawi, a learning platform for Qudurat and Tahsili test prep.\nThe mark is inspired by a book, a pen and the letter T.\nI also designed the website.","حسابات المالك":"Owner accounts","أعمال مختارة":"Selected work","أوسمة وتاقات":"Badges & tags","الأسئلة الشائعة":"FAQ","الأسئلة الشائعة (قسم «أسئلة شائعة»)":"FAQ section","+ سؤال جديد":"+ New question","حذف السؤال":"Delete question","سؤال جديد":"New question","سؤال ":"Question ","السؤال (عربي)":"Question (Arabic)","الجواب (عربي)":"Answer (Arabic)","Question (English)":"Question (English)","Answer (English)":"Answer (English)","مثال: كيف الدفع؟":"e.g. How does payment work?","اكتب التفاصيل…":"Write the details…","اختياري — How does payment work?":"Optional — How does payment work?","اختياري — Pay a deposit…":"Optional — Pay a deposit…","طريقة الدفع وأي معلومة تبيها":"Payment terms and anything else","هنا تكتب أي سؤال وجواب يظهر في قسم «أسئلة شائعة» — مثل طريقة الدفع ومراحل العمل. التعديل يظهر فورًا في الصفحة، ويوصل للزوار بعد «حفظ ونشر». الحقول الإنجليزية اختيارية: لو تركتها فاضية يُترجم السؤال تلقائيًا (وإلا يظهر بالعربي في الوضع الإنجليزي).":"Write any question and answer that shows in the FAQ section — payment terms, process, anything. Edits appear instantly on the page and reach visitors after “Save & publish”. The English fields are optional: leave them empty and the question is translated automatically (otherwise it shows in Arabic in English mode).","أُضيف سؤال جديد — عدّل النص أو اكتب الجواب.":"A new question was added — edit the text or write the answer.","حُذف السؤال.":"Question deleted.","ما فيه أسئلة — اضغط «+ سؤال جديد».":"No questions — tap “+ New question”."};
-const EN_KEYS=Object.keys(EN).sort((a,b)=>b.length-a.length);
-const EN_LONG=EN_KEYS.filter(k=>k.length>=10);
-const AR_RE=/[\u0600-\u06FF]/;
-const nrmTxt=s=>String(s).replace(/\s+/g,' ').trim();
-const trExact=s=>{const k=nrmTxt(s||'');return Object.prototype.hasOwnProperty.call(EN,k)?EN[k]:(s||'')};
-let LANG='ar';try{LANG=localStorage.getItem('mt_lang')==='en'?'en':'ar'}catch(e){}
-let MO=null;
-const ORIG_T=new Map(),ORIG_A=new Map();
-function trTxt(s){
-  if(!s||!AR_RE.test(s))return s;
-  const k=nrmTxt(s);
-  if(Object.prototype.hasOwnProperty.call(EN,k))return EN[k];
-  let out=k;
-  for(let i=0;i<EN_LONG.length;i++){const key=EN_LONG[i];if(out.indexOf(key)>-1)out=out.split(key).join(EN[key]);}
-  return out;
-}
-function trAttr(e){
-  ['placeholder','title','aria-label','alt'].forEach(a=>{
-    let v=null;try{v=e.getAttribute(a)}catch(x){}
-    if(!v||!AR_RE.test(v))return;
-    let m=ORIG_A.get(e);if(!m){m={};ORIG_A.set(e,m)}
-    if(!(a in m))m[a]=v;
-    try{e.setAttribute(a,trTxt(v))}catch(x){}
-  });
-}
-function trNode(n){
-  if(!n)return;
-  if(n.nodeType===3){
-    const p=n.parentNode&&n.parentNode.nodeName;
-    if(p==='SCRIPT'||p==='STYLE'||p==='TEXTAREA')return;
-    if(!n.nodeValue||!AR_RE.test(n.nodeValue))return;
-    if(!ORIG_T.has(n))ORIG_T.set(n,n.nodeValue);
-    n.nodeValue=trTxt(n.nodeValue);return;
-  }
-  if(n.nodeType!==1)return;
-  const tag=n.nodeName;if(tag==='SCRIPT'||tag==='STYLE'||tag==='TEXTAREA')return;
-  if(n.getAttribute&&n.getAttribute('data-noi18n'))return;
-  trAttr(n);
-  let c=n.firstChild;while(c){trNode(c);c=c.nextSibling}
-}
-function untranslateAll(){
-  try{ORIG_T.forEach((v,n)=>{try{if(n&&n.nodeValue!=null)n.nodeValue=v}catch(e){}});ORIG_T.clear()}catch(e){}
-  try{ORIG_A.forEach((m,n)=>{Object.keys(m).forEach(a=>{try{n.setAttribute(a,m[a])}catch(e){}})});ORIG_A.clear()}catch(e){}
-}
-function startObs(){
-  if(MO||LANG!=='en'||typeof MutationObserver==='undefined')return;
-  MO=new MutationObserver(list=>{
-    for(let i=0;i<list.length;i++){const an=list[i].addedNodes;for(let j=0;j<an.length;j++){try{trNode(an[j])}catch(e){}}}
-  });
-  MO.observe(document.body,{childList:true,subtree:true});
-}
-function stopObs(){if(MO){try{MO.disconnect()}catch(e){}MO=null}}
-function rerenderSite(){
-  [renderGrid,renderTabs,renderClients,renderHero,renderAccounts,renderBadges,renderLogo,renderFavicon,renderRibbon,renderFaq].forEach(f=>{try{if(typeof f==='function')f()}catch(e){}});
-  try{if($('#admin')&&!$('#admin').hidden)renderAdmin()}catch(e){}
-  try{if(typeof renderClientPreview==='function')renderClientPreview()}catch(e){}
-}
-function applyLangMeta(){
-  const h=document.documentElement;
-  /* keep the layout direction fixed (RTL) — only the words change */
-  h.setAttribute('lang',LANG==='en'?'en':'ar');
-  h.setAttribute('dir','rtl');
-  h.setAttribute('data-lang',LANG);
-  document.querySelectorAll('.langseg').forEach(seg=>{
-    seg.style.setProperty('--i',LANG==='en'?'1':'0');
-    seg.querySelectorAll('button[data-lang]').forEach(b=>{
-      const on=b.getAttribute('data-lang')===LANG;
-      b.setAttribute('aria-pressed',String(on));
-    });
-  });
-  document.title=LANG==='en'?'MT | Graphic Designer':'MT | مصمم جرافيك';
-}
-try{(function(){const h1=$('.hero h1'),lead=$('.hero .lead');if(h1&&lead)window.__heroOrig={h1:h1.innerHTML,lead:lead.textContent}})()}catch(e){}
-function heroCopy(){
-  const h1=$('.hero h1'),lead=$('.hero .lead');
-  if(!h1||!lead)return;
-  if(!window.__heroOrig)window.__heroOrig={h1:h1.innerHTML,lead:lead.textContent};
-  if(LANG==='en'){
-    h1.innerHTML='Design that is<br><i>unforgettable</i>';
-    lead.textContent="I'm MT — a graphic designer crafting identities, campaigns and visuals that people actually remember.";
-  }else{
-    h1.innerHTML=window.__heroOrig.h1;
-    lead.textContent=window.__heroOrig.lead;
-  }
-}
-function setLang(l){
-  LANG=(l==='en')?'en':'ar';
-  try{localStorage.setItem('mt_lang',LANG)}catch(e){}
-  stopObs();
-  if(LANG==='en'){rerenderSite();trNode(document.body);startObs()}
-  else{rerenderSite();untranslateAll()}
-  applyLangMeta();heroCopy();
-}
-window.__setLang=setLang;
 
 function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];state.clients=Array.isArray(state.clients)?state.clients:[];
   state.social=(state.social&&typeof state.social==='object')?state.social:{};
@@ -1516,7 +1398,7 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   if(!Array.isArray(state.faq)||!state.faq.length)state.faq=FAQ_DEFAULTS.map(x=>Object.assign({},x));
   state.faq=state.faq.filter(x=>x&&typeof x==='object');
   state.faq.forEach(x=>{if(typeof x.id!=='string'||!x.id)x.id='faq'+Math.random().toString(36).slice(2,7);
-    ['q','a','q_en','a_en'].forEach(k=>{if(typeof x[k]!=='string')x[k]=''})});
+    ['q','a'].forEach(k=>{if(typeof x[k]!=='string')x[k]=''})});
   if(!state.faq.length)state.faq=FAQ_DEFAULTS.map(x=>Object.assign({},x));
   ['logo','favicon'].forEach(k=>{const v=state.brand[k];
     if(!(v&&typeof v==='object'&&/^[0-9a-f]{32}$/.test(v.id||''))){state.brand[k]=null;return}
@@ -1615,9 +1497,9 @@ const tagById=id=>{const t=(state.tags||[]).find(x=>x&&x.id===id);return t||null
 const TKEYS=['bg','panel','panel2','text','muted','accent','accent2','line','btnText'];
 const CAT_DEFAULTS=[{id:'brand',name:'الهويات البصرية'},{id:'web',name:'مواقع وتطبيقات'},{id:'social',name:'سوشيال وبانرات'},{id:'print',name:'كتب ومطبوعات'}];
 const FAQ_DEFAULTS=[
- {id:'faq1',q:'كيف أبدأ مشروعي معك؟',a:'عبّ نموذج «عندك فكرة؟» تحت وقل لي فكرتك والهدف منها، وبتواصل معك واتساب على الرقم اللي كتبته بخطة وسعر.',q_en:'',a_en:''},
- {id:'faq2',q:'كيف تمشي مراحل العمل؟',a:'نبدأ بفهم المطلوب والجمهور، بعدها أقدم لك المفهوم الأولي، وبعد ما تعتمده أنفذ وأسلم الملفات النهائية.',q_en:'',a_en:''},
- {id:'faq3',q:'كيف الدفع؟',a:'اكتب هنا نظام الدفع اللي تبيه، مثلاً دفعة مقدمة ودفعة عند التسليم.',q_en:'',a_en:''}
+ {id:'faq1',q:'كيف أبدأ مشروعي معك؟',a:'عبّ نموذج «عندك فكرة؟» تحت وقل لي فكرتك والهدف منها، وبتواصل معك واتساب على الرقم اللي كتبته بخطة وسعر.'},
+ {id:'faq2',q:'كيف تمشي مراحل العمل؟',a:'نبدأ بفهم المطلوب والجمهور، بعدها أقدم لك المفهوم الأولي، وبعد ما تعتمده أنفذ وأسلم الملفات النهائية.'},
+ {id:'faq3',q:'كيف الدفع؟',a:'اكتب هنا نظام الدفع اللي تبيه، مثلاً دفعة مقدمة ودفعة عند التسليم.'}
 ];
 const RIBBON_DEFAULTS=['هويات بصرية','شعارات','تصاميم سوشيال ميديا','بانرات وبوسترات','مطبوعات','تصميم تغليف','أغلفة ومنشورات'];
 norm();
@@ -2230,7 +2112,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.4'));
+  foot.append(back,lo,edt,el('div','dshver','v5.6'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2246,14 +2128,6 @@ function renderAdminInner(){
       side.append(box);
     }
   }
-  const seg=el('div','langseg');seg.id='langBtnAdmin';seg.setAttribute('role','group');seg.setAttribute('aria-label','اللغة / Language');
-  seg.append(el('span','langseg-thumb'));
-  [['ar','ع','العربية'],['en','EN','English']].forEach(([code,label,name])=>{
-    const b=el('button',null,label);b.type='button';b.setAttribute('data-lang',code);
-    b.setAttribute('aria-pressed',String(LANG===code));b.setAttribute('aria-label',name);b.title=name;seg.append(b);
-  });
-  seg.style.setProperty('--i',LANG==='en'?'1':'0');
-  foot.append(seg);
   side.append(brand,nav,foot);
   setTimeout(()=>{try{const on=nav.querySelector('.dshnavb.on');if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2,behavior:'auto'})}catch(e){}},0);
 
@@ -2327,11 +2201,9 @@ function renderFaq(){
   const box=$('#faqList');if(!box)return;
   box.replaceChildren();
   (state.faq||[]).forEach(f=>{
-    const q=(LANG==='en'&&f.q_en)?f.q_en:(LANG==='en'?trExact(f.q):(f.q||''));
-    const a=(LANG==='en'&&f.a_en)?f.a_en:(LANG==='en'?trExact(f.a):(f.a||''));
+    const q=f.q||'',a=f.a||'';
     if(!q&&!a)return;
     const d=el('details');
-    d.setAttribute('data-noi18n','1');
     d.append(el('summary',null,q||''),el('p',null,a||''));
     box.append(d);
   });
@@ -2770,7 +2642,7 @@ function faqPanel(){
   const h=el('div','ahead');
   h.append(el('b',null,'الأسئلة الشائعة (قسم «أسئلة شائعة»)'));
   const add=el('button','btn ghost','+ سؤال جديد');add.type='button';
-  add.onclick=()=>{state.faq=state.faq||[];state.faq.push({id:'faq'+Date.now().toString(36),q:'سؤال جديد',a:'',q_en:'',a_en:''});mark();renderFaq();renderAdmin();flash='أُضيف سؤال جديد — عدّل النص أو اكتب الجواب.';};
+  add.onclick=()=>{state.faq=state.faq||[];state.faq.push({id:'faq'+Date.now().toString(36),q:'سؤال جديد',a:''});mark();renderFaq();renderAdmin();flash='أُضيف سؤال جديد — عدّل النص أو اكتب الجواب.';};
   h.append(add);r.append(h);
   r.append(el('p','note','هنا تكتب أي سؤال وجواب يظهر في قسم «أسئلة شائعة» — مثل طريقة الدفع ومراحل العمل. التعديل يظهر فورًا في الصفحة، ويوصل للزوار بعد «حفظ ونشر». الحقول الإنجليزية اختيارية: لو تركتها فاضية يُترجم السؤال تلقائيًا (وإلا يظهر بالعربي في الوضع الإنجليزي).'));
   const list=state.faq||[];
@@ -2795,10 +2667,8 @@ function faqPanel(){
       box.append(inp);return box;
     };
     const ar=el('div','fqgrid');
-    ar.append(mkField('السؤال (عربي)','q','مثال: كيف الدفع؟'),mkField('الجواب (عربي)','a','اكتب التفاصيل…',true));
-    const en=el('div','fqgrid');
-    en.append(mkField('Question (English)','q_en','اختياري — How does payment work?'),mkField('Answer (English)','a_en','اختياري — Pay a deposit…',true));
-    row.append(ar,en);
+    ar.append(mkField('السؤال','q','مثال: كيف الدفع؟'),mkField('الجواب','a','اكتب التفاصيل…',true));
+    row.append(ar);
     r.append(row);
   });
   return r;
@@ -3000,9 +2870,6 @@ document.addEventListener('click',e=>{
       if(e.target.classList.contains('card'))setTimeout(()=>{e.target.classList.remove('rv','in');e.target.style.transitionDelay=''},850)}}),{threshold:.1});
     rvEls.forEach((e,i)=>{e.classList.add('rv');if(e.classList.contains('card'))e.style.transitionDelay=((i%3)*70)+'ms';rvIO.observe(e)});
   }
-  try{applyLangMeta();if(LANG==='en')setLang('en');
-    document.addEventListener('click',ev=>{const b=ev.target&&ev.target.closest?ev.target.closest('.langseg button[data-lang]'):null;if(b){ev.preventDefault();setLang(b.getAttribute('data-lang'))}});
-  }catch(e){}
   route();
 })();
 })();
