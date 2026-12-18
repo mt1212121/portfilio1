@@ -1915,13 +1915,9 @@ function renderLogin(err){
     try{await sync();lastAuthErr='';saveGH();renderAdmin()}
     catch(e){GH.token='';go.disabled=false;msg.textContent=lastAuthErr='تعذر الدخول: '+e.message}
   };
-  const hint=el('div','hint');
-  hint.innerHTML='طريقة إنشاء التوكن: افتح github.com/settings/personal-access-tokens/new ، اختر <b>Only select repositories</b> وحدد مستودع الموقع، ومن <b>Permissions ← Repository permissions</b> خل <b>Contents</b> على <b>Read and write</b> ثم اضغط Generate token وانسخه هنا. التوكن يُحفظ في هذا المتصفح فقط.';
   const demoBtn=el('button','btn ghost','دخول بدون توكن — عرض فقط');demoBtn.type='button';
   demoBtn.onclick=()=>{setDemo(true);lastAuthErr='';dirty=false;renderAdmin()};
-  const demoNote=el('div','hint');
-  demoNote.textContent='وضع العرض: تفتح اللوحة كاملة وتشوف كل شي وتجرّب، لكن النشر معطّل ولا يُطلب منك أي توكن — أي تعديل يبقى في هذا المتصفح فقط وينمسح مع تحديث الصفحة. مناسب لعرض الموقع على العملاء.';
-  f.append(el('h2',null,'ربط النشر بحساب GitHub (مرة واحدة)'),field('التوكن (Token)',tk),field('المستودع',rp),go,demoBtn,msg,hint,demoNote);
+  f.append(el('h2',null,'ربط النشر بحساب GitHub (مرة واحدة)'),field('التوكن (Token)',tk),field('المستودع',rp),go,demoBtn,msg);
   w.append(f);root.replaceChildren(w);
 }
 /* ---------- admin ---------- */
@@ -1943,7 +1939,7 @@ async function routeInner(){
   $('#admin').hidden=!on;$('main').hidden=on;$('footer').hidden=on;
   if(!on)return;
   if(!isAuthed()){renderAuth();return}
-  if(!GH.token&&!DEMO){renderLogin(lastAuthErr||'تم التحقق من كلمة المرور ✅ باقي خطوة لمرة واحدة لربط النشر — أو ادخل «عرض فقط» بدون توكن.');return}
+  if(!GH.token&&!DEMO){renderLogin(lastAuthErr||'');return}
   if(!synced&&!DEMO){
     $('#admin').replaceChildren(el('div','wrap',''),);
     const ld=el('div','dshloading');
@@ -2172,7 +2168,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.10'));
+  foot.append(back,lo,edt,el('div','dshver','v5.11'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2857,7 +2853,6 @@ function accountPanel(){
     renderAdmin();
   };
 
-  r.append(el('p','note','حساب العرض للعملاء ثابت وما يتغير: اسم المستخدم «demo» وكلمة المرور «mt2026» — يفتح اللوحة بدون توكن وبدون نشر.'));
   return r;
 }
 function accountsPanel(){
