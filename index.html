@@ -261,7 +261,7 @@ section{padding:64px 0}
 .ipk-img img{width:100%;height:100%;object-fit:contain;display:block}
 .ipk.busy{opacity:.45;pointer-events:none}
 .mkimg{display:block;height:var(--logoh);width:auto;max-width:calc(var(--logoh) * 4);flex:none;object-fit:contain;object-position:center}
-:root{--logoh:40px;--logoz:1}
+:root{--logoh:40px;--logoz:1;--clienth:64px}
 .logo .mk{width:var(--logoh);height:var(--logoh);flex:none}
 .logo .mk.ar{width:calc(var(--logoh) * var(--ar,1));height:var(--logoh);max-width:calc(var(--logoh) * 4);flex:none;-webkit-mask-size:calc(100% * var(--logoz)) auto;mask-size:calc(100% * var(--logoz)) auto;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-origin:content-box;mask-origin:content-box}
 @media(max-width:720px){.mkimg{height:calc(var(--logoh) * .72)}.logo .mk{width:calc(var(--logoh) * .72);height:calc(var(--logoh) * .72)}.logo .mk.ar{width:calc(var(--logoh) * .72 * var(--ar,1));height:calc(var(--logoh) * .72)}nav{min-height:58px}}
@@ -293,6 +293,7 @@ a.dshver:hover{color:var(--accent)}
 .demobadge{font-style:normal;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--accent);color:var(--btn-text);margin-inline-start:4px;white-space:nowrap}
 .dshbrand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--text);padding:2px 6px}
 .dshbrand .mk{width:26px;height:26px;flex:none}
+.dshbrand .mkimg{height:26px;width:auto;max-width:104px;object-fit:contain;flex:none}
 .dshnav{display:grid;gap:3px}
 .dshnavb{display:flex;align-items:center;gap:9px;width:100%;padding:9px 11px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;cursor:pointer;text-align:start;line-height:1.4}
 .dshnavb svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -503,9 +504,9 @@ body{background-image:radial-gradient(var(--line) 1.5px,transparent 1.6px);backg
 .ctrack{display:flex;width:max-content;animation:cm var(--d,40s) linear infinite;will-change:transform}
 .cmarq:hover .ctrack{animation-play-state:paused}
 .cset{display:flex;gap:44px;padding-inline-end:44px}
-.citem{flex:none;height:64px;padding:0 12px;display:grid;place-items:center;font-weight:700;font-size:20px}
-.citem img{height:52px;width:auto;max-width:170px;object-fit:contain;display:block}
-.citem .clogo{display:block;height:52px;width:150px;background:#141414;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.citem{flex:none;height:calc(var(--clienth,64px) + 12px);padding:0 12px;display:grid;place-items:center;font-weight:700;font-size:20px}
+.citem img{height:var(--clienth,64px);width:auto;max-width:calc(var(--clienth,64px) * 3.4);object-fit:contain;display:block}
+.citem .clogo{display:block;height:var(--clienth,64px);width:calc(var(--clienth,64px) * var(--ar,3));background:#141414;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
 html[data-theme="dark"] .citem .clogo{background:#fff}
 .cthumb .clogo{display:block;height:44px;width:110px;background:#141414;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
 html[data-theme="dark"] .cthumb .clogo{background:#fff}
@@ -1444,6 +1445,8 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text='';if(b.icon&&BADGE_ICON_KEYS.indexOf(b.icon)<0)b.icon='';b.only=!!b.only;if(b.img&&!(b.img.id&&/^[0-9a-f]{32}$/.test(b.img.id)))b.img=null});
   if(!Array.isArray(state.ribbon)||!state.ribbon.length)state.ribbon=RIBBON_DEFAULTS.slice();
   state.ribbon=state.ribbon.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,40)).slice(0,14);
+  if(state.account&&(typeof state.account!=='object'||typeof state.account.user!=='string'||!state.account.user.trim()||!/^[0-9a-f]{64}$/i.test(state.account.hash||'')))delete state.account;
+  if(state.account)state.account={user:state.account.user.trim().toLowerCase(),hash:String(state.account.hash).toLowerCase()};
   state.services=(state.services&&typeof state.services==='object'&&!Array.isArray(state.services))?state.services:{};
   if(typeof state.services.title!=='string')state.services.title=SERVICES_DEFAULTS.title;
   if(typeof state.services.sub!=='string')state.services.sub=SERVICES_DEFAULTS.sub;
@@ -1465,7 +1468,8 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.cats.forEach(c=>{c.name=String(c.name||c.id);c.hidden=!!c.hidden});
   if(!state.cats.length)state.cats=CAT_DEFAULTS.map(c=>Object.assign({},c));
   state.projects.forEach(p=>{if(!state.cats.some(c=>c.id===p.cat)){const d=CAT_DEFAULTS.find(x=>x.id===p.cat);state.cats.push({id:p.cat||'brand',name:(d&&d.name)||'قسم',hidden:false})}});
-  state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};state.brand.side=(state.brand.side==='right')?'right':'flip';state.brand.size=Math.max(24,Math.min(72,parseInt(state.brand.size,10)||40));
+  state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};state.brand.side=(state.brand.side==='right')?'right':'flip';state.brand.size=Math.max(24,Math.min(160,parseInt(state.brand.size,10)||40));
+  state.stripSize=Math.max(40,Math.min(140,parseInt(state.stripSize,10)||64));
   if(!Array.isArray(state.faq)||!state.faq.length)state.faq=FAQ_DEFAULTS.map(x=>Object.assign({},x));
   state.faq=state.faq.filter(x=>x&&typeof x==='object');
   state.faq.forEach(x=>{if(typeof x.id!=='string'||!x.id)x.id='faq'+Math.random().toString(36).slice(2,7);
@@ -1528,7 +1532,7 @@ const BADGE_DEFAULTS=[
   {id:'b3',text:'هوية كاملة',shape:'corner'},
   {id:'b4',text:'تنفيذ سريع',shape:'outline'}
 ];
-function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;if(d&&d.cats)state.cats=d.cats;if(d&&d.brand)state.brand=d.brand;if(d&&Array.isArray(d.faq))state.faq=d.faq;if(d&&d.hero&&typeof d.hero==='object')state.hero=d.hero;if(d&&d.services&&typeof d.services==='object')state.services=d.services;if(d&&(d.ribbonDir==='ltr'||d.ribbonDir==='rtl'))state.ribbonDir=d.ribbonDir;norm();applyThemeColors()}
+function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;if(d&&d.cats)state.cats=d.cats;if(d&&d.brand)state.brand=d.brand;if(d&&Array.isArray(d.faq))state.faq=d.faq;if(d&&d.hero&&typeof d.hero==='object')state.hero=d.hero;if(d&&d.services&&typeof d.services==='object')state.services=d.services;if(typeof d.stripSize==='number'||typeof d.stripSize==='string')state.stripSize=d.stripSize;if(d&&d.account&&typeof d.account==='object')state.account=d.account;if(d&&(d.ribbonDir==='ltr'||d.ribbonDir==='rtl'))state.ribbonDir=d.ribbonDir;norm();applyThemeColors()}
 const CATS={brand:'هويات بصرية',web:'مواقع وتطبيقات',social:'سوشيال وبانرات',print:'كتب ومطبوعات'};
 const ICON_PATHS={
 design:'<path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2.1-.95 2.1-2.1 0-.55-.2-1.05-.55-1.45-.3-.35-.48-.8-.48-1.28 0-.95.77-1.72 1.72-1.72h2.9a3.9 3.9 0 0 0 3.9-3.9C21.6 6.1 17.3 2.8 12 2.8ZM7.7 9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3-3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3 3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>',
@@ -1670,7 +1674,7 @@ function applyHeaderSide(){
   const b=state.brand||{};
   const side=b.side==='right'?'right':'flip';
   document.documentElement.setAttribute('data-hdr',side==='flip'?'flip':'right');
-  const h=Math.max(24,Math.min(72,parseInt(b.size,10)||40));
+  const h=Math.max(24,Math.min(160,parseInt(b.size,10)||40));
   document.documentElement.style.setProperty('--logoh',h+'px');
 }
 function renderLogo(){
@@ -1904,6 +1908,12 @@ function setDemo(v){DEMO=!!v;try{if(DEMO)sessionStorage.setItem(DEMO_KEY,'1');el
 /* ---------- بوابة اسم المستخدم وكلمة المرور ---------- */
 const AUTH_USER='mt_admin',AUTH_HASH='f455dd4aeb6020142a8067fd3518ce9999732c69ca6adafb451c37b798a24c6f',AUTH_KEY='mt_admin_auth';
 /* حساب عرض للعملاء: يفتح اللوحة للعرض فقط، وما يقدر ينشر ولا يطلب توكن */
+const ACC_KEY='mt_acc';
+function curAccount(){
+  try{const o=JSON.parse(localStorage.getItem(ACC_KEY)||'null');if(o&&typeof o.user==='string'&&o.user&&/^[0-9a-f]{64}$/i.test(o.hash||''))return o}catch(e){}
+  if(state&&state.account&&typeof state.account.user==='string'&&state.account.user&&/^[0-9a-f]{64}$/i.test(state.account.hash||''))return state.account;
+  return {user:AUTH_USER,hash:AUTH_HASH};
+}
 const DEMO_USER='demo',DEMO_HASH='95392bb57801f5c1fd2360c5c2c2b6012a3d11c48283c1117ff1d2de50c08be0';
 const isAuthed=()=>{try{return sessionStorage.getItem(AUTH_KEY)==='1'}catch(e){return false}};
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -1920,7 +1930,8 @@ function renderAuth(err){
     go.disabled=true;msg.textContent='جاري التحقق...';
     try{
       const h=await sha256(u+':'+p);
-      if(u===AUTH_USER&&h===AUTH_HASH){setDemo(false);try{sessionStorage.setItem(AUTH_KEY,'1')}catch(e){}route()}
+      const ACC=curAccount();
+      if(u===ACC.user&&h===ACC.hash){setDemo(false);try{sessionStorage.setItem(AUTH_KEY,'1')}catch(e){}route()}
       else if(u===DEMO_USER&&h===DEMO_HASH){setDemo(true);try{sessionStorage.setItem(AUTH_KEY,'1')}catch(e){}route()}
       else{go.disabled=false;msg.textContent='اسم المستخدم أو كلمة المرور غير صحيحة.'}
     }catch(e){go.disabled=false;msg.textContent='صارت مشكلة بالتحقق، حدّث الصفحة وجرّب مرة ثانية.'}
@@ -1972,13 +1983,9 @@ function renderLogin(err){
     try{await sync();lastAuthErr='';saveGH();renderAdmin()}
     catch(e){GH.token='';go.disabled=false;msg.textContent=lastAuthErr='تعذر الدخول: '+e.message}
   };
-  const hint=el('div','hint');
-  hint.innerHTML='طريقة إنشاء التوكن: افتح github.com/settings/personal-access-tokens/new ، اختر <b>Only select repositories</b> وحدد مستودع الموقع، ومن <b>Permissions ← Repository permissions</b> خل <b>Contents</b> على <b>Read and write</b> ثم اضغط Generate token وانسخه هنا. التوكن يُحفظ في هذا المتصفح فقط.';
   const demoBtn=el('button','btn ghost','دخول بدون توكن — عرض فقط');demoBtn.type='button';
   demoBtn.onclick=()=>{setDemo(true);lastAuthErr='';dirty=false;renderAdmin()};
-  const demoNote=el('div','hint');
-  demoNote.textContent='وضع العرض: تفتح اللوحة كاملة وتشوف كل شي وتجرّب، لكن النشر معطّل ولا يُطلب منك أي توكن — أي تعديل يبقى في هذا المتصفح فقط وينمسح مع تحديث الصفحة. مناسب لعرض الموقع على العملاء.';
-  f.append(el('h2',null,'ربط النشر بحساب GitHub (مرة واحدة)'),field('التوكن (Token)',tk),field('المستودع',rp),go,demoBtn,msg,hint,demoNote);
+  f.append(el('h2',null,'ربط النشر بحساب GitHub (مرة واحدة)'),field('التوكن (Token)',tk),field('المستودع',rp),go,demoBtn,msg);
   w.append(f);root.replaceChildren(w);
 }
 /* ---------- admin ---------- */
@@ -2000,7 +2007,7 @@ async function routeInner(){
   $('#admin').hidden=!on;$('main').hidden=on;$('footer').hidden=on;
   if(!on)return;
   if(!isAuthed()){renderAuth();return}
-  if(!GH.token&&!DEMO){renderLogin(lastAuthErr||'تم التحقق من كلمة المرور ✅ باقي خطوة لمرة واحدة لربط النشر — أو ادخل «عرض فقط» بدون توكن.');return}
+  if(!GH.token&&!DEMO){renderLogin(lastAuthErr||'');return}
   if(!synced&&!DEMO){
     $('#admin').replaceChildren(el('div','wrap',''),);
     const ld=el('div','dshloading');
@@ -2055,6 +2062,7 @@ const ADM_TABS=[
   ['clients','شريط الشركات','users'],
   ['faq','الأسئلة الشائعة','chat'],
   ['accounts','الحسابات','flag'],
+  ['account','حساب الدخول','shield'],
   ['theme','الألوان','palette'],
   ['brand','الشعار والأيقونة','image']
 ];
@@ -2149,6 +2157,7 @@ function admQuick(){
     ['hero','الهيرو','كلام أول الصفحة وألوانه والمشاريع','flag'],
     ['clients','شريط الشركات','شعارات العملاء المتحركة','users'],
     ['accounts','الحسابات','روابط إنستقرام وبيهانس','flag'],
+    ['account','حساب الدخول','اسم المستخدم وكلمة المرور','shield'],
     ['faq','الأسئلة الشائعة','طريقة الدفع وأي معلومة تبيها','chat'],
     ['theme','الألوان','الفاتح والداكن واللوحات الجاهزة','palette'],
     ['brand','الشعار والأيقونة','شعار الهيدر وأيقونة التاب','image']
@@ -2199,6 +2208,12 @@ function renderAdminInner(){
   side.style.setProperty('display','grid','important');
   const brand=el('a','dshbrand');brand.href='#works';brand.setAttribute('aria-label','رجوع للموقع');
   brand.innerHTML='<i class="mk"></i>';brand.append(el('span',null,'لوحة التحكم'));
+  const dlogo=state.brand&&state.brand.dlogo;
+  if(dlogo&&okId(dlogo.id)){
+    const mi=brand.querySelector('.mk');
+    if(dlogo.ext==='svg'){mi.style.setProperty('--logo','url("'+brandUrl(dlogo)+'")');applySvgAspect(mi,brandUrl(dlogo))}
+    else{const im=el('img','mkimg');im.src=brandUrl(dlogo);im.alt='';mi.replaceWith(im)}
+  }
   if(DEMO)brand.append(el('i','demobadge','عرض فقط'));
   const nav=el('div','dshnav'+(navEdit?' editing':''));nav.setAttribute('role','navigation');nav.setAttribute('aria-label','أقسام اللوحة');
   const hiddenNav=navHidden();
@@ -2227,7 +2242,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.9'));
+  foot.append(back,lo,edt,el('div','dshver','v5.13'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2283,6 +2298,7 @@ function renderAdminInner(){
     else if(admTab==='ribbon')p.append(ribbonPanel());
     else if(admTab==='clients')p.append(clientsPanel());
     else if(admTab==='accounts')p.append(accountsPanel());
+    else if(admTab==='account')p.append(accountPanel());
     else if(admTab==='faq')p.append(faqPanel());
     else if(admTab==='theme')p.append(themePanel());
     else if(admTab==='brand')p.append(brandPanel());
@@ -2300,7 +2316,7 @@ function citem(c){
   const d=el('div','citem');
   const g=logoSrc(c.logo);
   if(g){
-    if(g.svg){const i=el('i','clogo');i.style.setProperty('--logo','url("'+g.url+'")');d.append(i)}
+    if(g.svg){const i=el('i','clogo');i.style.setProperty('--logo','url("'+g.url+'")');applySvgAspect(i,g.url);d.append(i)}
     else{const i=el('img');i.src=g.url;i.alt=c.name||'';i.loading='lazy';d.append(i)}
   }
   else d.append(el('span',null,c.name||''));
@@ -2325,7 +2341,12 @@ function renderFaq(){
     box.append(d);
   });
 }
+function applyStripSize(){
+  const h=Math.max(40,Math.min(140,parseInt(state.stripSize,10)||64));
+  document.documentElement.style.setProperty('--clienth',h+'px');
+}
 function renderClients(){
+  applyStripSize();
   const sec=$('#clients'),box=$('#cmarq'),cl=state.clients.filter(c=>c.name||(c.logo&&okId(c.logo.id)));
   box.replaceChildren();
   if(!cl.length){
@@ -2522,6 +2543,7 @@ function themePanel(){
 }
 function brandCell(title,key,specTxt){
   const c=el('div','bcell');
+  const NAME=key==='logo'?'الشعار':(key==='favicon'?'الأيقونة':'شعار اللوحة');
   c.append(el('b',null,title));
   const box=el('div','boxprev');
   const cur=()=>(state.brand&&state.brand[key])||null;
@@ -2529,25 +2551,25 @@ function brandCell(title,key,specTxt){
     box.replaceChildren();
     const a=cur();
     if(a&&okId(a.id)){
-      if(key==='logo'&&a.ext==='svg'){const i=el('i','mk');i.style.setProperty('--logo','url("'+brandUrl(a)+'")');box.append(i);applySvgAspect(i,brandUrl(a))}
+      if((key==='logo'||key==='dlogo')&&a.ext==='svg'){const i=el('i','mk');i.style.setProperty('--logo','url("'+brandUrl(a)+'")');box.append(i);applySvgAspect(i,brandUrl(a))}
       else{const im=el('img');im.src=brandUrl(a);im.alt='';box.append(im)}
-    }else box.append(el('span','note',key==='logo'?'شعار MT الحالي':'أيقونة الموقع الحالية'));
+    }else box.append(el('span','note',key==='logo'?'شعار MT الحالي':(key==='favicon'?'أيقونة الموقع الحالية':'شعار اللوحة الحالي')));
   };
   paint();
   c.append(box);
-  const z=zone([el('b',null,key==='logo'?'ارفع الشعار':'ارفع الأيقونة'),el('span','note','اضغط أو اسحب الملف هنا')],false,async fs=>{
-    const id=await put(fs[0],512,key==='logo'?{svg:true}:{svg:true,raw:true});
+  const z=zone([el('b',null,'ارفع '+NAME),el('span','note','اضغط أو اسحب الملف هنا')],false,async fs=>{
+    const id=await put(fs[0],512,(key==='logo'||key==='dlogo')?{svg:true}:{svg:true,raw:true});
     if(id){
       state.brand=state.brand||{};
       state.brand[key]={id,ext:(pending[id]&&pending[id].ext)||'webp'};
-      mark();flash='تم رفع '+(key==='logo'?'الشعار':'الأيقونة')+' — باقي «حفظ ونشر».';
+      mark();flash='تم رفع '+NAME+' — باقي «حفظ ونشر».';
       renderLogo();renderFavicon();renderRibbon();renderAdmin();
     }else renderAdmin();
   });
   c.append(z);
   const a=cur();
   if(a&&okId(a.id)){
-    const rm=el('button','btn ghost','إزالة '+(key==='logo'?'الشعار':'الأيقونة'));rm.type='button';
+    const rm=el('button','btn ghost','إزالة '+NAME);rm.type='button';
     rm.onclick=()=>{state.brand[key]=null;mark();renderLogo();renderFavicon();renderRibbon();renderAdmin()};
     c.append(rm);
   }
@@ -2573,7 +2595,7 @@ function brandPanel(){
   });
   r.append(el('p','note','موضع الشعار في الهيدر:'),sideRow);
   const sizeRow=el('div','sizerow');
-  const rng=el('input','rng');rng.type='range';rng.min='24';rng.max='72';rng.step='2';
+  const rng=el('input','rng');rng.type='range';rng.min='24';rng.max='160';rng.step='2';
   rng.value=String((state.brand&&state.brand.size)||40);
   const val=el('b','sizeval',rng.value+'px');
   rng.style.flex='1';rng.style.padding='0';
@@ -2583,6 +2605,7 @@ function brandPanel(){
   const row=el('div','brow');
   row.append(
     brandCell('الشعار (أعلى الصفحة)','logo','المقاس المثالي — SVG: مربّع، viewBox="0 0 64 64" بدون width/height، كل الأشكال بلون واحد (بدون تدرّجات أو صور داخله) عشان يتحوّل بلون الموقع. PNG: 512×512 بخلفية شفافة. يُعرض في الهيدر بارتفاع ٤٠ بكسل افتراضيًا (قابل للتغيير من ٢٤ إلى ٧٢) وبعرض يتناسب مع نسبة شعارك — و٧٢٪ من الارتفاع على الجوال.'),
+    brandCell('شعار لوحة التحكم','dlogo','هذا الشعار الصغير اللي يطلع فوق قائمة اللوحة جنب «لوحة التحكم» (في الشريط الجانبي). لو رفعته SVG ياخذ لون النص تلقائيًا (أبيض في الوضع الداكن)، ولو رفعته PNG/WebP يبقى بألوانه بارتفاع ٢٦px. اتركه فاضي ويكمل شعار MT.'),
     brandCell('أيقونة التاب (favicon)','favicon','المقاس المثالي — SVG: viewBox="0 0 32 32" بأشكال بسيطة، أو PNG 512×512 شفاف. لازم يبان واضح بحجم 16×16، فتجنّب النصوص والتفاصيل الصغيرة.')
   );
   r.append(row);
@@ -2864,6 +2887,55 @@ function badgesPanel(){
   if(!(state.badges||[]).length)r.append(el('p','note','ما فيه أوسمة. اضغط «+ إضافة وسم».'));
   return r;
 }
+function accountPanel(){
+  const r=el('div','arow');
+  const h=el('div','ahead');h.append(el('b',null,'حساب الدخول للوحة'));r.append(h);
+  r.append(el('p','note','من هنا تغيّر اسم المستخدم وكلمة المرور اللي تدخل بها اللوحة. التغيير يشتغل على متصفحك فورًا، وينحفظ للجميع بعد «حفظ ونشر». لازم تكتب كلمة المرور من جديد مع الاسم — لأن البصمة تُحسب من الاثنين معًا.'));
+
+  const cur=curAccount();
+  const box=el('div','fqgrid');
+  const fUser=el('input');fUser.type='text';fUser.value=cur.user;fUser.autocomplete='username';fUser.spellcheck=false;
+  const fPw=el('input');fPw.type='password';fPw.autocomplete='new-password';fPw.placeholder='٨ أحرف على الأقل';
+  const fPw2=el('input');fPw2.type='password';fPw2.autocomplete='new-password';fPw2.placeholder='أعد كتابتها';
+  const mk=(label,node)=>{const b=el('label','fqfield');b.append(el('span','note',label),node);return b};
+  box.append(mk('اسم المستخدم',fUser),mk('كلمة المرور الجديدة',fPw),mk('تأكيد كلمة المرور',fPw2));
+  r.append(box);
+  r.append(el('p','note','اسم المستخدم: ٣ حروف على الأقل (حروف إنجليزية أو أرقام أو . _ -). كلمة المرور: ٨ أحرف على الأقل — والأفضل ١٢+ مع رقم ورمز.'));
+
+  const msg=el('p','note');
+  const bt=el('div','abtns');
+  const saveB=el('button','btn fill','حفظ بيانات الدخول');saveB.type='button';
+  const resetB=el('button','btn ghost','رجّع الافتراضي المحفوظ');resetB.type='button';
+  bt.append(saveB,resetB);r.append(bt,msg);
+
+  saveB.onclick=async()=>{
+    const u=(fUser.value||'').trim().toLowerCase();
+    const p=fPw.value||'',p2=fPw2.value||'';
+    if(!/^[a-z0-9._-]{3,24}$/.test(u)){msg.textContent='اسم المستخدم لازم ٣–٢٤ حرفًا إنجليزيًا أو أرقامًا أو . _ -';return}
+    if(p.length<8){msg.textContent='كلمة المرور لازم ٨ أحرف على الأقل.';return}
+    if(p!==p2){msg.textContent='كلمتا المرور غير متطابقتين.';return}
+    if(!window.crypto||!crypto.subtle){msg.textContent='افتح الموقع من رابط https عشان يشتغل التحقق الآمن.';return}
+    saveB.disabled=true;msg.textContent='جاري الحفظ...';
+    try{
+      const h=await sha256(u+':'+p);
+      state.account={user:u,hash:h};
+      try{localStorage.setItem(ACC_KEY,JSON.stringify(state.account))}catch(e){}
+      mark();fPw.value='';fPw2.value='';
+      msg.textContent='تم ✓ — صار الدخول باسم «'+u+'» وكلمة المرور الجديدة على هذا المتصفح. اضغط «حفظ ونشر» عشان تشتغل على كل الأجهزة.';
+      renderAdmin();
+    }catch(e){msg.textContent='تعذر الحفظ: '+e.message}
+    saveB.disabled=false;
+  };
+  resetB.onclick=()=>{
+    try{localStorage.removeItem(ACC_KEY)}catch(e){}
+    if(state)delete state.account;
+    mark();fUser.value=AUTH_USER;fPw.value='';fPw2.value='';
+    msg.textContent='رجّعنا بيانات الدخول إلى المحفوظة على الموقع (الاسم «'+AUTH_USER+'»).';
+    renderAdmin();
+  };
+
+  return r;
+}
 function accountsPanel(){
   const r=el('div','arow'),h=el('div','ahead');
   h.append(el('b',null,'روابط حساباتي (أزرار الهيرو)'));r.append(h);
@@ -2922,6 +2994,13 @@ function clientsPanel(){
   h.append(el('b',null,'شركات صممت لها (الشريط المتحرك في الموقع)'),add);r.append(h);
   r.append(el('p','note','ارفع شعارات الشركات: PNG بخلفية شفافة 480×150 بكسل (أو SVG). كل الشعارات تظهر بارتفاع ثابت فتصير على مستوى واحد. إذا رفعت SVG يتلوّن تلقائيًا: أسود في الوضع الفاتح وأبيض في الوضع الداكن (عشان التباين)، وإذا رفعت PNG يبقى بألوانه كما هو.'));
   r.append(el('p','note','الترتيب: زر «↑ فوق»/«↓ تحت» يحدّد مين يجي أول في الشريط — الأول هو أول شعار يطلع. وزر «حذف» يشيل الشركة (يطلب تأكيد مرة وحدة).'));
+  const szRow=el('div','sizerow');
+  const szRng=el('input','rng');szRng.type='range';szRng.min='40';szRng.max='140';szRng.step='2';
+  szRng.value=String(state.stripSize||64);szRng.style.flex='1';szRng.style.padding='0';
+  const szVal=el('b','sizeval',szRng.value+'px');
+  szRng.oninput=()=>{state.stripSize=parseInt(szRng.value,10)||64;szVal.textContent=szRng.value+'px';mark();applyStripSize()};
+  szRow.append(el('span','note','حجم شعارات الشركات:'),szRng,szVal);
+  r.append(szRow);
   state.clients.forEach((c,i)=>{
     const rw=el('div','crow'),th=el('div','cthumb');
     const gl=logoSrc(c.logo);
@@ -3051,7 +3130,7 @@ async function save(){
   saveBtn.disabled=true;statusEl.textContent='جاري النشر...';
   try{
     const used=new Set(),u=x=>{if(x&&x.id)used.add(x.id)};
-    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));u(state.brand&&state.brand.logo);u(state.brand&&state.brand.favicon);
+    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));u(state.brand&&state.brand.logo);u(state.brand&&state.brand.favicon);u(state.brand&&state.brand.dlogo);
     const todo=Object.keys(pending).filter(id=>!pending[id].saved&&used.has(id));
     const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
     const tree=[];
@@ -3061,7 +3140,7 @@ async function save(){
       tree.push({path:'images/'+id+'.'+((pending[id]&&pending[id].ext)||'webp'),mode:'100644',type:'blob',sha:bl.sha});
     }
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq,hero:state.hero,ribbonDir:state.ribbonDir,services:state.services},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq,hero:state.hero,ribbonDir:state.ribbonDir,services:state.services,account:state.account,stripSize:state.stripSize},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     /* Keep the embedded fallback JSON in index.html in sync so the static
