@@ -87,3 +87,17 @@
 
 - **v0.3 — الشعارات الرسمية (أُزيلت)**: كانت زخرفة الهيدر (Hero) تعرض أيقونات رسمية للأدوات Photoshop و Illustrator و Lightroom و Figma و Canva، وأُلغيت بناءً على طلبه المباشر — الهيدر يعود حالياً بدون أي شعارات رسمية عائمة.
   - أزيلت أيضاً صور الأيقونات الرسمية (badge-ps / badge-ai / badge-lr / badge-figma / badge-canva) من `images/` وCSS وJS التابع لها، والصور القديمة لا تُرَدّ للموقع.
+
+## النشر على Vercel
+
+الموقع صفحة ثابتة (لا يحتاج Build)، فأي استضافة تخدمه كما هو. ملف `vercel.json` جاهز ويضبط:
+`data.json` بلا كاش (عشان تعديلات اللوحة تطلع فورًا)، و`images/` و`fonts/` بكاش سنة كاملة.
+
+**خطوات المرة الأولى:**
+1. ادخل vercel.com → **Add New → Project**.
+2. اختر مستودع GitHub: `mt1212121/portfilio1` → **Import**.
+3. Framework Preset: **Other** · Root Directory: `.` · Build Command: **فاضي** · Output Directory: **فاضي**.
+4. **Deploy** — بيطلع رابط مثل `https://portfilio1.vercel.app`.
+
+**بعدها:** أي «حفظ ونشر» من لوحة التحكم يرفع تعديل على `main` → Vercel يعيد النشر تلقائيًا خلال دقيقة.
+GitHub Pages يبقى شغّال على نفس المستودع، فالنسختين تتزامنان دائمًا.
