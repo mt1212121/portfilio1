@@ -293,6 +293,7 @@ a.dshver:hover{color:var(--accent)}
 .demobadge{font-style:normal;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--accent);color:var(--btn-text);margin-inline-start:4px;white-space:nowrap}
 .dshbrand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--text);padding:2px 6px}
 .dshbrand .mk{width:26px;height:26px;flex:none}
+.dshbrand .mkimg{height:26px;width:auto;max-width:104px;object-fit:contain;flex:none}
 .dshnav{display:grid;gap:3px}
 .dshnavb{display:flex;align-items:center;gap:9px;width:100%;padding:9px 11px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;cursor:pointer;text-align:start;line-height:1.4}
 .dshnavb svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -2140,6 +2141,12 @@ function renderAdminInner(){
   side.style.setProperty('display','grid','important');
   const brand=el('a','dshbrand');brand.href='#works';brand.setAttribute('aria-label','رجوع للموقع');
   brand.innerHTML='<i class="mk"></i>';brand.append(el('span',null,'لوحة التحكم'));
+  const dlogo=state.brand&&state.brand.dlogo;
+  if(dlogo&&okId(dlogo.id)){
+    const mi=brand.querySelector('.mk');
+    if(dlogo.ext==='svg'){mi.style.setProperty('--logo','url("'+brandUrl(dlogo)+'")');applySvgAspect(mi,brandUrl(dlogo))}
+    else{const im=el('img','mkimg');im.src=brandUrl(dlogo);im.alt='';mi.replaceWith(im)}
+  }
   if(DEMO)brand.append(el('i','demobadge','عرض فقط'));
   const nav=el('div','dshnav'+(navEdit?' editing':''));nav.setAttribute('role','navigation');nav.setAttribute('aria-label','أقسام اللوحة');
   const hiddenNav=navHidden();
@@ -2168,7 +2175,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.11'));
+  foot.append(back,lo,edt,el('div','dshver','v5.12'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2464,6 +2471,7 @@ function themePanel(){
 }
 function brandCell(title,key,specTxt){
   const c=el('div','bcell');
+  const NAME=key==='logo'?'الشعار':(key==='favicon'?'الأيقونة':'شعار اللوحة');
   c.append(el('b',null,title));
   const box=el('div','boxprev');
   const cur=()=>(state.brand&&state.brand[key])||null;
@@ -2471,25 +2479,25 @@ function brandCell(title,key,specTxt){
     box.replaceChildren();
     const a=cur();
     if(a&&okId(a.id)){
-      if(key==='logo'&&a.ext==='svg'){const i=el('i','mk');i.style.setProperty('--logo','url("'+brandUrl(a)+'")');box.append(i);applySvgAspect(i,brandUrl(a))}
+      if((key==='logo'||key==='dlogo')&&a.ext==='svg'){const i=el('i','mk');i.style.setProperty('--logo','url("'+brandUrl(a)+'")');box.append(i);applySvgAspect(i,brandUrl(a))}
       else{const im=el('img');im.src=brandUrl(a);im.alt='';box.append(im)}
-    }else box.append(el('span','note',key==='logo'?'شعار MT الحالي':'أيقونة الموقع الحالية'));
+    }else box.append(el('span','note',key==='logo'?'شعار MT الحالي':(key==='favicon'?'أيقونة الموقع الحالية':'شعار اللوحة الحالي')));
   };
   paint();
   c.append(box);
-  const z=zone([el('b',null,key==='logo'?'ارفع الشعار':'ارفع الأيقونة'),el('span','note','اضغط أو اسحب الملف هنا')],false,async fs=>{
-    const id=await put(fs[0],512,key==='logo'?{svg:true}:{svg:true,raw:true});
+  const z=zone([el('b',null,'ارفع '+NAME),el('span','note','اضغط أو اسحب الملف هنا')],false,async fs=>{
+    const id=await put(fs[0],512,(key==='logo'||key==='dlogo')?{svg:true}:{svg:true,raw:true});
     if(id){
       state.brand=state.brand||{};
       state.brand[key]={id,ext:(pending[id]&&pending[id].ext)||'webp'};
-      mark();flash='تم رفع '+(key==='logo'?'الشعار':'الأيقونة')+' — باقي «حفظ ونشر».';
+      mark();flash='تم رفع '+NAME+' — باقي «حفظ ونشر».';
       renderLogo();renderFavicon();renderRibbon();renderAdmin();
     }else renderAdmin();
   });
   c.append(z);
   const a=cur();
   if(a&&okId(a.id)){
-    const rm=el('button','btn ghost','إزالة '+(key==='logo'?'الشعار':'الأيقونة'));rm.type='button';
+    const rm=el('button','btn ghost','إزالة '+NAME);rm.type='button';
     rm.onclick=()=>{state.brand[key]=null;mark();renderLogo();renderFavicon();renderRibbon();renderAdmin()};
     c.append(rm);
   }
@@ -2525,6 +2533,7 @@ function brandPanel(){
   const row=el('div','brow');
   row.append(
     brandCell('الشعار (أعلى الصفحة)','logo','المقاس المثالي — SVG: مربّع، viewBox="0 0 64 64" بدون width/height، كل الأشكال بلون واحد (بدون تدرّجات أو صور داخله) عشان يتحوّل بلون الموقع. PNG: 512×512 بخلفية شفافة. يُعرض في الهيدر بارتفاع ٤٠ بكسل افتراضيًا (قابل للتغيير من ٢٤ إلى ٧٢) وبعرض يتناسب مع نسبة شعارك — و٧٢٪ من الارتفاع على الجوال.'),
+    brandCell('شعار لوحة التحكم','dlogo','هذا الشعار الصغير اللي يطلع فوق قائمة اللوحة جنب «لوحة التحكم» (في الشريط الجانبي). لو رفعته SVG ياخذ لون النص تلقائيًا (أبيض في الوضع الداكن)، ولو رفعته PNG/WebP يبقى بألوانه بارتفاع ٢٦px. اتركه فاضي ويكمل شعار MT.'),
     brandCell('أيقونة التاب (favicon)','favicon','المقاس المثالي — SVG: viewBox="0 0 32 32" بأشكال بسيطة، أو PNG 512×512 شفاف. لازم يبان واضح بحجم 16×16، فتجنّب النصوص والتفاصيل الصغيرة.')
   );
   r.append(row);
@@ -3042,7 +3051,7 @@ async function save(){
   saveBtn.disabled=true;statusEl.textContent='جاري النشر...';
   try{
     const used=new Set(),u=x=>{if(x&&x.id)used.add(x.id)};
-    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));u(state.brand&&state.brand.logo);u(state.brand&&state.brand.favicon);
+    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));u(state.brand&&state.brand.logo);u(state.brand&&state.brand.favicon);u(state.brand&&state.brand.dlogo);
     const todo=Object.keys(pending).filter(id=>!pending[id].saved&&used.has(id));
     const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
     const tree=[];
