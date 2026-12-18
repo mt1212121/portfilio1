@@ -261,7 +261,7 @@ section{padding:64px 0}
 .ipk-img img{width:100%;height:100%;object-fit:contain;display:block}
 .ipk.busy{opacity:.45;pointer-events:none}
 .mkimg{display:block;height:var(--logoh);width:auto;max-width:calc(var(--logoh) * 4);flex:none;object-fit:contain;object-position:center}
-:root{--logoh:40px;--logoz:1}
+:root{--logoh:40px;--logoz:1;--clienth:64px}
 .logo .mk{width:var(--logoh);height:var(--logoh);flex:none}
 .logo .mk.ar{width:calc(var(--logoh) * var(--ar,1));height:var(--logoh);max-width:calc(var(--logoh) * 4);flex:none;-webkit-mask-size:calc(100% * var(--logoz)) auto;mask-size:calc(100% * var(--logoz)) auto;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-origin:content-box;mask-origin:content-box}
 @media(max-width:720px){.mkimg{height:calc(var(--logoh) * .72)}.logo .mk{width:calc(var(--logoh) * .72);height:calc(var(--logoh) * .72)}.logo .mk.ar{width:calc(var(--logoh) * .72 * var(--ar,1));height:calc(var(--logoh) * .72)}nav{min-height:58px}}
@@ -504,9 +504,9 @@ body{background-image:radial-gradient(var(--line) 1.5px,transparent 1.6px);backg
 .ctrack{display:flex;width:max-content;animation:cm var(--d,40s) linear infinite;will-change:transform}
 .cmarq:hover .ctrack{animation-play-state:paused}
 .cset{display:flex;gap:44px;padding-inline-end:44px}
-.citem{flex:none;height:64px;padding:0 12px;display:grid;place-items:center;font-weight:700;font-size:20px}
-.citem img{height:52px;width:auto;max-width:170px;object-fit:contain;display:block}
-.citem .clogo{display:block;height:52px;width:150px;background:#141414;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.citem{flex:none;height:calc(var(--clienth,64px) + 12px);padding:0 12px;display:grid;place-items:center;font-weight:700;font-size:20px}
+.citem img{height:var(--clienth,64px);width:auto;max-width:calc(var(--clienth,64px) * 3.4);object-fit:contain;display:block}
+.citem .clogo{display:block;height:var(--clienth,64px);width:calc(var(--clienth,64px) * var(--ar,3));background:#141414;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
 html[data-theme="dark"] .citem .clogo{background:#fff}
 .cthumb .clogo{display:block;height:44px;width:110px;background:#141414;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
 html[data-theme="dark"] .cthumb .clogo{background:#fff}
@@ -1402,7 +1402,8 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.cats.forEach(c=>{c.name=String(c.name||c.id);c.hidden=!!c.hidden});
   if(!state.cats.length)state.cats=CAT_DEFAULTS.map(c=>Object.assign({},c));
   state.projects.forEach(p=>{if(!state.cats.some(c=>c.id===p.cat)){const d=CAT_DEFAULTS.find(x=>x.id===p.cat);state.cats.push({id:p.cat||'brand',name:(d&&d.name)||'قسم',hidden:false})}});
-  state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};state.brand.side=(state.brand.side==='right')?'right':'flip';state.brand.size=Math.max(24,Math.min(72,parseInt(state.brand.size,10)||40));
+  state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};state.brand.side=(state.brand.side==='right')?'right':'flip';state.brand.size=Math.max(24,Math.min(160,parseInt(state.brand.size,10)||40));
+  state.stripSize=Math.max(40,Math.min(140,parseInt(state.stripSize,10)||64));
   if(!Array.isArray(state.faq)||!state.faq.length)state.faq=FAQ_DEFAULTS.map(x=>Object.assign({},x));
   state.faq=state.faq.filter(x=>x&&typeof x==='object');
   state.faq.forEach(x=>{if(typeof x.id!=='string'||!x.id)x.id='faq'+Math.random().toString(36).slice(2,7);
@@ -1465,7 +1466,7 @@ const BADGE_DEFAULTS=[
   {id:'b3',text:'هوية كاملة',shape:'corner'},
   {id:'b4',text:'تنفيذ سريع',shape:'outline'}
 ];
-function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;if(d&&d.cats)state.cats=d.cats;if(d&&d.brand)state.brand=d.brand;if(d&&Array.isArray(d.faq))state.faq=d.faq;if(d&&d.hero&&typeof d.hero==='object')state.hero=d.hero;if(d&&d.services&&typeof d.services==='object')state.services=d.services;if(d&&d.account&&typeof d.account==='object')state.account=d.account;if(d&&(d.ribbonDir==='ltr'||d.ribbonDir==='rtl'))state.ribbonDir=d.ribbonDir;norm();applyThemeColors()}
+function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;if(d&&d.cats)state.cats=d.cats;if(d&&d.brand)state.brand=d.brand;if(d&&Array.isArray(d.faq))state.faq=d.faq;if(d&&d.hero&&typeof d.hero==='object')state.hero=d.hero;if(d&&d.services&&typeof d.services==='object')state.services=d.services;if(typeof d.stripSize==='number'||typeof d.stripSize==='string')state.stripSize=d.stripSize;if(d&&d.account&&typeof d.account==='object')state.account=d.account;if(d&&(d.ribbonDir==='ltr'||d.ribbonDir==='rtl'))state.ribbonDir=d.ribbonDir;norm();applyThemeColors()}
 const CATS={brand:'هويات بصرية',web:'مواقع وتطبيقات',social:'سوشيال وبانرات',print:'كتب ومطبوعات'};
 const ICON_PATHS={
 design:'<path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2.1-.95 2.1-2.1 0-.55-.2-1.05-.55-1.45-.3-.35-.48-.8-.48-1.28 0-.95.77-1.72 1.72-1.72h2.9a3.9 3.9 0 0 0 3.9-3.9C21.6 6.1 17.3 2.8 12 2.8ZM7.7 9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3-3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3 3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>',
@@ -1607,7 +1608,7 @@ function applyHeaderSide(){
   const b=state.brand||{};
   const side=b.side==='right'?'right':'flip';
   document.documentElement.setAttribute('data-hdr',side==='flip'?'flip':'right');
-  const h=Math.max(24,Math.min(72,parseInt(b.size,10)||40));
+  const h=Math.max(24,Math.min(160,parseInt(b.size,10)||40));
   document.documentElement.style.setProperty('--logoh',h+'px');
 }
 function renderLogo(){
@@ -2175,7 +2176,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.12'));
+  foot.append(back,lo,edt,el('div','dshver','v5.13'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2249,7 +2250,7 @@ function citem(c){
   const d=el('div','citem');
   const g=logoSrc(c.logo);
   if(g){
-    if(g.svg){const i=el('i','clogo');i.style.setProperty('--logo','url("'+g.url+'")');d.append(i)}
+    if(g.svg){const i=el('i','clogo');i.style.setProperty('--logo','url("'+g.url+'")');applySvgAspect(i,g.url);d.append(i)}
     else{const i=el('img');i.src=g.url;i.alt=c.name||'';i.loading='lazy';d.append(i)}
   }
   else d.append(el('span',null,c.name||''));
@@ -2274,7 +2275,12 @@ function renderFaq(){
     box.append(d);
   });
 }
+function applyStripSize(){
+  const h=Math.max(40,Math.min(140,parseInt(state.stripSize,10)||64));
+  document.documentElement.style.setProperty('--clienth',h+'px');
+}
 function renderClients(){
+  applyStripSize();
   const sec=$('#clients'),box=$('#cmarq'),cl=state.clients.filter(c=>c.name||(c.logo&&okId(c.logo.id)));
   box.replaceChildren();
   if(!cl.length){
@@ -2523,7 +2529,7 @@ function brandPanel(){
   });
   r.append(el('p','note','موضع الشعار في الهيدر:'),sideRow);
   const sizeRow=el('div','sizerow');
-  const rng=el('input','rng');rng.type='range';rng.min='24';rng.max='72';rng.step='2';
+  const rng=el('input','rng');rng.type='range';rng.min='24';rng.max='160';rng.step='2';
   rng.value=String((state.brand&&state.brand.size)||40);
   const val=el('b','sizeval',rng.value+'px');
   rng.style.flex='1';rng.style.padding='0';
@@ -2922,6 +2928,13 @@ function clientsPanel(){
   h.append(el('b',null,'شركات صممت لها (الشريط المتحرك في الموقع)'),add);r.append(h);
   r.append(el('p','note','ارفع شعارات الشركات: PNG بخلفية شفافة 480×150 بكسل (أو SVG). كل الشعارات تظهر بارتفاع ثابت فتصير على مستوى واحد. إذا رفعت SVG يتلوّن تلقائيًا: أسود في الوضع الفاتح وأبيض في الوضع الداكن (عشان التباين)، وإذا رفعت PNG يبقى بألوانه كما هو.'));
   r.append(el('p','note','الترتيب: زر «↑ فوق»/«↓ تحت» يحدّد مين يجي أول في الشريط — الأول هو أول شعار يطلع. وزر «حذف» يشيل الشركة (يطلب تأكيد مرة وحدة).'));
+  const szRow=el('div','sizerow');
+  const szRng=el('input','rng');szRng.type='range';szRng.min='40';szRng.max='140';szRng.step='2';
+  szRng.value=String(state.stripSize||64);szRng.style.flex='1';szRng.style.padding='0';
+  const szVal=el('b','sizeval',szRng.value+'px');
+  szRng.oninput=()=>{state.stripSize=parseInt(szRng.value,10)||64;szVal.textContent=szRng.value+'px';mark();applyStripSize()};
+  szRow.append(el('span','note','حجم شعارات الشركات:'),szRng,szVal);
+  r.append(szRow);
   state.clients.forEach((c,i)=>{
     const rw=el('div','crow'),th=el('div','cthumb');
     const gl=logoSrc(c.logo);
@@ -3061,7 +3074,7 @@ async function save(){
       tree.push({path:'images/'+id+'.'+((pending[id]&&pending[id].ext)||'webp'),mode:'100644',type:'blob',sha:bl.sha});
     }
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq,hero:state.hero,ribbonDir:state.ribbonDir,services:state.services,account:state.account},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq,hero:state.hero,ribbonDir:state.ribbonDir,services:state.services,account:state.account,stripSize:state.stripSize},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     /* Keep the embedded fallback JSON in index.html in sync so the static
