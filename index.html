@@ -788,10 +788,13 @@ img,svg,video,canvas{max-width:100%}
 @media(max-width:720px){.langseg{--step:34px}.langseg button{width:32px;height:26px;font-size:11.5px}.langseg-thumb{width:32px;height:26px}}
 @media (prefers-reduced-motion:reduce){.langseg-thumb{transition:none!important}}
 /* English hero: right-aligned like the rest of the RTL page, copy and buttons kept together */
-html[data-lang="en"] .hero>div:first-child{text-align:right}
+html[data-lang="en"] .hero>div:first-of-type{text-align:left;align-items:flex-end}
 html[data-lang="en"] .hero h1.ar-h,
-html[data-lang="en"] .hero p.lead{text-align:right}
-html[data-lang="en"] .brandline{margin-bottom:14px}
+html[data-lang="en"] .hero p.lead{text-align:left}
+html[data-lang="en"] .brandline{margin-bottom:14px;align-self:flex-end}
+html[data-lang="en"] .hero .cta{justify-content:flex-end}
+html[data-lang="en"] .hero-meta{align-items:flex-end}
+html[data-lang="en"] .hero p.lead{max-width:56ch}
 html[data-lang="en"] .chip{flex-direction:row-reverse}
 html[data-lang="en"] .chip span{margin-inline-end:0}
 /* English hero: a touch smaller and airier so the first screen is not crowded */
@@ -2230,7 +2233,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.4'));
+  foot.append(back,lo,edt,el('div','dshver','v5.5'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
