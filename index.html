@@ -503,8 +503,8 @@ body{background-image:radial-gradient(var(--line) 1.5px,transparent 1.6px);backg
 .cmarq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .ctrack{display:flex;width:max-content;animation:cm var(--d,40s) linear infinite;will-change:transform}
 .cmarq:hover .ctrack{animation-play-state:paused}
-.cset{display:flex;gap:44px;padding-inline-end:44px}
-.citem{flex:none;height:calc(var(--clienth,64px) + 12px);padding:0 12px;display:grid;place-items:center;font-weight:700;font-size:20px}
+.cset{display:flex;gap:44px;padding-inline-end:44px;align-items:center}
+.citem{flex:none;min-height:calc(var(--clienth,64px) + 12px);padding:0 12px;display:grid;place-items:center;font-weight:700;font-size:20px}
 .citem img{height:var(--clienth,64px);width:auto;max-width:calc(var(--clienth,64px) * 3.4);object-fit:contain;display:block}
 .citem .clogo{display:block;height:var(--clienth,64px);width:calc(var(--clienth,64px) * var(--ar,3));background:#141414;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
 html[data-theme="dark"] .citem .clogo{background:#fff}
@@ -1433,6 +1433,7 @@ const state=JSON.parse($('#data').textContent);
 
 
 function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];state.clients=Array.isArray(state.clients)?state.clients:[];
+  state.clients.forEach(c=>{if(c&&'size' in c){const v=parseInt(c.size,10);if(v>=24&&v<=180)c.size=v;else delete c.size}});
   state.social=(state.social&&typeof state.social==='object')?state.social:{};
   if(typeof state.social.instagram!=='string')state.social.instagram='';
   if(typeof state.social.behance!=='string')state.social.behance='';
@@ -2242,7 +2243,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.13'));
+  foot.append(back,lo,edt,el('div','dshver','v5.14'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2314,10 +2315,11 @@ function logoSrc(l){
 }
 function citem(c){
   const d=el('div','citem');
+  const h=Math.max(24,Math.min(180,parseInt(c&&c.size,10)||parseInt(state.stripSize,10)||64));
   const g=logoSrc(c.logo);
   if(g){
-    if(g.svg){const i=el('i','clogo');i.style.setProperty('--logo','url("'+g.url+'")');applySvgAspect(i,g.url);d.append(i)}
-    else{const i=el('img');i.src=g.url;i.alt=c.name||'';i.loading='lazy';d.append(i)}
+    if(g.svg){const i=el('i','clogo');i.style.setProperty('--logo','url("'+g.url+'")');i.style.height=h+'px';i.style.width='calc('+h+'px * var(--ar,3))';applySvgAspect(i,g.url);d.append(i)}
+    else{const i=el('img');i.src=g.url;i.alt=c.name||'';i.loading='lazy';i.style.height=h+'px';i.style.maxWidth=(h*3.4)+'px';d.append(i)}
   }
   else d.append(el('span',null,c.name||''));
   return d;
@@ -2999,7 +3001,7 @@ function clientsPanel(){
   szRng.value=String(state.stripSize||64);szRng.style.flex='1';szRng.style.padding='0';
   const szVal=el('b','sizeval',szRng.value+'px');
   szRng.oninput=()=>{state.stripSize=parseInt(szRng.value,10)||64;szVal.textContent=szRng.value+'px';mark();applyStripSize()};
-  szRow.append(el('span','note','حجم شعارات الشركات:'),szRng,szVal);
+  szRow.append(el('span','note','الحجم الافتراضي لكل الشعارات:'),szRng,szVal);
   r.append(szRow);
   state.clients.forEach((c,i)=>{
     const rw=el('div','crow'),th=el('div','cthumb');
@@ -3019,7 +3021,15 @@ function clientsPanel(){
     bt.append(up,uB,dB);
     if(c.logo){const rm=el('button','ib wide','إزالة الشعار');rm.type='button';rm.onclick=()=>{c.logo=null;mark();renderClients();renderAdmin()};bt.append(rm)}
     bt.append(del);
-    rw.append(th,ni,bt);r.append(rw)});
+    rw.append(th,ni,bt);r.append(rw);
+    const sRow=el('div','sizerow');
+    const sRng=el('input','rng');sRng.type='range';sRng.min='24';sRng.max='180';sRng.step='2';
+    sRng.value=String(parseInt(c.size,10)||parseInt(state.stripSize,10)||64);sRng.style.flex='1';sRng.style.padding='0';
+    const sVal=el('b','sizeval',sRng.value+'px');
+    sRng.oninput=()=>{c.size=parseInt(sRng.value,10)||64;sVal.textContent=sRng.value+'px';mark();renderClients()};
+    const sRst=ib('↺','رجّع هذا الشعار للحجم الافتراضي',()=>{delete c.size;mark();renderClients();renderAdmin()});
+    sRow.append(el('span','note','حجم «'+(c.name||'هذا الشعار')+'»:'),sRng,sVal,sRst);
+    r.append(sRow);});
   if(!state.clients.length)r.append(el('p','note','ما فيه شركات. اضغط "+ إضافة شركة".'));
   return r;
 }
