@@ -1388,7 +1388,11 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.ribbon=state.ribbon.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,40)).slice(0,14);
   state.hero=(state.hero&&typeof state.hero==='object'&&!Array.isArray(state.hero))?state.hero:{};
   ['l1','hi','l2','lead'].forEach(k=>{if(typeof state.hero[k]!=='string')state.hero[k]=HERO_DEFAULTS[k]});
-  ['cTitle','cHi','cLead'].forEach(k=>{if(typeof state.hero[k]!=='string'||(state.hero[k]&&!/^#[0-9a-f]{6}$/i.test(state.hero[k])))state.hero[k]=''});
+  state.hero.colors=(state.hero.colors&&typeof state.hero.colors==='object'&&!Array.isArray(state.hero.colors))?state.hero.colors:{};
+  ['light','wine','dark'].forEach(m=>{
+    const c=(state.hero.colors[m]&&typeof state.hero.colors[m]==='object')?state.hero.colors[m]:(state.hero.colors[m]={});
+    ['cTitle','cHi','cLead'].forEach(k=>{if(typeof c[k]!=='string'||(c[k]&&!/^#[0-9a-f]{6}$/i.test(c[k])))c[k]=''});
+  });
   if(state.ribbonDir!=='ltr'&&state.ribbonDir!=='rtl')state.ribbonDir='rtl';
   if(!state.ribbon.length)state.ribbon=RIBBON_DEFAULTS.slice();
   if(!Array.isArray(state.cats)||!state.cats.length)state.cats=CAT_DEFAULTS.map(c=>Object.assign({},c));
@@ -1510,7 +1514,7 @@ const HERO_DEFAULTS={
   hi:'تترك أثرًا',
   l2:'لا يُنسى',
   lead:'أنا MT، مصمم جرافيك أصمم شعارات وهويات وتصاميم سوشيال وبانرات ومطبوعات، وأحوّل الفكرة لشي تشوفه وتحس فيه.',
-  cTitle:'',cHi:'',cLead:''
+  colors:{light:{cTitle:'',cHi:'',cLead:''},wine:{cTitle:'',cHi:'',cLead:''},dark:{cTitle:'',cHi:'',cLead:''}}
 };
 const RIBBON_DEFAULTS=['هويات بصرية','شعارات','تصاميم سوشيال ميديا','بانرات وبوسترات','مطبوعات','تصميم تغليف','أغلفة ومنشورات'];
 norm();
@@ -1550,6 +1554,7 @@ function applyThemeColors(mode){
   TKEYS.forEach(k=>{const v=themeVal(mm,k);if(v)r.style.setProperty(TVARS[k],v)});
   r.style.setProperty('--pop',themeVal(mm,mm==='dark'?'accent2':'accent'));
   r.style.colorScheme=mm==='dark'?'dark':'light';
+  try{renderHeroCopy()}catch(e){}
 }
 window.__mtColors=applyThemeColors;
 
@@ -1702,6 +1707,8 @@ function renderBadges(){
   paint($('#badges'),list);
   paint($('#badges2'),list.slice().reverse());
 }
+const heroMode=()=>{const m=document.documentElement.getAttribute('data-theme');return (m==='wine'||m==='dark')?m:'light'};
+const heroColor=k=>{try{const c=(state.hero&&state.hero.colors&&state.hero.colors[heroMode()])||{};return c[k]||''}catch(e){return ''}};
 const hexOf=n=>{try{const m=getComputedStyle(n).color.match(/\d+/g);if(!m)return '';return '#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('')}catch(e){return ''}};
 function renderHeroCopy(){
   const h1=$('.hero h1'),lead=$('.hero .lead');
@@ -1712,9 +1719,9 @@ function renderHeroCopy(){
   const em=document.createElement('i');em.textContent=d.hi;h1.append(em);
   if(d.l2)h1.append(document.createTextNode(' '+d.l2));
   lead.textContent=d.lead;
-  h1.style.color=d.cTitle||'';
-  em.style.color=d.cHi||'';
-  lead.style.color=d.cLead||'';
+  h1.style.color=heroColor('cTitle');
+  em.style.color=heroColor('cHi');
+  lead.style.color=heroColor('cLead');
 }
 function renderHero(){
   const box=$('#slider');if(!box)return;
@@ -2137,7 +2144,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.7'));
+  foot.append(back,lo,edt,el('div','dshver','v5.8'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2283,31 +2290,46 @@ function heroPanel(){
 
   /* —— ألوان الكلام —— */
   const hcol=el('div','ahead');hcol.append(el('b',null,'ألوان كلام أول الصفحة'));r.append(hcol);
-  r.append(el('p','note','لو تبي كلمة وحدة ملوّنة بس: غيّر «لون الكلمة الملوّنة» واترك الباقي على الافتراضي. ولو تبي الكلام كله بلون واحد: حط نفس اللون في الثلاثة. اللون الافتراضي يتبع وضع الألوان (فاتح/بريفيو/داكن)، وزر ↺ يرجّع أي لون للافتراضي.'));
+  r.append(el('p','note','كل لون ينحفظ على وضعه: بدّل بين «فاتح · بريفيو · داكن» بالأزرار تحت، وحط لكل وضع اللون اللي يناسبه (مثلاً غامق في الفاتح وفاتح في الداكن) — كل وضع يحفظ لونه لحاله. لو تبي كلمة وحدة ملوّنة بس اختر «لون الكلمة الملوّنة» واترك الباقي افتراضي، ولو تبي الكلام كله بلون واحد حط نفس اللون في الثلاثة. زر ↺ يرجّع لون الوضع الحالي فقط.'));
+  const hmTabs=el('div','pick');
+  MODES.forEach(([k,label])=>{
+    const b=el('button','pk',label);b.type='button';
+    b.setAttribute('aria-pressed',String(heroMode()===k));
+    b.onclick=()=>{
+      const sw=document.querySelector('#themeMode button[data-mode="'+k+'"]');
+      if(sw)sw.click(); else applyThemeColors(k);
+      renderHeroCopy();renderAdmin();
+    };
+    hmTabs.append(b);
+  });
+  r.append(hmTabs);
   const h1n=$('.hero h1'),emn=$('.hero h1 i'),ldn=$('.hero .lead');
   const pick=(label,key,node)=>{
     const rw=el('div','trow');
     rw.append(el('span','albl',label));
-    const cur=hexOf(node)||'#1e1b4b';
+    const stored=(state.hero.colors[colorMode]||{})[key]||'';
+    const cur=stored||hexOf(node)||'#1e1b4b';
     const cp=el('input');cp.type='color';cp.value=cur;cp.setAttribute('aria-label',label);
     const hx=el('input','thex');hx.type='text';hx.dir='ltr';hx.maxLength=7;hx.autocomplete='off';hx.spellcheck=false;hx.value=cur;
     const set=v=>{
       if(!/^#[0-9a-f]{6}$/i.test(v))return false;
-      state.hero=state.hero||{};state.hero[key]=v.toLowerCase();
+      state.hero=state.hero||{};state.hero.colors=state.hero.colors||{};
+      state.hero.colors[colorMode]=state.hero.colors[colorMode]||{};
+      state.hero.colors[colorMode][key]=v.toLowerCase();
       cp.value=v.toLowerCase();hx.value=v.toLowerCase();mark();renderHeroCopy();return true;
     };
     cp.oninput=()=>set(cp.value);
     cp.onchange=()=>{if(set(cp.value))renderAdmin()};
     hx.oninput=()=>set(hx.value.trim());
     hx.onchange=()=>{if(set(hx.value.trim()))renderAdmin()};
-    const clr=ib('↺','رجّع هذا اللون للافتراضي',()=>{state.hero=state.hero||{};state.hero[key]='';mark();renderHeroCopy();renderAdmin()});
+    const clr=ib('↺','رجّع لون هذا الوضع للافتراضي',()=>{state.hero=state.hero||{};state.hero.colors=state.hero.colors||{};state.hero.colors[colorMode]=state.hero.colors[colorMode]||{};delete state.hero.colors[colorMode][key];mark();renderHeroCopy();renderAdmin()});
     rw.append(cp,hx,clr);
     return rw;
   };
   r.append(pick('لون العنوان','cTitle',h1n),pick('لون الكلمة الملوّنة','cHi',emn),pick('لون الوصف','cLead',ldn));
   const hb=el('div','abtns');
   const rsC=el('button','btn ghost','رجّع الكلام والألوان الافتراضية');rsC.type='button';
-  rsC.onclick=()=>{state.hero=Object.assign({},HERO_DEFAULTS);mark();renderHeroCopy();renderAdmin()};
+  rsC.onclick=()=>{state.hero=JSON.parse(JSON.stringify(HERO_DEFAULTS));mark();renderHeroCopy();renderAdmin()};
   hb.append(rsC);r.append(hb);
 
   /* —— مشاريع السلايدر —— */
