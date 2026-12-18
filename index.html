@@ -1386,6 +1386,10 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.badges.forEach(b=>{if(BADGE_SHAPES.every(x=>x[0]!==b.shape))b.shape='pill';if(typeof b.text!=='string')b.text='';if(b.icon&&BADGE_ICON_KEYS.indexOf(b.icon)<0)b.icon='';b.only=!!b.only;if(b.img&&!(b.img.id&&/^[0-9a-f]{32}$/.test(b.img.id)))b.img=null});
   if(!Array.isArray(state.ribbon)||!state.ribbon.length)state.ribbon=RIBBON_DEFAULTS.slice();
   state.ribbon=state.ribbon.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,40)).slice(0,14);
+  state.hero=(state.hero&&typeof state.hero==='object'&&!Array.isArray(state.hero))?state.hero:{};
+  ['l1','hi','l2','lead'].forEach(k=>{if(typeof state.hero[k]!=='string')state.hero[k]=HERO_DEFAULTS[k]});
+  ['cTitle','cHi','cLead'].forEach(k=>{if(typeof state.hero[k]!=='string'||(state.hero[k]&&!/^#[0-9a-f]{6}$/i.test(state.hero[k])))state.hero[k]=''});
+  if(state.ribbonDir!=='ltr'&&state.ribbonDir!=='rtl')state.ribbonDir='rtl';
   if(!state.ribbon.length)state.ribbon=RIBBON_DEFAULTS.slice();
   if(!Array.isArray(state.cats)||!state.cats.length)state.cats=CAT_DEFAULTS.map(c=>Object.assign({},c));
   state.cats=state.cats.filter(c=>c&&typeof c==='object'&&c.id);
@@ -1457,7 +1461,7 @@ const BADGE_DEFAULTS=[
   {id:'b3',text:'هوية كاملة',shape:'corner'},
   {id:'b4',text:'تنفيذ سريع',shape:'outline'}
 ];
-function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;if(d&&d.cats)state.cats=d.cats;if(d&&d.brand)state.brand=d.brand;if(d&&Array.isArray(d.faq))state.faq=d.faq;norm();applyThemeColors()}
+function setState(d){state.projects=d.projects;state.clients=d.clients;if(d&&d.social)state.social=d.social;if(d&&d.badges)state.badges=d.badges;if(d&&d.tags)state.tags=d.tags;if(d&&d.theme)state.theme=d.theme;if(d&&d.cats)state.cats=d.cats;if(d&&d.brand)state.brand=d.brand;if(d&&Array.isArray(d.faq))state.faq=d.faq;if(d&&d.hero&&typeof d.hero==='object')state.hero=d.hero;if(d&&(d.ribbonDir==='ltr'||d.ribbonDir==='rtl'))state.ribbonDir=d.ribbonDir;norm();applyThemeColors()}
 const CATS={brand:'هويات بصرية',web:'مواقع وتطبيقات',social:'سوشيال وبانرات',print:'كتب ومطبوعات'};
 const ICON_PATHS={
 design:'<path fill-rule="evenodd" d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2.1-.95 2.1-2.1 0-.55-.2-1.05-.55-1.45-.3-.35-.48-.8-.48-1.28 0-.95.77-1.72 1.72-1.72h2.9a3.9 3.9 0 0 0 3.9-3.9C21.6 6.1 17.3 2.8 12 2.8ZM7.7 9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3-3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm4.3 3.05a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z"/>',
@@ -1501,6 +1505,13 @@ const FAQ_DEFAULTS=[
  {id:'faq2',q:'كيف تمشي مراحل العمل؟',a:'نبدأ بفهم المطلوب والجمهور، بعدها أقدم لك المفهوم الأولي، وبعد ما تعتمده أنفذ وأسلم الملفات النهائية.'},
  {id:'faq3',q:'كيف الدفع؟',a:'اكتب هنا نظام الدفع اللي تبيه، مثلاً دفعة مقدمة ودفعة عند التسليم.'}
 ];
+const HERO_DEFAULTS={
+  l1:'هويات بصرية',
+  hi:'تترك أثرًا',
+  l2:'لا يُنسى',
+  lead:'أنا MT، مصمم جرافيك أصمم شعارات وهويات وتصاميم سوشيال وبانرات ومطبوعات، وأحوّل الفكرة لشي تشوفه وتحس فيه.',
+  cTitle:'',cHi:'',cLead:''
+};
 const RIBBON_DEFAULTS=['هويات بصرية','شعارات','تصاميم سوشيال ميديا','بانرات وبوسترات','مطبوعات','تصميم تغليف','أغلفة ومنشورات'];
 norm();
 const GR=['c1','c2','c3','c4','c5','c6','c7','c8'];
@@ -1691,6 +1702,20 @@ function renderBadges(){
   paint($('#badges'),list);
   paint($('#badges2'),list.slice().reverse());
 }
+const hexOf=n=>{try{const m=getComputedStyle(n).color.match(/\d+/g);if(!m)return '';return '#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('')}catch(e){return ''}};
+function renderHeroCopy(){
+  const h1=$('.hero h1'),lead=$('.hero .lead');
+  if(!h1||!lead)return;
+  const d=Object.assign({},HERO_DEFAULTS,state.hero||{});
+  h1.replaceChildren();
+  if(d.l1)h1.append(document.createTextNode(d.l1),document.createElement('br'));
+  const em=document.createElement('i');em.textContent=d.hi;h1.append(em);
+  if(d.l2)h1.append(document.createTextNode(' '+d.l2));
+  lead.textContent=d.lead;
+  h1.style.color=d.cTitle||'';
+  em.style.color=d.cHi||'';
+  lead.style.color=d.cLead||'';
+}
 function renderHero(){
   const box=$('#slider');if(!box)return;
   const dots=box.querySelector('.dots');
@@ -1842,7 +1867,7 @@ async function sync(){
   GH.branch=GH.branch||rp.default_branch;
   try{
     const t=await api('/contents/data.json?ref='+encodeURIComponent(GH.branch),{raw:true,headers:{Accept:'application/vnd.github.raw+json'}});
-    setState(JSON.parse(t));renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();renderLogo();renderFavicon();renderRibbon();
+    setState(JSON.parse(t));renderGrid();renderTabs();renderClients();renderHero();renderHeroCopy();renderAccounts();renderBadges();renderLogo();renderFavicon();renderRibbon();
   }catch(e){if(e.status!==404)throw e}
   synced=true;
 }
@@ -2112,7 +2137,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.6'));
+  foot.append(back,lo,edt,el('div','dshver','v5.7'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2194,6 +2219,7 @@ function renderRibbon(){
   const box=document.getElementById('ribbon');if(!box)return;
   const inner=box.firstElementChild||box.appendChild(el('div'));
   const words=(state.ribbon&&state.ribbon.length)?state.ribbon:RIBBON_DEFAULTS;
+  inner.style.animationDirection=(state.ribbonDir==='ltr')?'reverse':'normal';
   inner.replaceChildren();
   for(let k=0;k<4;k++)words.forEach(w=>inner.append(el('span',null,w)));
 }
@@ -2233,7 +2259,59 @@ function renderClients(){
   t.style.setProperty('--d',Math.max(60,Math.round(w/26))+'s');
 }
 function heroPanel(){
-  const r=el('div','arow'),h=el('div','ahead');
+  const r=el('div','arow');
+
+  /* —— كلام أول الصفحة —— */
+  const hc=el('div','ahead');hc.append(el('b',null,'كلام أول الصفحة'));r.append(hc);
+  r.append(el('p','note','النص اللي يطلع أول الصفحة: السطر الأول، ثم كلمة ملوّنة في السطر الثاني، ثم باقي السطر، وتحتها الوصف. التعديل يظهر فورًا في الصفحة، ويوصل للزوار بعد «حفظ ونشر».'));
+  const grid=el('div','fqgrid');
+  const mk=(label,key,ph,multi)=>{
+    const box=el('label','fqfield');
+    box.append(el('span','note',label));
+    const inp=el(multi?'textarea':'input');
+    inp.value=(state.hero&&state.hero[key])||'';inp.placeholder=ph||'';if(multi)inp.rows=3;
+    inp.oninput=()=>{state.hero=state.hero||{};state.hero[key]=inp.value;mark();renderHeroCopy()};
+    box.append(inp);return box;
+  };
+  grid.append(
+    mk('السطر الأول','l1','هويات بصرية'),
+    mk('الكلمة الملوّنة','hi','تترك أثرًا'),
+    mk('باقي السطر الثاني','l2','لا يُنسى'),
+    mk('الوصف تحت العنوان','lead','',true)
+  );
+  r.append(grid);
+
+  /* —— ألوان الكلام —— */
+  const hcol=el('div','ahead');hcol.append(el('b',null,'ألوان كلام أول الصفحة'));r.append(hcol);
+  r.append(el('p','note','لو تبي كلمة وحدة ملوّنة بس: غيّر «لون الكلمة الملوّنة» واترك الباقي على الافتراضي. ولو تبي الكلام كله بلون واحد: حط نفس اللون في الثلاثة. اللون الافتراضي يتبع وضع الألوان (فاتح/بريفيو/داكن)، وزر ↺ يرجّع أي لون للافتراضي.'));
+  const h1n=$('.hero h1'),emn=$('.hero h1 i'),ldn=$('.hero .lead');
+  const pick=(label,key,node)=>{
+    const rw=el('div','trow');
+    rw.append(el('span','albl',label));
+    const cur=hexOf(node)||'#1e1b4b';
+    const cp=el('input');cp.type='color';cp.value=cur;cp.setAttribute('aria-label',label);
+    const hx=el('input','thex');hx.type='text';hx.dir='ltr';hx.maxLength=7;hx.autocomplete='off';hx.spellcheck=false;hx.value=cur;
+    const set=v=>{
+      if(!/^#[0-9a-f]{6}$/i.test(v))return false;
+      state.hero=state.hero||{};state.hero[key]=v.toLowerCase();
+      cp.value=v.toLowerCase();hx.value=v.toLowerCase();mark();renderHeroCopy();return true;
+    };
+    cp.oninput=()=>set(cp.value);
+    cp.onchange=()=>{if(set(cp.value))renderAdmin()};
+    hx.oninput=()=>set(hx.value.trim());
+    hx.onchange=()=>{if(set(hx.value.trim()))renderAdmin()};
+    const clr=ib('↺','رجّع هذا اللون للافتراضي',()=>{state.hero=state.hero||{};state.hero[key]='';mark();renderHeroCopy();renderAdmin()});
+    rw.append(cp,hx,clr);
+    return rw;
+  };
+  r.append(pick('لون العنوان','cTitle',h1n),pick('لون الكلمة الملوّنة','cHi',emn),pick('لون الوصف','cLead',ldn));
+  const hb=el('div','abtns');
+  const rsC=el('button','btn ghost','رجّع الكلام والألوان الافتراضية');rsC.type='button';
+  rsC.onclick=()=>{state.hero=Object.assign({},HERO_DEFAULTS);mark();renderHeroCopy();renderAdmin()};
+  hb.append(rsC);r.append(hb);
+
+  /* —— مشاريع السلايدر —— */
+  const h=el('div','ahead');
   h.append(el('b',null,'مشاريع الواجهة (الهيرو)'));r.append(h);
   r.append(el('p','note','اختر المشاريع اللي تظهر بالسلايدر أعلى الموقع. الأفضل من ٣ إلى ٥ مشاريع، وترتيب ظهورها حسب ترتيب المشاريع بالأسفل (غيّره بأزرار الأسهم ↑ ↓ عند كل مشروع). إذا ما اخترت أي مشروع، يظهر أول ٣ مشاريع تلقائيًا.'));
   const pk=el('div','pick');
@@ -2454,6 +2532,16 @@ function ribbonPanel(){
     state.ribbon.push('عبارة جديدة');mark();renderRibbon();renderAdmin();
   };
   h.append(el('b',null,'الشريط المائل المتحرك'),add);r.append(h);
+  const drow=el('div','trow');
+  drow.append(el('span','albl','اتجاه الحركة'));
+  const dseg=el('div','pick');
+  [['rtl','→ لليمين'],['ltr','← لليسار']].forEach(([v,lab])=>{
+    const b=el('button','pk',lab);b.type='button';
+    b.setAttribute('aria-pressed',state.ribbonDir===v);
+    b.onclick=()=>{state.ribbonDir=v;mark();renderRibbon();[...dseg.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+    dseg.append(b);
+  });
+  drow.append(dseg);r.append(drow);
   r.append(el('p','note','كل عبارة في سطر: عدّل النص، رتّب بـ«↑ فوق / ↓ تحت» (الأول يطلع أول)، واحذف بـ«حذف». خلّ العبارة قصيرة (كلمتين إلى أربع) — الشريط يتكرر تلقائيًا على عرض الشاشة.'));
   (state.ribbon||[]).forEach((w,i)=>{
     const rw=el('div','crow');
@@ -2818,7 +2906,7 @@ async function save(){
       tree.push({path:'images/'+id+'.'+((pending[id]&&pending[id].ext)||'webp'),mode:'100644',type:'blob',sha:bl.sha});
     }
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq,hero:state.hero,ribbonDir:state.ribbonDir},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     /* Keep the embedded fallback JSON in index.html in sync so the static
@@ -2862,7 +2950,7 @@ document.addEventListener('click',e=>{
 });
 (async()=>{
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
-  renderGrid();renderTabs();renderClients();renderHero();renderAccounts();renderBadges();renderLogo();renderFavicon();renderRibbon();renderFaq();
+  renderGrid();renderTabs();renderClients();renderHero();renderHeroCopy();renderAccounts();renderBadges();renderLogo();renderFavicon();renderRibbon();renderFaq();
   /* scroll reveal */
   const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .tags-strip');
   if('IntersectionObserver' in window){
