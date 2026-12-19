@@ -2,7 +2,7 @@
  "projects": [
   {
    "id": "pmxn9133c",
-   "title": "خيال | هوية بصرية",
+   "title": "خيال | استوديو ابداعي",
    "desc": "خيال هي استوديو تصميم ",
    "cat": "brand",
    "icons": [
@@ -444,7 +444,7 @@
   "layout": "logo",
   "fit": "fill",
   "dim": 45,
-  "v": 14,
+  "v": 15,
   "touched": true
  }
 }
