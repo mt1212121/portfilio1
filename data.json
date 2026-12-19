@@ -435,13 +435,13 @@
  },
  "stripSize": 64,
  "og": {
-  "src": null,
+  "src": "a49bd9558d0704e596c681e7e6139882",
   "caption": "MT",
   "sub": "GRAPHIC DESIGNER",
   "align": "center",
   "fit": "fill",
   "dim": 45,
-  "v": 4,
+  "v": 5,
   "touched": true
  }
 }
