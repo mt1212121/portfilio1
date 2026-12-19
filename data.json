@@ -215,21 +215,24 @@
    "logo": {
     "id": "1ee53c3172f61edb7132e2593a8c6906",
     "ext": "svg"
-   }
+   },
+   "size": 130
   },
   {
    "id": "cmxlsnab9",
-   "name": "VERTEX",
+   "name": "KHIAL",
    "logo": {
     "id": "407b85e7ca183adf0eae3786d6137897",
     "ext": "svg"
-   }
+   },
+   "size": 50
   },
   {
    "id": "cmxlsndx7",
-   "name": "BLUEPEAK",
+   "name": "MALATH",
    "logo": {
-    "id": "0ecc733f3b5e33840a9335228dfba8f8"
+    "id": "8e016e10dc40f03caa2a8f134b7a504b",
+    "ext": "svg"
    }
   },
   {
@@ -433,7 +436,7 @@
    "كتب ومطبوعات"
   ]
  },
- "stripSize": 64,
+ "stripSize": 66,
  "og": {
   "src": "a49bd9558d0704e596c681e7e6139882",
   "caption": "MT",
@@ -442,7 +445,7 @@
   "layout": "logo",
   "fit": "fill",
   "dim": 45,
-  "v": 11,
+  "v": 12,
   "touched": true
  }
 }
