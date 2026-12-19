@@ -433,5 +433,14 @@
    "كتب ومطبوعات"
   ]
  },
- "stripSize": 64
+ "stripSize": 64,
+ "og": {
+  "src": null,
+  "caption": "MT",
+  "sub": "GRAPHIC DESIGNER",
+  "align": "left",
+  "dim": 45,
+  "v": 2,
+  "touched": true
+ }
 }
