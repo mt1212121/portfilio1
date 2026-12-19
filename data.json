@@ -437,14 +437,14 @@
  },
  "stripSize": 48,
  "og": {
-  "src": "a49bd9558d0704e596c681e7e6139882",
+  "src": "4cdec8fa099c2c094e6ac613765e4fec",
   "caption": "MT",
   "sub": "مرحبا انا MT مصمم قرافيك ينقل مشروعك لمستوى ثاني",
   "align": "center",
-  "layout": "logo",
+  "layout": "photo",
   "fit": "fill",
-  "dim": 45,
-  "v": 15,
+  "dim": 0,
+  "v": 16,
   "touched": true
  }
 }
