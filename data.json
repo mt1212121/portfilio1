@@ -237,10 +237,12 @@
   },
   {
    "id": "cmxlsny5j",
-   "name": "LUMINA",
+   "name": "NUZUL",
    "logo": {
-    "id": "1d3afd1e910a78e6bb563331c5f51652"
-   }
+    "id": "f7749e731740f4a7a9fe360a0d5f167c",
+    "ext": "svg"
+   },
+   "size": 40
   }
  ],
  "social": {
@@ -445,7 +447,7 @@
   "layout": "logo",
   "fit": "fill",
   "dim": 45,
-  "v": 12,
+  "v": 13,
   "touched": true
  }
 }
