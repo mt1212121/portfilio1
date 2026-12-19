@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /data.json
 
-Sitemap: https://mt1212121.github.io/portfilio1/sitemap.xml
+Sitemap: https://portfilio1-zeta.vercel.app/sitemap.xml
