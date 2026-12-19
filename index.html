@@ -2292,7 +2292,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.20'));
+  foot.append(back,lo,edt,el('div','dshver','v5.21'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2811,7 +2811,7 @@ async function ogRender(cv,w,h){
 }
 async function ogBlob(w,h){
   const cv=document.createElement('canvas');cv.width=w||1200;cv.height=h||630;
-  await ogRender(cv,cv.width,cv.height);
+  try{await ogRender(cv,cv.width,cv.height)}catch(e){console.error('ogRender',e);return null}
   return await new Promise(r=>{try{cv.toBlob(b=>r(b),'image/png')}catch(e){r(null)}});
 }
 function ogPanel(){
@@ -3480,29 +3480,60 @@ async function shrink(f,max){
 async function save(){
   if(DEMO){if(statusEl)statusEl.textContent='وضع العرض — النشر معطّل. افتح اللوحة بربط التوكن عشان تنشر.';return}
   saveBtn.disabled=true;statusEl.textContent='جاري النشر...';
+  let stage='';
   try{
+    stage='تجهيز البيانات';
     const used=new Set(),u=x=>{if(x&&x.id)used.add(x.id)};
     state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));u(state.brand&&state.brand.logo);u(state.brand&&state.brand.favicon);u(state.brand&&state.brand.dlogo);u(state.og&&state.og.src);
     const todo=Object.keys(pending).filter(id=>!pending[id].saved&&used.has(id));
-    const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+    const b64=async blob=>{
+      try{
+        if(blob&&typeof blob.arrayBuffer==='function'){
+          const u8=new Uint8Array(await blob.arrayBuffer());
+          let out='';const CH=0x8000;
+          for(let i=0;i<u8.length;i+=CH)out+=String.fromCharCode.apply(null,u8.subarray(i,i+CH));
+          return btoa(out);
+        }
+      }catch(e){}
+      return await new Promise((res,rej)=>{
+        const r=new FileReader();
+        r.onload=()=>res(String(r.result).split(',')[1]);
+        r.onerror=()=>rej(new Error('تعذر قراءة ملف الصورة (جرّب صيغة PNG أو JPG)'));
+        try{r.readAsDataURL(blob)}catch(e){rej(new Error('ملف الصورة غير صالح'))}
+      });
+    };
     const tree=[];
+    stage='رفع الصور';
+    let skipped=0;
     for(const id of todo){
       statusEl.textContent='جاري رفع الصور ('+(tree.length+1)+' من '+todo.length+')...';
-      const bl=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(pending[id].blob),encoding:'base64'})});
-      tree.push({path:'images/'+id+'.'+((pending[id]&&pending[id].ext)||'webp'),mode:'100644',type:'blob',sha:bl.sha});
+      try{
+        const bl=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(pending[id].blob),encoding:'base64'})});
+        if(!bl||!bl.sha)throw new Error('رد غير متوقع من جيت هب');
+        tree.push({path:'images/'+id+'.'+((pending[id]&&pending[id].ext)||'webp'),mode:'100644',type:'blob',sha:bl.sha});
+      }catch(e){skipped++;console.error('image upload failed',id,e)}
     }
+    stage='حفظ البيانات';
     if(state.og&&state.og.touched)state.og.v=(Math.max(1,parseInt(state.og.v,10)||1))+1;
     statusEl.textContent='جاري حفظ البيانات...';
     const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq,hero:state.hero,ribbonDir:state.ribbonDir,services:state.services,account:state.account,stripSize:state.stripSize,og:state.og},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
+    let ogWarn='';
     if(state.og&&state.og.touched){
-      statusEl.textContent='جاري توليد صورة المشاركة...';
-      const ob=await ogBlob(1200,630);
-      if(!ob)throw new Error('المتصفح ما قدر يولّد صورة المشاركة — جرّب متصفح آخر أو ارفع صورة من زر «تنزيل الكرت».');
-      const obb=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(ob),encoding:'base64'})});
-      tree.push({path:'images/og-cover.png',mode:'100644',type:'blob',sha:obb.sha});
+      try{
+        statusEl.textContent='جاري توليد صورة المشاركة...';
+        const ob=await ogBlob(1200,630);
+        if(!ob)throw new Error('المتصفح ما قدر يرسم الصورة');
+        const obb=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(ob),encoding:'base64'})});
+        if(!obb||!obb.sha)throw new Error('رد غير متوقع من جيت هب أثناء رفع الكرت');
+        tree.push({path:'images/og-cover.png',mode:'100644',type:'blob',sha:obb.sha});
+      }catch(e){
+        ogWarn=' — لكن صورة المشاركة ما تحدّثت: '+((e&&e.message)||'خطأ غير معروف');
+        console.error('og card failed',e);
+      }
     }
+    stage='تحديث الملف الرئيسي';
     /* Keep the embedded fallback JSON in index.html in sync so the static
        page never serves a stale copy of the content. */
     try{
@@ -3533,8 +3564,28 @@ async function save(){
       catch(e){if(e.status!==422||attempt===3)throw e;statusEl.textContent='تحدّث الفرع أثناء النشر، جاري إعادة المحاولة ('+(attempt+1)+' من 3)...'}
     }
     todo.forEach(id=>{pending[id].saved=true});dirty=false;refreshAll();
-    statusEl.textContent='تم الحفظ. التغييرات تظهر للزوار خلال دقيقة أو دقيقتين.';
-  }catch(e){statusEl.textContent='تعذر النشر: '+e.message;saveBtn.disabled=false}
+    statusEl.textContent='تم الحفظ. التغييرات تظهر للزوار خلال دقيقة أو دقيقتين.'+(skipped?(' — '+skipped+' صورة ما رفعت (جرّب رفعها بصيغة PNG أو JPG)'):'')+ogWarn;
+  }catch(e){
+    let msg='';
+    if(e){
+      if(typeof e==='string')msg=e;
+      else if(e.message)msg=e.message;
+      else if(e.reason&&e.reason.message)msg=e.reason.message;
+      else if(e.name&&e.name!=='Error')msg=e.name;
+    }
+    if(!msg)msg='خطأ غير معروف';
+    statusEl.textContent='تعذر النشر'+(stage?(' أثناء «'+stage+'»'):'')+': '+msg;
+    saveBtn.disabled=false;
+    console.error('publish failed',e);
+    try{
+      if(statusEl&&statusEl.parentNode){
+        const det=String((e&&(e.stack||e.name))||'')+' | stage='+stage+' | msg='+msg;
+        const cp=el('button','ib','نسخ التفاصيل');cp.type='button';
+        cp.onclick=async()=>{try{await navigator.clipboard.writeText(det);cp.textContent='تم النسخ'}catch(err){cp.textContent='تعذر النسخ'}};
+        statusEl.parentNode.insertBefore(cp,statusEl.nextSibling);
+      }
+    }catch(err){}
+  }
 }
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
