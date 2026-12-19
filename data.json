@@ -438,9 +438,10 @@
   "src": null,
   "caption": "MT",
   "sub": "GRAPHIC DESIGNER",
-  "align": "left",
+  "align": "center",
+  "fit": "fill",
   "dim": 45,
-  "v": 3,
+  "v": 4,
   "touched": true
  }
 }
