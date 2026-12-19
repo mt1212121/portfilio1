@@ -24,14 +24,14 @@ window.addEventListener('unhandledrejection',function(e){
 <meta property="og:title" content="MT — هويات بصرية تترك أثرًا">
 <meta property="og:description" content="مصمم جرافيك أصمم الهويات البصرية والتصاميم الإعلانية والمواقع — أعمال مختارة وتواصل مباشر.">
 <meta property="og:url" content="https://portfilio1-zeta.vercel.app/">
-<meta property="og:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png?v=7">
+<meta property="og:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png?v=8">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MT — هويات بصرية تترك أثرًا">
 <meta name="twitter:description" content="مصمم جرافيك: هويات بصرية، تصاميم سوشيال، بانرات، ومواقع.">
-<meta name="twitter:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png?v=7">
+<meta name="twitter:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png?v=8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236d4aff%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2714%27 font-family=%27sans-serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EMT%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/thmanyahsans-regular.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="fonts/thmanyahsans-bold.woff2" as="font" type="font/woff2" crossorigin="">
@@ -284,15 +284,6 @@ section{padding:64px 0}
 .logo .mk.ar{width:calc(var(--logoh) * var(--ar,1));height:var(--logoh);max-width:calc(var(--logoh) * 4);flex:none;-webkit-mask-size:calc(100% * var(--logoz)) auto;mask-size:calc(100% * var(--logoz)) auto;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-origin:content-box;mask-origin:content-box}
 @media(max-width:720px){.mkimg{height:calc(var(--logoh) * .72)}.logo .mk{width:calc(var(--logoh) * .72);height:calc(var(--logoh) * .72)}.logo .mk.ar{width:calc(var(--logoh) * .72 * var(--ar,1));height:calc(var(--logoh) * .72)}nav{min-height:58px}}
 .brow{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
-.ogprev{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0b0b0f;margin:0 0 14px;max-width:720px}
-.ogprev canvas{display:block;width:100%;height:auto}
-.ogrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
-.ogthumbs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.ogthumbs button{width:88px;height:57px;padding:0;border-radius:10px;border:2px solid var(--line);background:var(--bg);overflow:hidden;cursor:pointer;transition:border-color .18s}
-.ogthumbs button:hover{border-color:var(--muted)}
-.ogthumbs button[aria-pressed="true"]{border-color:var(--accent)}
-.ogthumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.ogthumbs button.none{display:grid;place-items:center;font-size:11.5px;color:var(--muted);line-height:1.3}
 .bcell{flex:1 1 280px;display:grid;gap:9px;min-width:0}
 .bcell>b{font-size:14px}
 .boxprev{display:grid;place-items:center;height:96px;border-radius:16px;border:1px dashed var(--line);background:repeating-conic-gradient(#0000 0% 25%,color-mix(in srgb,var(--line) 45%,transparent) 0% 50%) 50%/18px 18px}
@@ -1452,18 +1443,7 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
    "كتب ومطبوعات"
   ]
  },
- "stripSize": 64,
- "og": {
-  "src": "a49bd9558d0704e596c681e7e6139882",
-  "caption": "",
-  "sub": "",
-  "align": "center",
-  "fit": "fill",
-  "dim": 45,
-  "v": 7,
-  "touched": true,
-  "layout": "logo"
- }
+ "stripSize": 64
 }</script>
 <script>
 (()=>{
@@ -1511,15 +1491,6 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.projects.forEach(p=>{if(!state.cats.some(c=>c.id===p.cat)){const d=CAT_DEFAULTS.find(x=>x.id===p.cat);state.cats.push({id:p.cat||'brand',name:(d&&d.name)||'قسم',hidden:false})}});
   state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};state.brand.side=(state.brand.side==='right')?'right':'flip';state.brand.size=Math.max(24,Math.min(160,parseInt(state.brand.size,10)||40));
   state.stripSize=Math.max(40,Math.min(140,parseInt(state.stripSize,10)||64));
-  const _og=(state.og&&typeof state.og==='object')?state.og:{};
-  state.og={src:(typeof _og.src==='string'&&/^[0-9a-f]{32}$/.test(_og.src))?_og.src:null,
-    caption:String(_og.caption==null?'MT':_og.caption).slice(0,42),
-    sub:String(_og.sub==null?'GRAPHIC DESIGNER':_og.sub).slice(0,56),
-    align:['right','center','left'].indexOf(_og.align)>=0?_og.align:'right',
-    layout:(_og.layout==='photo')?'photo':'logo',
-    fit:(_og.fit==='whole')?'whole':'fill',
-    dim:Math.max(0,Math.min(85,Number.isFinite(+_og.dim)?Math.round(+_og.dim):45)),
-    v:Math.max(1,parseInt(_og.v,10)||1),touched:!!_og.touched};
   if(!Array.isArray(state.faq)||!state.faq.length)state.faq=FAQ_DEFAULTS.map(x=>Object.assign({},x));
   state.faq=state.faq.filter(x=>x&&typeof x==='object');
   state.faq.forEach(x=>{if(typeof x.id!=='string'||!x.id)x.id='faq'+Math.random().toString(36).slice(2,7);
@@ -2292,7 +2263,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.22'));
+  foot.append(back,lo,edt,el('div','dshver','v5.23'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2632,298 +2603,6 @@ function brandCell(title,key,specTxt){
   const sp=el('p','bspec');sp.textContent=specTxt;c.append(sp);
   return c;
 }
-const SITE_URL='https://portfilio1-zeta.vercel.app/';
-function ogState(){if(!state.og||typeof state.og!=='object')state.og={src:null,caption:'MT',sub:'GRAPHIC DESIGNER',align:'right',dim:45,v:1,touched:false};return state.og}
-const OG_BG='#0b0b0f',OG_ACCENT='#6d4aff';
-function ogAccent(){
-  try{
-    const v=(getComputedStyle(document.documentElement).getPropertyValue('--accent')||'').trim();
-    if(/^#[0-9a-fA-F]{3,8}$/.test(v)||/^rgba?\(/.test(v))return v;
-  }catch(e){}
-  return OG_ACCENT;
-}
-function ogRGBA(hex,a){
-  const m=/^#([0-9a-fA-F]{6})$/.exec(hex);
-  if(!m)return 'rgba(109,74,255,'+a+')';
-  const n=parseInt(m[1],16);
-  return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
-}
-const ogCache={};
-function ogPhoto(id){
-  if(!id||!okId(id))return Promise.resolve(null);
-  if(ogCache[id])return ogCache[id];
-  ogCache[id]=new Promise(res=>{
-    let done=false;
-    const fin=v=>{if(done)return;done=true;clearTimeout(t);res(v)};
-    const t=setTimeout(()=>fin(null),6000);
-    const im=new Image();
-    im.onload=()=>fin((im.naturalWidth||im.width)?im:null);
-    im.onerror=()=>fin(null);
-    im.src=img(id);
-  });
-  return ogCache[id];
-}
-function ogFit(x,fam,weight,text,size,min,maxW){
-  const set=v=>{x.font=weight+' '+v+'px '+fam};
-  let fs=size;set(fs);
-  while(fs>min&&x.measureText(text).width>maxW){fs-=2;set(fs)}
-  let t=String(text);
-  if(x.measureText(t).width>maxW){
-    while(t.length>1&&x.measureText(t+'…').width>maxW)t=t.slice(0,-1);
-    t=t+'…';set(fs);
-  }
-  return {size:fs,text:t};
-}
-async function ogLogoSpec(){
-  const b=(state.brand&&state.brand.logo)||null;
-  if(!b||!okId(b.id))return null;
-  const url=img(b.id);
-  let ar=0;
-  if(b.ext==='svg'){
-    try{
-      const t=await (await fetch(url,{cache:'force-cache'})).text();
-      const m=/viewBox\s*=\s*["']([0-9.\-+\s,]+)["']/i.exec(t||'');
-      if(m){const q=m[1].trim().split(/[\s,]+/).map(Number);if(q.length>=4&&q[2]>0&&q[3]>0)ar=q[2]/q[3]}
-    }catch(e){}
-  }
-  const im=await ogPhoto(b.id);
-  if(!im)return null;
-  if(!ar||!isFinite(ar))ar=(im.naturalWidth&&im.naturalHeight)?(im.naturalWidth/im.naturalHeight):1;
-  return {im,ar,svg:b.ext==='svg'};
-}
-async function ogLogoCanvas(k){
-  const spec=await ogLogoSpec();
-  if(!spec)return null;
-  const H=Math.round(150*k);
-  let W=Math.max(16,Math.round(H*spec.ar));
-  if(W>Math.round(900*k)){W=Math.round(900*k)}
-  const H2=Math.max(16,Math.round(W/spec.ar));
-  const c=document.createElement('canvas');c.width=W;c.height=H2;
-  const x=c.getContext&&c.getContext('2d');
-  if(!x)return null;
-  x.clearRect(0,0,W,H2);
-  x.drawImage(spec.im,0,0,W,H2);
-  if(spec.svg){x.globalCompositeOperation='source-in';x.fillStyle='#ffffff';x.fillRect(0,0,W,H2);x.globalCompositeOperation='source-over'}
-  return {cv:c,W,H:H2};
-}
-function ogDraw(x,w,h,o,k){
-  const ac=ogAccent(),pad=Math.round(84*k),maxW=w-pad*2;
-  x.clearRect(0,0,w,h);
-  x.fillStyle=OG_BG;x.fillRect(0,0,w,h);
-  if(o.photo){
-    const iw=o.photo.naturalWidth||o.photo.width,ih=o.photo.naturalHeight||o.photo.height;
-    const sc=Math.max(w/iw,h/ih),dw=iw*sc,dh=ih*sc;
-    x.drawImage(o.photo,(w-dw)/2,(h-dh)/2,dw,dh);
-    if(o.fit==='whole'){
-      x.fillStyle='rgba(6,6,10,.72)';x.fillRect(0,0,w,h);
-      const s2=Math.min(w/iw,h/ih),w2=iw*s2,h2=ih*s2;
-      x.drawImage(o.photo,(w-w2)/2,(h-h2)/2,w2,h2);
-    }
-    const dim=Math.max(.22,Math.min(.85,o.dim/100));
-    const sg=x.createLinearGradient(0,h*0.26,0,h);
-    sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(1,'rgba(0,0,0,'+dim+')');
-    x.fillStyle=sg;x.fillRect(0,0,w,h);
-  }else{
-    const g=x.createRadialGradient(w*0.86,-h*0.12,0,w*0.86,-h*0.12,w*0.72);
-    g.addColorStop(0,ogRGBA(ac,.30));g.addColorStop(1,ogRGBA(ac,0));
-    x.fillStyle=g;x.fillRect(0,0,w,h);
-    const vg=x.createLinearGradient(0,h*0.55,0,h);
-    vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');
-    x.fillStyle=vg;x.fillRect(0,0,w,h);
-  }
-  const fam=(getComputedStyle(document.body).fontFamily||'system-ui,sans-serif');
-  if((o.layout||'logo')==='logo'){
-    const pad2=Math.round(84*k),maxW2=w-pad2*2,barH2=Math.max(6,Math.round(12*k)),barW2=Math.round(118*k);
-    const al2=o.align==='center'?'center':(o.align==='left'?'left':'right');
-    const tx2=al2==='center'?w/2:(al2==='left'?pad2:w-pad2);
-    const rtlCap2=/[\u0600-\u06FF]/.test(o.caption||''),rtlSub2=/[\u0600-\u06FF]/.test(o.sub||'');
-    const fCap=o.caption?ogFit(x,fam,'800',o.caption,Math.round(92*k),Math.round(40*k),maxW2):null;
-    const fSub=o.sub?ogFit(x,fam,'600',o.sub,Math.round(30*k),Math.round(19*k),maxW2):null;
-    const hCap=fCap?Math.round(fCap.size*0.98):0;
-    const hSub=fSub?Math.round(fSub.size*1.2):0;
-    const gapCap=Math.round(34*k),gapBar=Math.round(28*k),gapSub=Math.round(26*k);
-    let total=0;
-    if(o.logo)total+=o.logo.H;
-    if(fCap)total+=gapCap+hCap;
-    total+=gapBar+barH2;
-    if(fSub)total+=gapSub+hSub;
-    let y=Math.max(Math.round(46*k),Math.round((h-total)/2));
-    if(o.logo){
-      const lw=o.logo.W,lh=o.logo.H;
-      const lx=al2==='center'?(w-lw)/2:(al2==='left'?pad2:w-pad2-lw);
-      x.drawImage(o.logo.cv,lx,y,lw,lh);
-      y+=lh;
-    }
-    if(fCap){
-      y+=gapCap;
-      x.font='800 '+fCap.size+'px '+fam;x.textAlign=al2;x.direction=rtlCap2?'rtl':'ltr';
-      x.fillStyle='#ffffff';x.fillText(fCap.text,tx2,y+Math.round(fCap.size*0.80));
-      y+=hCap;
-    }
-    y+=gapBar;
-    x.fillStyle=ac;
-    x.fillRect(al2==='center'?(w-barW2)/2:(al2==='left'?pad2:w-pad2-barW2),y,barW2,barH2);
-    y+=barH2;
-    if(fSub){
-      y+=gapSub;
-      x.font='600 '+fSub.size+'px '+fam;x.textAlign=al2;x.direction=rtlSub2?'rtl':'ltr';
-      try{x.letterSpacing=(rtlSub2?'0':Math.round(5*k)+'px')}catch(e){}
-      x.fillStyle='rgba(255,255,255,.80)';x.fillText(fSub.text,tx2,y+Math.round(fSub.size*0.80));
-      try{x.letterSpacing='0px'}catch(e){}
-    }
-    return;
-  }
-  const al=o.align==='center'?'center':(o.align==='left'?'left':'right');
-  const tx=al==='center'?w/2:(al==='left'?pad:w-pad);
-  const barH=Math.max(6,Math.round(12*k)),barW=Math.round(118*k);
-  const subY=h-pad;
-  const barY=subY-Math.round(48*k)-barH;
-  const fCap=o.caption?ogFit(x,fam,'800',o.caption,Math.round(126*k),Math.round(46*k),maxW):null;
-  const rtlCap=/[\u0600-\u06FF]/.test(o.caption||'');
-  const capY=barY-(fCap?Math.round(fCap.size*(rtlCap?0.46:0.30))+Math.round(14*k):0);
-  x.textAlign=al;x.textBaseline='alphabetic';
-  x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=Math.round(26*k);
-  if(fCap){
-    x.font='800 '+fCap.size+'px '+fam;
-    x.direction=/[\u0600-\u06FF]/.test(o.caption)?'rtl':'ltr';
-    x.fillStyle='#ffffff';x.fillText(fCap.text,tx,capY);
-  }
-  if(o.sub){
-    const f=ogFit(x,fam,'600',o.sub,Math.round(30*k),Math.round(20*k),maxW);
-    const rtlSub=/[\u0600-\u06FF]/.test(o.sub);
-    x.direction=rtlSub?'rtl':'ltr';
-    try{x.letterSpacing=(rtlSub?'0':Math.round(5*k)+'px')}catch(e){}
-    x.fillStyle='rgba(255,255,255,.82)';x.fillText(f.text,tx,subY);
-    try{x.letterSpacing='0px'}catch(e){}
-  }
-  x.shadowBlur=0;
-  x.fillStyle=ac;
-  x.fillRect(al==='center'?(w-barW)/2:(al==='left'?pad:w-pad-barW),barY,barW,barH);
-}
-async function ogRender(cv,w,h){
-  const x=cv.getContext&&cv.getContext('2d');
-  if(!x)return cv;
-  const o=ogState(),k=w/1200;
-  const logo=((o.layout||'logo')==='logo')?await ogLogoCanvas(k):null;
-  const ph=(o.layout==='photo')?await ogPhoto(o.src):null;
-  ogDraw(x,w,h,Object.assign({},o,{photo:ph,logo}),k);
-  return cv;
-}
-async function ogBlob(w,h){
-  const cv=document.createElement('canvas');cv.width=w||1200;cv.height=h||630;
-  try{await ogRender(cv,cv.width,cv.height)}catch(e){console.error('ogRender',e);return null}
-  return await new Promise(r=>{try{cv.toBlob(b=>r(b),'image/png')}catch(e){r(null)}});
-}
-function ogPanel(){
-  const o=ogState(),r=el('div','arow'),h=el('div','ahead');
-  h.append(el('b',null,'صورة المشاركة (كرت السوشيال)'),el('span','note','١٢٠٠×٦٣٠'));
-  r.append(h);
-  r.append(el('p','note','هذي الصورة اللي تطلع جنب رابط موقعك في واتساب وتويتر ولينكدإن. المعاينة تحت هي نفس الملف اللي ينشر بالضبط.'));
-  const cv=el('canvas');cv.width=1200;cv.height=630;
-  const pw=el('div','ogprev');pw.append(cv);r.append(pw);
-  const sel=el('p','note');
-  const paint=()=>{ogRender(cv,1200,630)};
-  const stamp=()=>{o.touched=true;mark();sel.textContent=ogSelText();setTimeout(paint,0)};
-  const layRow=el('div','pick');
-  [['logo','شعاري + اسمي'],['photo','صورة من أعمالي']].forEach(([k2,lab])=>{
-    const b=el('button','pk',lab);b.type='button';
-    b.setAttribute('aria-pressed',String((o.layout||'logo')===k2));
-    b.onclick=()=>{
-      if(k2==='logo'&&o.caption==='MT'&&o.sub==='GRAPHIC DESIGNER'){o.caption='';o.sub=''}
-      o.layout=k2;stamp();renderAdmin();
-    };
-    layRow.append(b);
-  });
-  r.append(el('p','note','نوع الكرت:'),layRow);
-  if((o.layout||'logo')==='logo'){
-    r.append(el('p','note','يستخدم الشعار اللي رفعته في قسم «الشعار (أعلى الصفحة)» — يُرسم أبيض تلقائيًا على الخلفية الداكنة. تكتب تحت الشعار اسمك أو تتركه فاضي.'));
-  }else{
-    const thumbRow=el('div','ogthumbs');
-    const noneBtn=el('button','none','بدون صورة');noneBtn.type='button';
-    noneBtn.setAttribute('aria-pressed',String(!o.src));
-    noneBtn.onclick=()=>{o.src=null;stamp();renderAdmin()};
-    thumbRow.append(noneBtn);
-    (state.projects||[]).forEach(pr=>{
-      if(!pr.cover||!okId(pr.cover.id))return;
-      const b=el('button');b.type='button';b.title=pr.title||'';
-      b.setAttribute('aria-label','استخدام غلاف '+(pr.title||'مشروع'));
-      b.setAttribute('aria-pressed',String(o.src===pr.cover.id));
-      const g=el('img');g.src=img(pr.cover.id);g.alt='';b.append(g);
-      b.onclick=()=>{o.src=pr.cover.id;stamp();renderAdmin()};
-      thumbRow.append(b);
-    });
-    r.append(thumbRow);
-    r.append(zone([ziSpan(SVG_IMG),el('b',null,'ارفع صورة خاصة لكرت المشاركة'),el('span','note','يفضّل صورة عريضة، عنصرها الأساسي في النص، وبدون نصوص صغيرة')],false,async fs=>{
-      const id=await put(fs[0],2400,{raw:true});
-      if(id){o.src=id;stamp();renderAdmin()}
-    }));
-    const ftRow=el('div','pick');
-    [['fill','تغطية الكرت (قص)'],['whole','الصورة كاملة (إطار)']].forEach(([k2,lab])=>{
-      const b=el('button','pk',lab);b.type='button';b.setAttribute('aria-pressed',String((o.fit||'fill')===k2));
-      b.onclick=()=>{o.fit=k2;stamp();renderAdmin()};
-      ftRow.append(b);
-    });
-    r.append(el('p','note','طريقة عرض الصورة:'),ftRow);
-  }
-  r.append(sel);sel.textContent=ogSelText();
-  const capRow=el('div','ogrow');
-  const capIn=el('input');capIn.value=o.caption;capIn.setAttribute('aria-label','السطر الكبير في الكرت');
-  capIn.placeholder=((o.layout||'logo')==='logo')?'اسمك (اختياري)':'السطر الكبير';
-  capIn.style.flex='1';capIn.style.minWidth='150px';
-  capIn.oninput=()=>{o.caption=capIn.value.slice(0,42);o.touched=true;mark();paint()};
-  capRow.append(el('span','note','السطر الكبير:'),capIn);
-  r.append(capRow);
-  const subRow=el('div','ogrow');
-  const subIn=el('input');subIn.value=o.sub;subIn.setAttribute('aria-label','السطر الصغير في الكرت');
-  subIn.placeholder=((o.layout||'logo')==='logo')?'تخصصك (اختياري)':'السطر الصغير';
-  subIn.style.flex='1';subIn.style.minWidth='150px';
-  subIn.oninput=()=>{o.sub=subIn.value.slice(0,56);o.touched=true;mark();paint()};
-  subRow.append(el('span','note','السطر الصغير:'),subIn);
-  r.append(subRow);
-  const alRow=el('div','pick');
-  [['right','يمين'],['center','وسط'],['left','يسار']].forEach(([k2,lab])=>{
-    const b=el('button','pk',lab);b.type='button';b.setAttribute('aria-pressed',String(o.align===k2));
-    b.onclick=()=>{o.align=k2;stamp();renderAdmin()};
-    alRow.append(b);
-  });
-  r.append(el('p','note','موضع النص:'),alRow);
-  if((o.layout||'logo')!=='logo'){
-    const dimRow=el('div','sizerow');
-    const dr=el('input','rng');dr.type='range';dr.min='0';dr.max='85';dr.step='5';dr.value=String(o.dim);
-    const dv=el('b','sizeval',o.dim+'%');
-    dr.oninput=()=>{o.dim=parseInt(dr.value,10);dv.textContent=dr.value+'%';o.touched=true;mark();paint()};
-    dimRow.append(el('span','note','تعتيم أسفل الصورة (يخلي النص واضح):'),dr,dv);
-    r.append(dimRow);
-  }
-  const dl=el('button','btn ghost','تنزيل الكرت');dl.type='button';dl.title='تشوف الملف النهائي قبل النشر';
-  dl.onclick=async()=>{
-    const b2=await ogBlob(1200,630);
-    if(!b2){flash='المتصفح ما قدر يولّد الصورة. جرّب متصفح آخر.';renderAdmin();return}
-    const a2=el('a');a2.href=URL.createObjectURL(b2);a2.download='share-card.png';
-    document.body.append(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(a2.href),5000);
-  };
-  const cast=el('p','note','رابط محدّث للمعاينة (واتساب يحفظ معاينة الرابط القديم): ');
-  const freshUrl=SITE_URL+'?s='+Date.now().toString(36);
-  const code=el('b');code.dir='ltr';code.textContent=freshUrl;code.style.fontSize='12px';code.style.wordBreak='break-all';
-  cast.append(code);
-  const cp=el('button','ib','نسخ');
-  cp.type='button';cp.title='انسخ الرابط المحدّث';
-  cp.onclick=async()=>{try{await navigator.clipboard.writeText(freshUrl);flash='تم نسخ الرابط المحدّث.'}catch(e){flash='الرابط: '+freshUrl}renderAdmin()};
-  cast.append(cp);
-  r.append(dl,cast);
-  setTimeout(paint,0);
-  return r;
-}
-function ogSelText(){
-  const st=ogState();
-  if((st.layout||'logo')==='logo'){
-    const b=(state.brand&&state.brand.logo)||null;
-    return (b&&okId(b.id))?'الشعار: شعارك المرفوع في الهيدر.':'ما فيه شعار مرفوع — ارفعه من قسم «الشعار (أعلى الصفحة)»، أو بدّل النوع إلى «صورة من أعمالي».';
-  }
-  if(!st.src)return 'الصورة المختارة: بدون صورة — خلفية داكنة بشريط لون الموقع.';
-  const pr=(state.projects||[]).find(x=>x.cover&&x.cover.id===st.src);
-  return 'الصورة المختارة: '+(pr?('غلاف «'+(pr.title||'مشروع')+'»'):'صورة رفعتها للتو');
-}
 function brandPanel(){
   const r=el('div','arow'),h=el('div','ahead');
   h.append(el('b',null,'الشعار والأيقونة (الهيدر + تاب المتصفح)'));r.append(h);
@@ -2952,8 +2631,7 @@ function brandPanel(){
     brandCell('أيقونة التاب (favicon)','favicon','المقاس المثالي — SVG: viewBox="0 0 32 32" بأشكال بسيطة، أو PNG 512×512 شفاف. لازم يبان واضح بحجم 16×16، فتجنّب النصوص والتفاصيل الصغيرة.')
   );
   r.append(row);
-  const bw=el('div','bwrap');bw.append(r,ogPanel());
-  return bw;
+  return r;
 }
 function catsPanel(){
   const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn fill','+ إضافة قسم');
@@ -3484,7 +3162,7 @@ async function save(){
   try{
     stage='تجهيز البيانات';
     const used=new Set(),u=x=>{if(x&&x.id)used.add(x.id)};
-    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));u(state.brand&&state.brand.logo);u(state.brand&&state.brand.favicon);u(state.brand&&state.brand.dlogo);u(state.og&&state.og.src);
+    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));u(state.brand&&state.brand.logo);u(state.brand&&state.brand.favicon);u(state.brand&&state.brand.dlogo);
     const todo=Object.keys(pending).filter(id=>!pending[id].saved&&used.has(id));
     const b64=async blob=>{
       try{
@@ -3514,26 +3192,10 @@ async function save(){
       }catch(e){skipped++;console.error('image upload failed',id,e)}
     }
     stage='حفظ البيانات';
-    if(state.og&&state.og.touched)state.og.v=(Math.max(1,parseInt(state.og.v,10)||1))+1;
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq,hero:state.hero,ribbonDir:state.ribbonDir,services:state.services,account:state.account,stripSize:state.stripSize,og:state.og},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq,hero:state.hero,ribbonDir:state.ribbonDir,services:state.services,account:state.account,stripSize:state.stripSize},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
-    let ogWarn='';
-    if(state.og&&state.og.touched){
-      try{
-        statusEl.textContent='جاري توليد صورة المشاركة...';
-        const ob=await ogBlob(1200,630);
-        if(!ob)throw new Error('المتصفح ما قدر يرسم الصورة');
-        const obb=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(ob),encoding:'base64'})});
-        if(!obb||!obb.sha)throw new Error('رد غير متوقع من جيت هب أثناء رفع الكرت');
-        tree.push({path:'images/og-cover.png',mode:'100644',type:'blob',sha:obb.sha});
-      }catch(e){
-        ogWarn=' — لكن صورة المشاركة ما تحدّثت: '+((e&&e.message)||'خطأ غير معروف');
-        console.error('og card failed',e);
-      }
-    }
-    stage='تحديث الملف الرئيسي';
     /* Keep the embedded fallback JSON in index.html in sync so the static
        page never serves a stale copy of the content. */
     try{
@@ -3542,10 +3204,7 @@ async function save(){
       const marker='<script type="application/json" id="data">';
       const s=rawHtml.indexOf(marker),e=rawHtml.indexOf('<\/script>',s);
       if(s>=0&&e>s){
-        const bust='?v='+(state.og&&state.og.v||1);
-        const fixMeta=t=>t.replace(/((?:property|name)="(?:og:image|twitter:image)" content=")([^"]*)(")/g,(m,a,u,c)=>a+u.replace(/\?v=[^"]*$/,'')+bust+c)
-          .replace(/(property="og:image:alt" content=")([^"]*)(")/,(m,a,u,c)=>a+String((state.og&&state.og.caption)||'MT').replace(/["<>]/g,'')+c);
-        const newHtml=fixMeta(rawHtml.slice(0,s)+marker+payload+rawHtml.slice(e));
+        const newHtml=rawHtml.slice(0,s)+marker+payload+rawHtml.slice(e);
         const hb=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(new Blob([newHtml],{type:'text/html'})),encoding:'base64'})});
         tree.push({path:'index.html',mode:'100644',type:'blob',sha:hb.sha});
       }
@@ -3564,7 +3223,7 @@ async function save(){
       catch(e){if(e.status!==422||attempt===3)throw e;statusEl.textContent='تحدّث الفرع أثناء النشر، جاري إعادة المحاولة ('+(attempt+1)+' من 3)...'}
     }
     todo.forEach(id=>{pending[id].saved=true});dirty=false;refreshAll();
-    statusEl.textContent='تم الحفظ. التغييرات تظهر للزوار خلال دقيقة أو دقيقتين.'+(skipped?(' — '+skipped+' صورة ما رفعت (جرّب رفعها بصيغة PNG أو JPG)'):'')+ogWarn;
+    statusEl.textContent='تم الحفظ. التغييرات تظهر للزوار خلال دقيقة أو دقيقتين.'+(skipped?(' — '+skipped+' صورة ما رفعت (جرّب رفعها بصيغة PNG أو JPG)'):'');
   }catch(e){
     let msg='';
     if(e){
