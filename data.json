@@ -440,7 +440,8 @@
   "sub": "GRAPHIC DESIGNER",
   "align": "left",
   "dim": 45,
-  "v": 3,
-  "touched": true
+  "v": 6,
+  "touched": true,
+  "layout": "logo"
  }
 }
