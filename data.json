@@ -222,8 +222,10 @@
    "id": "cmxlsnab9",
    "name": "VERTEX",
    "logo": {
-    "id": "01b70ca483a06460ba6b3cd0facd248d"
-   }
+    "id": "407b85e7ca183adf0eae3786d6137897",
+    "ext": "svg"
+   },
+   "size": 58
   },
   {
    "id": "cmxlsndx7",
@@ -442,7 +444,7 @@
   "layout": "logo",
   "fit": "fill",
   "dim": 45,
-  "v": 9,
+  "v": 10,
   "touched": true
  }
 }
