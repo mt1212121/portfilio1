@@ -215,8 +215,7 @@
    "logo": {
     "id": "1ee53c3172f61edb7132e2593a8c6906",
     "ext": "svg"
-   },
-   "size": 132
+   }
   },
   {
    "id": "cmxlsnab9",
@@ -224,8 +223,7 @@
    "logo": {
     "id": "407b85e7ca183adf0eae3786d6137897",
     "ext": "svg"
-   },
-   "size": 58
+   }
   },
   {
    "id": "cmxlsndx7",
@@ -444,7 +442,7 @@
   "layout": "logo",
   "fit": "fill",
   "dim": 45,
-  "v": 10,
+  "v": 11,
   "touched": true
  }
 }
