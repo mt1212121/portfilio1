@@ -435,16 +435,5 @@
    "كتب ومطبوعات"
   ]
  },
- "stripSize": 48,
- "og": {
-  "src": "4cdec8fa099c2c094e6ac613765e4fec",
-  "caption": "MT",
-  "sub": "مرحبا انا MT مصمم قرافيك ينقل مشروعك لمستوى ثاني",
-  "align": "center",
-  "layout": "photo",
-  "fit": "fill",
-  "dim": 0,
-  "v": 16,
-  "touched": true
- }
+ "stripSize": 48
 }
