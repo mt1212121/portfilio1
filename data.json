@@ -38,7 +38,7 @@
     }
    ],
    "cover": {
-    "id": "41337037c01b2385bb128f0740f2a30d"
+    "id": "6ba6d37132d06be9c6bd877fc27215a6"
    },
    "g": "c6",
    "hero": true
@@ -442,7 +442,7 @@
   "layout": "logo",
   "fit": "fill",
   "dim": 45,
-  "v": 8,
+  "v": 9,
   "touched": true
  }
 }
