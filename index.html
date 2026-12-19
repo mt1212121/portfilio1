@@ -1512,7 +1512,7 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};state.brand.side=(state.brand.side==='right')?'right':'flip';state.brand.size=Math.max(24,Math.min(160,parseInt(state.brand.size,10)||40));
   state.stripSize=Math.max(40,Math.min(140,parseInt(state.stripSize,10)||64));
   const _og=(state.og&&typeof state.og==='object')?state.og:{};
-  state.og={src:(_og.src&&okId(_og.src))?_og.src:null,
+  state.og={src:(typeof _og.src==='string'&&/^[0-9a-f]{32}$/.test(_og.src))?_og.src:null,
     caption:String(_og.caption==null?'MT':_og.caption).slice(0,42),
     sub:String(_og.sub==null?'GRAPHIC DESIGNER':_og.sub).slice(0,56),
     align:['right','center','left'].indexOf(_og.align)>=0?_og.align:'right',
@@ -2292,7 +2292,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.19'));
+  foot.append(back,lo,edt,el('div','dshver','v5.20'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -3547,7 +3547,8 @@ document.addEventListener('click',e=>{
 });
 (async()=>{
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(r.ok)setState(await r.json())}catch(e){}
-  renderGrid();renderTabs();renderServices();renderClients();renderHero();renderHeroCopy();renderAccounts();renderBadges();renderLogo();renderFavicon();renderRibbon();renderFaq();
+  /* كل رسم داخل try/catch — خطأ واحد ما يوقف الصفحة كلها */
+  refreshAll();
   /* scroll reveal */
   const rvEls=document.querySelectorAll('main section h2,main section .sub,main .tabs,main .card,main .chip,main details,main .contact,main .tags-strip');
   if('IntersectionObserver' in window){
