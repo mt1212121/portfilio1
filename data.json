@@ -213,37 +213,33 @@
    "id": "cmxlsn2l1",
    "name": "TAMER ELSAWI",
    "logo": {
-    "id": "1ee53c3172f61edb7132e2593a8c6906",
+    "id": "1b0354c4f807f3d4c4a36b3d71a1b9d4",
     "ext": "svg"
-   },
-   "size": 130
+   }
   },
   {
    "id": "cmxlsnab9",
    "name": "KHIAL",
    "logo": {
-    "id": "407b85e7ca183adf0eae3786d6137897",
+    "id": "8eecb52d9967e058725c25c4ca4f3471",
     "ext": "svg"
-   },
-   "size": 50
+   }
   },
   {
    "id": "cmxlsndx7",
    "name": "MALATH",
    "logo": {
-    "id": "8e016e10dc40f03caa2a8f134b7a504b",
+    "id": "32a01d55b390831fcbf9f1b0bd812e24",
     "ext": "svg"
-   },
-   "size": 52
+   }
   },
   {
    "id": "cmxlsny5j",
    "name": "NUZUL",
    "logo": {
-    "id": "f7749e731740f4a7a9fe360a0d5f167c",
+    "id": "5b4da9ba8181b7b837e4b9ba469aee8b",
     "ext": "svg"
-   },
-   "size": 40
+   }
   }
  ],
  "social": {
@@ -439,7 +435,7 @@
    "كتب ومطبوعات"
   ]
  },
- "stripSize": 66,
+ "stripSize": 48,
  "og": {
   "src": "a49bd9558d0704e596c681e7e6139882",
   "caption": "MT",
