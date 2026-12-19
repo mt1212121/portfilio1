@@ -284,6 +284,15 @@ section{padding:64px 0}
 .logo .mk.ar{width:calc(var(--logoh) * var(--ar,1));height:var(--logoh);max-width:calc(var(--logoh) * 4);flex:none;-webkit-mask-size:calc(100% * var(--logoz)) auto;mask-size:calc(100% * var(--logoz)) auto;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-origin:content-box;mask-origin:content-box}
 @media(max-width:720px){.mkimg{height:calc(var(--logoh) * .72)}.logo .mk{width:calc(var(--logoh) * .72);height:calc(var(--logoh) * .72)}.logo .mk.ar{width:calc(var(--logoh) * .72 * var(--ar,1));height:calc(var(--logoh) * .72)}nav{min-height:58px}}
 .brow{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.ogprev{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0b0b0f;margin:0 0 14px;max-width:720px}
+.ogprev canvas{display:block;width:100%;height:auto}
+.ogrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.ogthumbs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.ogthumbs button{width:88px;height:57px;padding:0;border-radius:10px;border:2px solid var(--line);background:var(--bg);overflow:hidden;cursor:pointer;transition:border-color .18s}
+.ogthumbs button:hover{border-color:var(--muted)}
+.ogthumbs button[aria-pressed="true"]{border-color:var(--accent)}
+.ogthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.ogthumbs button.none{display:grid;place-items:center;font-size:11.5px;color:var(--muted);line-height:1.3}
 .bcell{flex:1 1 280px;display:grid;gap:9px;min-width:0}
 .bcell>b{font-size:14px}
 .boxprev{display:grid;place-items:center;height:96px;border-radius:16px;border:1px dashed var(--line);background:repeating-conic-gradient(#0000 0% 25%,color-mix(in srgb,var(--line) 45%,transparent) 0% 50%) 50%/18px 18px}
@@ -1491,6 +1500,13 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
   state.projects.forEach(p=>{if(!state.cats.some(c=>c.id===p.cat)){const d=CAT_DEFAULTS.find(x=>x.id===p.cat);state.cats.push({id:p.cat||'brand',name:(d&&d.name)||'قسم',hidden:false})}});
   state.brand=(state.brand&&typeof state.brand==='object')?state.brand:{};state.brand.side=(state.brand.side==='right')?'right':'flip';state.brand.size=Math.max(24,Math.min(160,parseInt(state.brand.size,10)||40));
   state.stripSize=Math.max(40,Math.min(140,parseInt(state.stripSize,10)||64));
+  const _og=(state.og&&typeof state.og==='object')?state.og:{};
+  state.og={src:(_og.src&&okId(_og.src))?_og.src:null,
+    caption:String(_og.caption==null?'MT':_og.caption).slice(0,42),
+    sub:String(_og.sub==null?'GRAPHIC DESIGNER':_og.sub).slice(0,56),
+    align:['right','center','left'].indexOf(_og.align)>=0?_og.align:'right',
+    dim:Math.max(0,Math.min(85,Number.isFinite(+_og.dim)?Math.round(+_og.dim):45)),
+    v:Math.max(1,parseInt(_og.v,10)||1),touched:!!_og.touched};
   if(!Array.isArray(state.faq)||!state.faq.length)state.faq=FAQ_DEFAULTS.map(x=>Object.assign({},x));
   state.faq=state.faq.filter(x=>x&&typeof x==='object');
   state.faq.forEach(x=>{if(typeof x.id!=='string'||!x.id)x.id='faq'+Math.random().toString(36).slice(2,7);
@@ -2263,7 +2279,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.16'));
+  foot.append(back,lo,edt,el('div','dshver','v5.17'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2603,6 +2619,96 @@ function brandCell(title,key,specTxt){
   const sp=el('p','bspec');sp.textContent=specTxt;c.append(sp);
   return c;
 }
+const SITE_URL='https://portfilio1-zeta.vercel.app/';
+function ogState(){if(!state.og||typeof state.og!=='object')state.og={src:null,caption:'MT',sub:'GRAPHIC DESIGNER',align:'right',dim:45,v:1,touched:false};return state.og}
+function ogPaint(cv){
+  const o=ogState(),w=cv.width,h=cv.height,x=cv.getContext&&cv.getContext('2d');
+  return new Promise(res=>{
+    if(!x)return res(cv);
+    const finish=()=>{
+      const g=x.createLinearGradient(0,h*0.30,0,h);
+      g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+(Math.max(0,Math.min(85,o.dim))/100)+')');
+      x.fillStyle=g;x.fillRect(0,0,w,h);
+      const pad=Math.round(w*0.055),ac=(getComputedStyle(document.documentElement).getPropertyValue('--accent')||'#6d4aff').trim()||'#6d4aff';
+      const fam=getComputedStyle(document.body).fontFamily||'system-ui,sans-serif';
+      const fBig=Math.round(h*0.078),fSm=Math.round(h*0.032);
+      const al=o.align==='center'?'center':(o.align==='left'?'left':'right');
+      const tx=al==='center'?w/2:(al==='left'?pad:w-pad);
+      const barW=Math.round(w*0.075),barH=Math.max(4,Math.round(h*0.010));
+      const subY=h-pad;
+      const barY=subY-Math.round(fSm*1.9);
+      const capY=barY-Math.round(h*0.035);
+      x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=Math.round(h*0.018);
+      if(o.caption){x.font='700 '+fBig+'px '+fam;x.textAlign=al;x.textBaseline='alphabetic';x.direction=/[\u0600-\u06FF]/.test(o.caption)?'rtl':'ltr';x.fillStyle='#fff';x.fillText(o.caption,tx,capY)}
+      if(o.sub){x.font='500 '+fSm+'px '+fam;x.textAlign=al;x.fillStyle='rgba(255,255,255,.82)';x.fillText(o.sub,tx,subY)}
+      x.shadowBlur=0;x.fillStyle=ac;x.fillRect(al==='center'?(w-barW)/2:(al==='left'?pad:w-pad-barW),barY,barW,barH);
+      res(cv);
+    };
+    if(o.src&&okId(o.src)){
+      const im=new Image();im.onload=()=>{
+        const sc=Math.max(w/im.width,h/im.height),dw=im.width*sc,dh=im.height*sc;
+        x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);finish();
+      };
+      im.onerror=finish;im.src=img(o.src);
+    }else finish();
+  });
+}
+async function ogBlob(w,h){
+  const cv=document.createElement('canvas');cv.width=w||1200;cv.height=h||630;
+  await ogPaint(cv);
+  return await new Promise(r=>cv.toBlob(b=>r(b),'image/png'));
+}
+function ogPanel(){
+  const o=ogState(),r=el('div','arow'),h=el('div','ahead');
+  h.append(el('b',null,'صورة المشاركة (كرت السوشيال)'),el('span','note','١٢٠٠×٦٣٠'));r.append(h);
+  r.append(el('p','note','هذي الصورة اللي تطلع جنب رابط موقعك في واتساب وتويتر ولينكدإن وفي نتائج البحث. اختر صورة من أعمالك أو ارفع صورة جديدة، اكتب السطر الكبير والسطر الصغير، ثم اضغط «حفظ ونشر» — وتتحدّث تلقائيًا.'));
+  const cv=el('canvas');cv.width=720;cv.height=378;
+  const pw=el('div','ogprev');pw.append(cv);r.append(pw);
+  const paint=()=>ogPaint(cv);
+  const stamp=()=>{o.touched=true;mark();setTimeout(paint,0)};
+  const thumbRow=el('div','ogthumbs');
+  const noneBtn=el('button','none','بدون صورة');noneBtn.type='button';
+  noneBtn.setAttribute('aria-pressed',String(!o.src));
+  noneBtn.onclick=()=>{o.src=null;stamp();renderAdmin()};
+  thumbRow.append(noneBtn);
+  (state.projects||[]).forEach(p=>{if(!p.cover||!okId(p.cover.id))return;
+    const b=el('button');b.type='button';b.title=p.title||'';b.setAttribute('aria-label','استخدام غلاف '+(p.title||'مشروع'));
+    b.setAttribute('aria-pressed',String(o.src===p.cover.id));
+    const g=el('img');g.src=img(p.cover.id);g.alt='';b.append(g);
+    b.onclick=()=>{o.src=p.cover.id;stamp();renderAdmin()};
+    thumbRow.append(b)});
+  r.append(thumbRow);
+  const z=zone([ziSpan(SVG_IMG),el('b',null,'ارفع صورة خاصة لكرت المشاركة'),el('span','note','أفضل صورة: عريضة، عنصرها الأساسي في النص، بدون نصوص صغيرة')],false,async fs=>{
+    const id=await put(fs[0],2400,{raw:true});
+    if(id){o.src=id;stamp();renderAdmin()}
+  });
+  r.append(z);
+  const capRow=el('div','ogrow');
+  const capIn=el('input');capIn.value=o.caption;capIn.setAttribute('aria-label','السطر الكبير في الكرت');capIn.placeholder='السطر الكبير';
+  capIn.style.flex='1';capIn.style.minWidth='160px';
+  capIn.oninput=()=>{o.caption=capIn.value.slice(0,42);o.touched=true;mark();paint()};
+  capRow.append(el('span','note','السطر الكبير:'),capIn);
+  r.append(capRow);
+  const subRow=el('div','ogrow');
+  const subIn=el('input');subIn.value=o.sub;subIn.setAttribute('aria-label','السطر الصغير في الكرت');subIn.placeholder='السطر الصغير';
+  subIn.style.flex='1';subIn.style.minWidth='160px';
+  subIn.oninput=()=>{o.sub=subIn.value.slice(0,56);o.touched=true;mark();paint()};
+  subRow.append(el('span','note','السطر الصغير:'),subIn);
+  r.append(subRow);
+  const alRow=el('div','pick');
+  [['right','يمين'],['center','وسط'],['left','يسار']].forEach(([k,lab])=>{
+    const b=el('button','pk',lab);b.type='button';b.setAttribute('aria-pressed',String(o.align===k));
+    b.onclick=()=>{o.align=k;stamp();renderAdmin()};alRow.append(b)});
+  r.append(el('p','note','موضع النص:'),alRow);
+  const dimRow=el('div','sizerow');
+  const dr=el('input','rng');dr.type='range';dr.min='0';dr.max='85';dr.step='5';dr.value=String(o.dim);
+  const dv=el('b','sizeval',o.dim+'%');
+  dr.oninput=()=>{o.dim=parseInt(dr.value,10);dv.textContent=dr.value+'%';o.touched=true;mark();paint()};
+  dimRow.append(el('span','note','تعتيم أسفل الصورة (يخلي النص واضح):'),dr,dv);
+  r.append(dimRow);
+  setTimeout(paint,0);
+  return r;
+}
 function brandPanel(){
   const r=el('div','arow'),h=el('div','ahead');
   h.append(el('b',null,'الشعار والأيقونة (الهيدر + تاب المتصفح)'));r.append(h);
@@ -2631,7 +2737,8 @@ function brandPanel(){
     brandCell('أيقونة التاب (favicon)','favicon','المقاس المثالي — SVG: viewBox="0 0 32 32" بأشكال بسيطة، أو PNG 512×512 شفاف. لازم يبان واضح بحجم 16×16، فتجنّب النصوص والتفاصيل الصغيرة.')
   );
   r.append(row);
-  return r;
+  const bw=el('div','bwrap');bw.append(r,ogPanel());
+  return bw;
 }
 function catsPanel(){
   const r=el('div','arow'),h=el('div','ahead'),add=el('button','btn fill','+ إضافة قسم');
@@ -3160,7 +3267,7 @@ async function save(){
   saveBtn.disabled=true;statusEl.textContent='جاري النشر...';
   try{
     const used=new Set(),u=x=>{if(x&&x.id)used.add(x.id)};
-    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));u(state.brand&&state.brand.logo);u(state.brand&&state.brand.favicon);u(state.brand&&state.brand.dlogo);
+    state.projects.forEach(p=>{u(p.cover);(p.images||[]).forEach(u)});state.clients.forEach(c=>u(c.logo));(state.tags||[]).forEach(t=>u(t.img));(state.badges||[]).forEach(b=>u(b.img));u(state.brand&&state.brand.logo);u(state.brand&&state.brand.favicon);u(state.brand&&state.brand.dlogo);u(state.og&&state.og.src);
     const todo=Object.keys(pending).filter(id=>!pending[id].saved&&used.has(id));
     const b64=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
     const tree=[];
@@ -3169,10 +3276,19 @@ async function save(){
       const bl=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(pending[id].blob),encoding:'base64'})});
       tree.push({path:'images/'+id+'.'+((pending[id]&&pending[id].ext)||'webp'),mode:'100644',type:'blob',sha:bl.sha});
     }
+    if(state.og&&state.og.touched)state.og.v=(Math.max(1,parseInt(state.og.v,10)||1))+1;
     statusEl.textContent='جاري حفظ البيانات...';
-    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq,hero:state.hero,ribbonDir:state.ribbonDir,services:state.services,account:state.account,stripSize:state.stripSize},null,1);
+    const payload=JSON.stringify({projects:state.projects,clients:state.clients,social:state.social,badges:state.badges,tags:state.tags,theme:state.theme,cats:state.cats,brand:state.brand,ribbon:state.ribbon,faq:state.faq,hero:state.hero,ribbonDir:state.ribbonDir,services:state.services,account:state.account,stripSize:state.stripSize,og:state.og},null,1);
     const dj=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:payload,encoding:'utf-8'})});
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
+    if(state.og&&state.og.touched){
+      statusEl.textContent='جاري توليد صورة المشاركة...';
+      try{
+        const ob=await ogBlob(1200,630);
+        if(ob){const obb=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(ob),encoding:'base64'})});
+          tree.push({path:'images/og-cover.png',mode:'100644',type:'blob',sha:obb.sha});}
+      }catch(e){}
+    }
     /* Keep the embedded fallback JSON in index.html in sync so the static
        page never serves a stale copy of the content. */
     try{
@@ -3181,7 +3297,10 @@ async function save(){
       const marker='<script type="application/json" id="data">';
       const s=rawHtml.indexOf(marker),e=rawHtml.indexOf('<\/script>',s);
       if(s>=0&&e>s){
-        const newHtml=rawHtml.slice(0,s)+marker+payload+rawHtml.slice(e);
+        const bust='?v='+(state.og&&state.og.v||1);
+        const fixMeta=t=>t.replace(/((?:property|name)="(?:og:image|twitter:image)" content=")([^"]*)(")/g,(m,a,u,c)=>a+u.replace(/\?v=[^"]*$/,'')+bust+c)
+          .replace(/(property="og:image:alt" content=")([^"]*)(")/,(m,a,u,c)=>a+String((state.og&&state.og.caption)||'MT').replace(/["<>]/g,'')+c);
+        const newHtml=fixMeta(rawHtml.slice(0,s)+marker+payload+rawHtml.slice(e));
         const hb=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(new Blob([newHtml],{type:'text/html'})),encoding:'base64'})});
         tree.push({path:'index.html',mode:'100644',type:'blob',sha:hb.sha});
       }
