@@ -116,8 +116,8 @@ a.acc{cursor:pointer;transition:border-color .2s,transform .2s}
 a.acc:hover,a.acc:focus-visible{border-color:currentColor;transform:translateY(-1px)}
 .crow .albl{min-width:96px;font-weight:700;font-size:14px}
 .accts .acc .bico{display:block;width:25px;height:15.5px;background:currentColor;-webkit-mask:url(images/behance.png) center/contain no-repeat;mask:url(images/behance.png) center/contain no-repeat}
-.slider{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 26px 54px;opacity:0;transition:opacity .8s}
+.slider{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;overflow:clip;background:var(--panel);border:1px solid var(--line);background-clip:padding-box;isolation:isolate}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 26px 54px;opacity:0;transition:opacity .8s;border-radius:inherit;overflow:hidden;overflow:clip;transform:translateZ(0)}
 .slide.on{opacity:1}
 .slide b{font-size:30px;line-height:1.3;position:relative;z-index:1}
 .slide small{color:#fff;opacity:.8;position:relative;z-index:1}
@@ -138,7 +138,7 @@ h2::before{content:"";display:inline-block;width:.7em;height:.16em;border-radius
 .tab{padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:inherit;font-size:14px;cursor:pointer;transition:.2s}
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--btn-text);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.card{border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s}
+.card{border-radius:22px;overflow:hidden;overflow:clip;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s;isolation:isolate;background-clip:padding-box}
 .card:hover{transform:translateY(-5px)}
 .card[hidden]{display:none}
 .cover{height:190px;display:grid;place-items:center;font-size:72px;font-weight:700;color:#fff;position:relative}
@@ -185,7 +185,7 @@ main,footer{position:relative;z-index:1}
 .rv.in{opacity:1;transform:none}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .card.pop{animation:pop .45s cubic-bezier(.22,.61,.36,1) both}
-.cover{overflow:hidden}
+.cover{overflow:hidden;overflow:clip;border-top-left-radius:inherit;border-top-right-radius:inherit}
 .cover img{transition:transform .6s cubic-bezier(.22,.61,.36,1),opacity .5s ease}
 .grid .card:hover{box-shadow:0 16px 38px #6d4aff26}
 .grid .card:hover .cover img{transform:scale(1.07)}
@@ -211,7 +211,7 @@ section{padding:64px 0}
 #faq .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
 #faq h2,#faq .sub{grid-column:1/-1}
 #faq details{margin:0}
-.slide .simg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.slide .simg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);border-radius:inherit}
 .slide.hasimg::before{display:none}
 .slide b{color:#fff;text-shadow:0 2px 14px #0007}
 @media(max-width:720px){#faq .wrap{grid-template-columns:1fr}section{padding:46px 0}}
@@ -667,7 +667,7 @@ label.ib{display:inline-flex;align-items:center}
 #slider.lightbg .dots button.on::after{background:#fff}
 /* framed media v2: flexible image area, caption in flow below it, covers can never crop */
 .slide.hasimg{padding:20px 20px 48px;justify-content:flex-end}
-.slide.hasimg .simg{position:absolute;inset:0;padding:0;width:100%;height:100%;object-fit:cover;filter:none;border-radius:0;box-shadow:none;background:#fff;z-index:0;box-sizing:border-box}
+.slide.hasimg .simg{position:absolute;inset:0;padding:0;width:100%;height:100%;object-fit:cover;filter:none;border-radius:inherit;box-shadow:none;background:transparent;z-index:0;box-sizing:border-box}
 .slide.hasimg::after{content:"";position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:58%;aspect-ratio:auto;border-radius:0;transform:none;background:linear-gradient(to top,rgba(20,15,46,.66),rgba(20,15,46,0));pointer-events:none;z-index:1}
 .slide.hasimg b{position:relative;z-index:2;margin:0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35);font-size:clamp(22px,2.2vw,28px);line-height:1.35}
 .slide.hasimg small{position:relative;z-index:2;color:rgba(255,255,255,.82);text-shadow:none;display:block;margin-top:4px;font-size:15px}
@@ -2292,7 +2292,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.21'));
+  foot.append(back,lo,edt,el('div','dshver','v5.22'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
