@@ -24,14 +24,14 @@ window.addEventListener('unhandledrejection',function(e){
 <meta property="og:title" content="MT — هويات بصرية تترك أثرًا">
 <meta property="og:description" content="مصمم جرافيك أصمم الهويات البصرية والتصاميم الإعلانية والمواقع — أعمال مختارة وتواصل مباشر.">
 <meta property="og:url" content="https://portfilio1-zeta.vercel.app/">
-<meta property="og:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png">
+<meta property="og:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MT — مصمم جرافيك">
+<meta property="og:image:alt" content="MT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MT — هويات بصرية تترك أثرًا">
 <meta name="twitter:description" content="مصمم جرافيك: هويات بصرية، تصاميم سوشيال، بانرات، ومواقع.">
-<meta name="twitter:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png">
+<meta name="twitter:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236d4aff%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2714%27 font-family=%27sans-serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EMT%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/thmanyahsans-regular.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="fonts/thmanyahsans-bold.woff2" as="font" type="font/woff2" crossorigin="">
@@ -1234,7 +1234,8 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
    "logo": {
     "id": "1ee53c3172f61edb7132e2593a8c6906",
     "ext": "svg"
-   }
+   },
+   "size": 132
   },
   {
    "id": "cmxlsnab9",
@@ -1266,29 +1267,34 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
   {
    "id": "b1",
    "text": "تصميم بهوية",
-   "shape": "corner"
+   "shape": "corner",
+   "only": false
   },
   {
    "id": "b2",
    "text": "ألوان تحكي",
-   "shape": "corner"
+   "shape": "corner",
+   "only": false
   },
   {
    "id": "b3",
    "text": "هوية كاملة",
-   "shape": "corner"
+   "shape": "corner",
+   "only": false
   },
   {
    "id": "b4",
    "text": "تنفيذ سريع",
-   "shape": "corner"
+   "shape": "corner",
+   "only": false
   },
   {
    "id": "bmxquvvzx",
    "text": "",
    "shape": "corner",
    "img": null,
-   "icon": "tag"
+   "icon": "tag",
+   "only": false
   }
  ],
  "tags": [
@@ -1341,7 +1347,14 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
  ],
  "theme": {
   "light": {},
-  "wine": {},
+  "wine": {
+   "bg": "#f2f2f2",
+   "panel": "#ffffff",
+   "panel2": "#f2f2f2",
+   "text": "#343334",
+   "accent": "#343334",
+   "btnText": "#f2f2f2"
+  },
   "dark": {}
  },
  "cats": [
@@ -1368,13 +1381,15 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
  ],
  "brand": {
   "logo": {
-   "id": "577999657d32d3f099e4b0b07347bcf4",
+   "id": "715e153d454a8b26c3c27a920008959d",
    "ext": "svg"
   },
   "favicon": {
    "id": "f4c29b99254ce5d6fa4cb6e5926b5dea",
    "ext": "png"
-  }
+  },
+  "side": "flip",
+  "size": 38
  },
  "ribbon": [
   "هويات بصرية",
@@ -1384,7 +1399,69 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
   "مطبوعات",
   "تصميم تغليف",
   "أغلفة ومنشورات"
- ]
+ ],
+ "faq": [
+  {
+   "id": "faq1",
+   "q": "كيف أبدأ مشروعي معك؟",
+   "a": "عبّ نموذج «عندك فكرة؟» تحت وقل لي فكرتك والهدف منها، وبتواصل معك واتساب على الرقم اللي كتبته بخطة وسعر."
+  },
+  {
+   "id": "faq2",
+   "q": "كيف تمشي مراحل العمل؟",
+   "a": "نبدأ بفهم المطلوب والجمهور، بعدها أقدم لك المفهوم الأولي، وبعد ما تعتمده أنفذ وأسلم الملفات النهائية."
+  },
+  {
+   "id": "faq3",
+   "q": "كيف الدفع؟",
+   "a": "اكتب هنا نظام الدفع اللي تبيه، مثلاً دفعة مقدمة ودفعة عند التسليم."
+  }
+ ],
+ "hero": {
+  "l1": "هويات بصرية",
+  "hi": "تترك أثرًا",
+  "l2": "لا يُنسى",
+  "lead": "أنا MT، مصمم جرافيك أصمم شعارات وهويات وتصاميم سوشيال وبانرات ومطبوعات، وأحوّل الفكرة لشي تشوفه وتحس فيه.",
+  "colors": {
+   "light": {
+    "cTitle": "",
+    "cHi": "",
+    "cLead": ""
+   },
+   "wine": {
+    "cTitle": "",
+    "cHi": "#000000",
+    "cLead": ""
+   },
+   "dark": {
+    "cTitle": "",
+    "cHi": "",
+    "cLead": ""
+   }
+  }
+ },
+ "ribbonDir": "ltr",
+ "services": {
+  "title": "خدماتي",
+  "sub": "مجموعة خدمات للأفراد والمشاريع والعلامات التجارية.",
+  "items": [
+   "هويات بصرية وشعارات",
+   "تصاميم سوشيال ميديا",
+   "بانرات وبوسترات",
+   "مواقع بورتفوليو",
+   "كتب ومطبوعات"
+  ]
+ },
+ "stripSize": 64,
+ "og": {
+  "src": null,
+  "caption": "MT",
+  "sub": "GRAPHIC DESIGNER",
+  "align": "left",
+  "dim": 45,
+  "v": 2,
+  "touched": true
+ }
 }</script>
 <script>
 (()=>{
