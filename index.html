@@ -24,14 +24,14 @@ window.addEventListener('unhandledrejection',function(e){
 <meta property="og:title" content="MT — هويات بصرية تترك أثرًا">
 <meta property="og:description" content="مصمم جرافيك أصمم الهويات البصرية والتصاميم الإعلانية والمواقع — أعمال مختارة وتواصل مباشر.">
 <meta property="og:url" content="https://portfilio1-zeta.vercel.app/">
-<meta property="og:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png?v=5">
+<meta property="og:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MT — هويات بصرية تترك أثرًا">
 <meta name="twitter:description" content="مصمم جرافيك: هويات بصرية، تصاميم سوشيال، بانرات، ومواقع.">
-<meta name="twitter:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png?v=5">
+<meta name="twitter:image" content="https://portfilio1-zeta.vercel.app/images/og-cover.png?v=7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236d4aff%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2714%27 font-family=%27sans-serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EMT%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/thmanyahsans-regular.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="fonts/thmanyahsans-bold.woff2" as="font" type="font/woff2" crossorigin="">
@@ -1455,13 +1455,14 @@ document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));}
  "stripSize": 64,
  "og": {
   "src": "a49bd9558d0704e596c681e7e6139882",
-  "caption": "MT",
-  "sub": "GRAPHIC DESIGNER",
+  "caption": "",
+  "sub": "",
   "align": "center",
   "fit": "fill",
   "dim": 45,
-  "v": 5,
-  "touched": true
+  "v": 7,
+  "touched": true,
+  "layout": "logo"
  }
 }</script>
 <script>
@@ -1515,6 +1516,7 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
     caption:String(_og.caption==null?'MT':_og.caption).slice(0,42),
     sub:String(_og.sub==null?'GRAPHIC DESIGNER':_og.sub).slice(0,56),
     align:['right','center','left'].indexOf(_og.align)>=0?_og.align:'right',
+    layout:(_og.layout==='photo')?'photo':'logo',
     fit:(_og.fit==='whole')?'whole':'fill',
     dim:Math.max(0,Math.min(85,Number.isFinite(+_og.dim)?Math.round(+_og.dim):45)),
     v:Math.max(1,parseInt(_og.v,10)||1),touched:!!_og.touched};
@@ -2290,7 +2292,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.18'));
+  foot.append(back,lo,edt,el('div','dshver','v5.19'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2672,6 +2674,38 @@ function ogFit(x,fam,weight,text,size,min,maxW){
   }
   return {size:fs,text:t};
 }
+async function ogLogoSpec(){
+  const b=(state.brand&&state.brand.logo)||null;
+  if(!b||!okId(b.id))return null;
+  const url=img(b.id);
+  let ar=0;
+  if(b.ext==='svg'){
+    try{
+      const t=await (await fetch(url,{cache:'force-cache'})).text();
+      const m=/viewBox\s*=\s*["']([0-9.\-+\s,]+)["']/i.exec(t||'');
+      if(m){const q=m[1].trim().split(/[\s,]+/).map(Number);if(q.length>=4&&q[2]>0&&q[3]>0)ar=q[2]/q[3]}
+    }catch(e){}
+  }
+  const im=await ogPhoto(b.id);
+  if(!im)return null;
+  if(!ar||!isFinite(ar))ar=(im.naturalWidth&&im.naturalHeight)?(im.naturalWidth/im.naturalHeight):1;
+  return {im,ar,svg:b.ext==='svg'};
+}
+async function ogLogoCanvas(k){
+  const spec=await ogLogoSpec();
+  if(!spec)return null;
+  const H=Math.round(150*k);
+  let W=Math.max(16,Math.round(H*spec.ar));
+  if(W>Math.round(900*k)){W=Math.round(900*k)}
+  const H2=Math.max(16,Math.round(W/spec.ar));
+  const c=document.createElement('canvas');c.width=W;c.height=H2;
+  const x=c.getContext&&c.getContext('2d');
+  if(!x)return null;
+  x.clearRect(0,0,W,H2);
+  x.drawImage(spec.im,0,0,W,H2);
+  if(spec.svg){x.globalCompositeOperation='source-in';x.fillStyle='#ffffff';x.fillRect(0,0,W,H2);x.globalCompositeOperation='source-over'}
+  return {cv:c,W,H:H2};
+}
 function ogDraw(x,w,h,o,k){
   const ac=ogAccent(),pad=Math.round(84*k),maxW=w-pad*2;
   x.clearRect(0,0,w,h);
@@ -2698,6 +2732,47 @@ function ogDraw(x,w,h,o,k){
     x.fillStyle=vg;x.fillRect(0,0,w,h);
   }
   const fam=(getComputedStyle(document.body).fontFamily||'system-ui,sans-serif');
+  if((o.layout||'logo')==='logo'){
+    const pad2=Math.round(84*k),maxW2=w-pad2*2,barH2=Math.max(6,Math.round(12*k)),barW2=Math.round(118*k);
+    const al2=o.align==='center'?'center':(o.align==='left'?'left':'right');
+    const tx2=al2==='center'?w/2:(al2==='left'?pad2:w-pad2);
+    const rtlCap2=/[\u0600-\u06FF]/.test(o.caption||''),rtlSub2=/[\u0600-\u06FF]/.test(o.sub||'');
+    const fCap=o.caption?ogFit(x,fam,'800',o.caption,Math.round(92*k),Math.round(40*k),maxW2):null;
+    const fSub=o.sub?ogFit(x,fam,'600',o.sub,Math.round(30*k),Math.round(19*k),maxW2):null;
+    const hCap=fCap?Math.round(fCap.size*0.98):0;
+    const hSub=fSub?Math.round(fSub.size*1.2):0;
+    const gapCap=Math.round(34*k),gapBar=Math.round(28*k),gapSub=Math.round(26*k);
+    let total=0;
+    if(o.logo)total+=o.logo.H;
+    if(fCap)total+=gapCap+hCap;
+    total+=gapBar+barH2;
+    if(fSub)total+=gapSub+hSub;
+    let y=Math.max(Math.round(46*k),Math.round((h-total)/2));
+    if(o.logo){
+      const lw=o.logo.W,lh=o.logo.H;
+      const lx=al2==='center'?(w-lw)/2:(al2==='left'?pad2:w-pad2-lw);
+      x.drawImage(o.logo.cv,lx,y,lw,lh);
+      y+=lh;
+    }
+    if(fCap){
+      y+=gapCap;
+      x.font='800 '+fCap.size+'px '+fam;x.textAlign=al2;x.direction=rtlCap2?'rtl':'ltr';
+      x.fillStyle='#ffffff';x.fillText(fCap.text,tx2,y+Math.round(fCap.size*0.80));
+      y+=hCap;
+    }
+    y+=gapBar;
+    x.fillStyle=ac;
+    x.fillRect(al2==='center'?(w-barW2)/2:(al2==='left'?pad2:w-pad2-barW2),y,barW2,barH2);
+    y+=barH2;
+    if(fSub){
+      y+=gapSub;
+      x.font='600 '+fSub.size+'px '+fam;x.textAlign=al2;x.direction=rtlSub2?'rtl':'ltr';
+      try{x.letterSpacing=(rtlSub2?'0':Math.round(5*k)+'px')}catch(e){}
+      x.fillStyle='rgba(255,255,255,.80)';x.fillText(fSub.text,tx2,y+Math.round(fSub.size*0.80));
+      try{x.letterSpacing='0px'}catch(e){}
+    }
+    return;
+  }
   const al=o.align==='center'?'center':(o.align==='left'?'left':'right');
   const tx=al==='center'?w/2:(al==='left'?pad:w-pad);
   const barH=Math.max(6,Math.round(12*k)),barW=Math.round(118*k);
@@ -2728,8 +2803,10 @@ function ogDraw(x,w,h,o,k){
 async function ogRender(cv,w,h){
   const x=cv.getContext&&cv.getContext('2d');
   if(!x)return cv;
-  const o=ogState(),ph=await ogPhoto(o.src);
-  ogDraw(x,w,h,Object.assign({},o,{photo:ph}),w/1200);
+  const o=ogState(),k=w/1200;
+  const logo=((o.layout||'logo')==='logo')?await ogLogoCanvas(k):null;
+  const ph=(o.layout==='photo')?await ogPhoto(o.src):null;
+  ogDraw(x,w,h,Object.assign({},o,{photo:ph,logo}),k);
   return cv;
 }
 async function ogBlob(w,h){
@@ -2741,80 +2818,111 @@ function ogPanel(){
   const o=ogState(),r=el('div','arow'),h=el('div','ahead');
   h.append(el('b',null,'صورة المشاركة (كرت السوشيال)'),el('span','note','١٢٠٠×٦٣٠'));
   r.append(h);
-  r.append(el('p','note','هذي الصورة اللي تطلع جنب رابط موقعك في واتساب وتويتر ولينكدإن. المعاينة تحت هي نفس الملف اللي ينشر بالضبط. اختر غلاف مشروع أو ارفع صورة، عدّل السطرين، وبعدين «حفظ ونشر».'));
+  r.append(el('p','note','هذي الصورة اللي تطلع جنب رابط موقعك في واتساب وتويتر ولينكدإن. المعاينة تحت هي نفس الملف اللي ينشر بالضبط.'));
   const cv=el('canvas');cv.width=1200;cv.height=630;
   const pw=el('div','ogprev');pw.append(cv);r.append(pw);
   const sel=el('p','note');
-  const selTxt=()=>{
-    const st=ogState();
-    if(!st.src)return 'الصورة المختارة: بدون صورة — خلفية داكنة بشريط لون الموقع.';
-    const pr=(state.projects||[]).find(x=>x.cover&&x.cover.id===st.src);
-    return 'الصورة المختارة: '+(pr?('غلاف «'+(pr.title||'مشروع')+'»'):'صورة رفعتها للتو');
-  };
   const paint=()=>{ogRender(cv,1200,630)};
-  const stamp=()=>{o.touched=true;mark();sel.textContent=selTxt();setTimeout(paint,0)};
-  const thumbRow=el('div','ogthumbs');
-  const noneBtn=el('button','none','بدون صورة');noneBtn.type='button';
-  noneBtn.setAttribute('aria-pressed',String(!o.src));
-  noneBtn.onclick=()=>{o.src=null;stamp();renderAdmin()};
-  thumbRow.append(noneBtn);
-  (state.projects||[]).forEach(pr=>{
-    if(!pr.cover||!okId(pr.cover.id))return;
-    const b=el('button');b.type='button';b.title=pr.title||'';
-    b.setAttribute('aria-label','استخدام غلاف '+(pr.title||'مشروع'));
-    b.setAttribute('aria-pressed',String(o.src===pr.cover.id));
-    const g=el('img');g.src=img(pr.cover.id);g.alt='';b.append(g);
-    b.onclick=()=>{o.src=pr.cover.id;stamp();renderAdmin()};
-    thumbRow.append(b);
+  const stamp=()=>{o.touched=true;mark();sel.textContent=ogSelText();setTimeout(paint,0)};
+  const layRow=el('div','pick');
+  [['logo','شعاري + اسمي'],['photo','صورة من أعمالي']].forEach(([k2,lab])=>{
+    const b=el('button','pk',lab);b.type='button';
+    b.setAttribute('aria-pressed',String((o.layout||'logo')===k2));
+    b.onclick=()=>{
+      if(k2==='logo'&&o.caption==='MT'&&o.sub==='GRAPHIC DESIGNER'){o.caption='';o.sub=''}
+      o.layout=k2;stamp();renderAdmin();
+    };
+    layRow.append(b);
   });
-  r.append(thumbRow,sel);
-  sel.textContent=selTxt();
-  r.append(zone([ziSpan(SVG_IMG),el('b',null,'ارفع صورة خاصة لكرت المشاركة'),el('span','note','يفضّل صورة عريضة، عنصرها الأساسي في النص، وبدون نصوص صغيرة')],false,async fs=>{
-    const id=await put(fs[0],2400,{raw:true});
-    if(id){o.src=id;stamp();renderAdmin()}
-  }));
+  r.append(el('p','note','نوع الكرت:'),layRow);
+  if((o.layout||'logo')==='logo'){
+    r.append(el('p','note','يستخدم الشعار اللي رفعته في قسم «الشعار (أعلى الصفحة)» — يُرسم أبيض تلقائيًا على الخلفية الداكنة. تكتب تحت الشعار اسمك أو تتركه فاضي.'));
+  }else{
+    const thumbRow=el('div','ogthumbs');
+    const noneBtn=el('button','none','بدون صورة');noneBtn.type='button';
+    noneBtn.setAttribute('aria-pressed',String(!o.src));
+    noneBtn.onclick=()=>{o.src=null;stamp();renderAdmin()};
+    thumbRow.append(noneBtn);
+    (state.projects||[]).forEach(pr=>{
+      if(!pr.cover||!okId(pr.cover.id))return;
+      const b=el('button');b.type='button';b.title=pr.title||'';
+      b.setAttribute('aria-label','استخدام غلاف '+(pr.title||'مشروع'));
+      b.setAttribute('aria-pressed',String(o.src===pr.cover.id));
+      const g=el('img');g.src=img(pr.cover.id);g.alt='';b.append(g);
+      b.onclick=()=>{o.src=pr.cover.id;stamp();renderAdmin()};
+      thumbRow.append(b);
+    });
+    r.append(thumbRow);
+    r.append(zone([ziSpan(SVG_IMG),el('b',null,'ارفع صورة خاصة لكرت المشاركة'),el('span','note','يفضّل صورة عريضة، عنصرها الأساسي في النص، وبدون نصوص صغيرة')],false,async fs=>{
+      const id=await put(fs[0],2400,{raw:true});
+      if(id){o.src=id;stamp();renderAdmin()}
+    }));
+    const ftRow=el('div','pick');
+    [['fill','تغطية الكرت (قص)'],['whole','الصورة كاملة (إطار)']].forEach(([k2,lab])=>{
+      const b=el('button','pk',lab);b.type='button';b.setAttribute('aria-pressed',String((o.fit||'fill')===k2));
+      b.onclick=()=>{o.fit=k2;stamp();renderAdmin()};
+      ftRow.append(b);
+    });
+    r.append(el('p','note','طريقة عرض الصورة:'),ftRow);
+  }
+  r.append(sel);sel.textContent=ogSelText();
   const capRow=el('div','ogrow');
-  const capIn=el('input');capIn.value=o.caption;capIn.setAttribute('aria-label','السطر الكبير في الكرت');capIn.placeholder='السطر الكبير';
+  const capIn=el('input');capIn.value=o.caption;capIn.setAttribute('aria-label','السطر الكبير في الكرت');
+  capIn.placeholder=((o.layout||'logo')==='logo')?'اسمك (اختياري)':'السطر الكبير';
   capIn.style.flex='1';capIn.style.minWidth='150px';
   capIn.oninput=()=>{o.caption=capIn.value.slice(0,42);o.touched=true;mark();paint()};
   capRow.append(el('span','note','السطر الكبير:'),capIn);
   r.append(capRow);
   const subRow=el('div','ogrow');
-  const subIn=el('input');subIn.value=o.sub;subIn.setAttribute('aria-label','السطر الصغير في الكرت');subIn.placeholder='السطر الصغير';
+  const subIn=el('input');subIn.value=o.sub;subIn.setAttribute('aria-label','السطر الصغير في الكرت');
+  subIn.placeholder=((o.layout||'logo')==='logo')?'تخصصك (اختياري)':'السطر الصغير';
   subIn.style.flex='1';subIn.style.minWidth='150px';
   subIn.oninput=()=>{o.sub=subIn.value.slice(0,56);o.touched=true;mark();paint()};
   subRow.append(el('span','note','السطر الصغير:'),subIn);
   r.append(subRow);
   const alRow=el('div','pick');
-  [['right','يمين'],['center','وسط'],['left','يسار']].forEach(([k,lab])=>{
-    const b=el('button','pk',lab);b.type='button';b.setAttribute('aria-pressed',String(o.align===k));
-    b.onclick=()=>{o.align=k;stamp();renderAdmin()};
+  [['right','يمين'],['center','وسط'],['left','يسار']].forEach(([k2,lab])=>{
+    const b=el('button','pk',lab);b.type='button';b.setAttribute('aria-pressed',String(o.align===k2));
+    b.onclick=()=>{o.align=k2;stamp();renderAdmin()};
     alRow.append(b);
   });
   r.append(el('p','note','موضع النص:'),alRow);
-  const ftRow=el('div','pick');
-  [['fill','تغطية الكرت (قص)'],['whole','الصورة كاملة (إطار)']].forEach(([k,lab])=>{
-    const b=el('button','pk',lab);b.type='button';b.setAttribute('aria-pressed',String((o.fit||'fill')===k));
-    b.onclick=()=>{o.fit=k;stamp();renderAdmin()};
-    ftRow.append(b);
-  });
-  r.append(el('p','note','طريقة عرض الصورة:'),ftRow);
-  const dimRow=el('div','sizerow');
-  const dr=el('input','rng');dr.type='range';dr.min='0';dr.max='85';dr.step='5';dr.value=String(o.dim);
-  const dv=el('b','sizeval',o.dim+'%');
-  dr.oninput=()=>{o.dim=parseInt(dr.value,10);dv.textContent=dr.value+'%';o.touched=true;mark();paint()};
-  dimRow.append(el('span','note','تعتيم أسفل الصورة (يخلي النص واضح):'),dr,dv);
-  r.append(dimRow);
+  if((o.layout||'logo')!=='logo'){
+    const dimRow=el('div','sizerow');
+    const dr=el('input','rng');dr.type='range';dr.min='0';dr.max='85';dr.step='5';dr.value=String(o.dim);
+    const dv=el('b','sizeval',o.dim+'%');
+    dr.oninput=()=>{o.dim=parseInt(dr.value,10);dv.textContent=dr.value+'%';o.touched=true;mark();paint()};
+    dimRow.append(el('span','note','تعتيم أسفل الصورة (يخلي النص واضح):'),dr,dv);
+    r.append(dimRow);
+  }
   const dl=el('button','btn ghost','تنزيل الكرت');dl.type='button';dl.title='تشوف الملف النهائي قبل النشر';
   dl.onclick=async()=>{
-    const b=await ogBlob(1200,630);
-    if(!b){flash='المتصفح ما قدر يولّد الصورة. جرّب متصفح آخر.';renderAdmin();return}
-    const a=el('a');a.href=URL.createObjectURL(b);a.download='share-card.png';
-    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    const b2=await ogBlob(1200,630);
+    if(!b2){flash='المتصفح ما قدر يولّد الصورة. جرّب متصفح آخر.';renderAdmin();return}
+    const a2=el('a');a2.href=URL.createObjectURL(b2);a2.download='share-card.png';
+    document.body.append(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(a2.href),5000);
   };
-  r.append(dl);
+  const cast=el('p','note','رابط محدّث للمعاينة (واتساب يحفظ معاينة الرابط القديم): ');
+  const freshUrl=SITE_URL+'?s='+Date.now().toString(36);
+  const code=el('b');code.dir='ltr';code.textContent=freshUrl;code.style.fontSize='12px';code.style.wordBreak='break-all';
+  cast.append(code);
+  const cp=el('button','ib','نسخ');
+  cp.type='button';cp.title='انسخ الرابط المحدّث';
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(freshUrl);flash='تم نسخ الرابط المحدّث.'}catch(e){flash='الرابط: '+freshUrl}renderAdmin()};
+  cast.append(cp);
+  r.append(dl,cast);
   setTimeout(paint,0);
   return r;
+}
+function ogSelText(){
+  const st=ogState();
+  if((st.layout||'logo')==='logo'){
+    const b=(state.brand&&state.brand.logo)||null;
+    return (b&&okId(b.id))?'الشعار: شعارك المرفوع في الهيدر.':'ما فيه شعار مرفوع — ارفعه من قسم «الشعار (أعلى الصفحة)»، أو بدّل النوع إلى «صورة من أعمالي».';
+  }
+  if(!st.src)return 'الصورة المختارة: بدون صورة — خلفية داكنة بشريط لون الموقع.';
+  const pr=(state.projects||[]).find(x=>x.cover&&x.cover.id===st.src);
+  return 'الصورة المختارة: '+(pr?('غلاف «'+(pr.title||'مشروع')+'»'):'صورة رفعتها للتو');
 }
 function brandPanel(){
   const r=el('div','arow'),h=el('div','ahead');
