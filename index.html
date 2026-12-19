@@ -1437,6 +1437,7 @@ function norm(){state.projects=Array.isArray(state.projects)?state.projects:[];s
     caption:String(_og.caption==null?'MT':_og.caption).slice(0,42),
     sub:String(_og.sub==null?'GRAPHIC DESIGNER':_og.sub).slice(0,56),
     align:['right','center','left'].indexOf(_og.align)>=0?_og.align:'right',
+    fit:(_og.fit==='whole')?'whole':'fill',
     dim:Math.max(0,Math.min(85,Number.isFinite(+_og.dim)?Math.round(+_og.dim):45)),
     v:Math.max(1,parseInt(_og.v,10)||1),touched:!!_og.touched};
   if(!Array.isArray(state.faq)||!state.faq.length)state.faq=FAQ_DEFAULTS.map(x=>Object.assign({},x));
@@ -2211,7 +2212,7 @@ function renderAdminInner(){
   lo.onclick=()=>{if(!DEMO){GH.token='';synced=false;saveGH()}setDemo(false);try{sessionStorage.removeItem(AUTH_KEY)}catch(e){}$('#adminlink').replaceChildren();location.hash='#works'};
   const edt=el('button','btn ghost',navEdit?'تم ✓':'ترتيب/حذف القائمة');edt.type='button';
   edt.onclick=()=>{navEdit=!navEdit;renderAdmin()};
-  foot.append(back,lo,edt,el('div','dshver','v5.17'));
+  foot.append(back,lo,edt,el('div','dshver','v5.18'));
   if(navEdit){
     const tip=el('div','navtip','↑ ↓ ترتيب · ✕ حذف من القائمة · ↺ إرجاع');
     side.append(tip);
@@ -2553,91 +2554,187 @@ function brandCell(title,key,specTxt){
 }
 const SITE_URL='https://portfilio1-zeta.vercel.app/';
 function ogState(){if(!state.og||typeof state.og!=='object')state.og={src:null,caption:'MT',sub:'GRAPHIC DESIGNER',align:'right',dim:45,v:1,touched:false};return state.og}
-function ogPaint(cv){
-  const o=ogState(),w=cv.width,h=cv.height,x=cv.getContext&&cv.getContext('2d');
-  return new Promise(res=>{
-    if(!x)return res(cv);
-    const finish=()=>{
-      const g=x.createLinearGradient(0,h*0.30,0,h);
-      g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+(Math.max(0,Math.min(85,o.dim))/100)+')');
-      x.fillStyle=g;x.fillRect(0,0,w,h);
-      const pad=Math.round(w*0.055),ac=(getComputedStyle(document.documentElement).getPropertyValue('--accent')||'#6d4aff').trim()||'#6d4aff';
-      const fam=getComputedStyle(document.body).fontFamily||'system-ui,sans-serif';
-      const fBig=Math.round(h*0.078),fSm=Math.round(h*0.032);
-      const al=o.align==='center'?'center':(o.align==='left'?'left':'right');
-      const tx=al==='center'?w/2:(al==='left'?pad:w-pad);
-      const barW=Math.round(w*0.075),barH=Math.max(4,Math.round(h*0.010));
-      const subY=h-pad;
-      const barY=subY-Math.round(fSm*1.9);
-      const capY=barY-Math.round(h*0.035);
-      x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=Math.round(h*0.018);
-      if(o.caption){x.font='700 '+fBig+'px '+fam;x.textAlign=al;x.textBaseline='alphabetic';x.direction=/[\u0600-\u06FF]/.test(o.caption)?'rtl':'ltr';x.fillStyle='#fff';x.fillText(o.caption,tx,capY)}
-      if(o.sub){x.font='500 '+fSm+'px '+fam;x.textAlign=al;x.fillStyle='rgba(255,255,255,.82)';x.fillText(o.sub,tx,subY)}
-      x.shadowBlur=0;x.fillStyle=ac;x.fillRect(al==='center'?(w-barW)/2:(al==='left'?pad:w-pad-barW),barY,barW,barH);
-      res(cv);
-    };
-    if(o.src&&okId(o.src)){
-      const im=new Image();im.onload=()=>{
-        const sc=Math.max(w/im.width,h/im.height),dw=im.width*sc,dh=im.height*sc;
-        x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);finish();
-      };
-      im.onerror=finish;im.src=img(o.src);
-    }else finish();
+const OG_BG='#0b0b0f',OG_ACCENT='#6d4aff';
+function ogAccent(){
+  try{
+    const v=(getComputedStyle(document.documentElement).getPropertyValue('--accent')||'').trim();
+    if(/^#[0-9a-fA-F]{3,8}$/.test(v)||/^rgba?\(/.test(v))return v;
+  }catch(e){}
+  return OG_ACCENT;
+}
+function ogRGBA(hex,a){
+  const m=/^#([0-9a-fA-F]{6})$/.exec(hex);
+  if(!m)return 'rgba(109,74,255,'+a+')';
+  const n=parseInt(m[1],16);
+  return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
+}
+const ogCache={};
+function ogPhoto(id){
+  if(!id||!okId(id))return Promise.resolve(null);
+  if(ogCache[id])return ogCache[id];
+  ogCache[id]=new Promise(res=>{
+    let done=false;
+    const fin=v=>{if(done)return;done=true;clearTimeout(t);res(v)};
+    const t=setTimeout(()=>fin(null),6000);
+    const im=new Image();
+    im.onload=()=>fin((im.naturalWidth||im.width)?im:null);
+    im.onerror=()=>fin(null);
+    im.src=img(id);
   });
+  return ogCache[id];
+}
+function ogFit(x,fam,weight,text,size,min,maxW){
+  const set=v=>{x.font=weight+' '+v+'px '+fam};
+  let fs=size;set(fs);
+  while(fs>min&&x.measureText(text).width>maxW){fs-=2;set(fs)}
+  let t=String(text);
+  if(x.measureText(t).width>maxW){
+    while(t.length>1&&x.measureText(t+'…').width>maxW)t=t.slice(0,-1);
+    t=t+'…';set(fs);
+  }
+  return {size:fs,text:t};
+}
+function ogDraw(x,w,h,o,k){
+  const ac=ogAccent(),pad=Math.round(84*k),maxW=w-pad*2;
+  x.clearRect(0,0,w,h);
+  x.fillStyle=OG_BG;x.fillRect(0,0,w,h);
+  if(o.photo){
+    const iw=o.photo.naturalWidth||o.photo.width,ih=o.photo.naturalHeight||o.photo.height;
+    const sc=Math.max(w/iw,h/ih),dw=iw*sc,dh=ih*sc;
+    x.drawImage(o.photo,(w-dw)/2,(h-dh)/2,dw,dh);
+    if(o.fit==='whole'){
+      x.fillStyle='rgba(6,6,10,.72)';x.fillRect(0,0,w,h);
+      const s2=Math.min(w/iw,h/ih),w2=iw*s2,h2=ih*s2;
+      x.drawImage(o.photo,(w-w2)/2,(h-h2)/2,w2,h2);
+    }
+    const dim=Math.max(.22,Math.min(.85,o.dim/100));
+    const sg=x.createLinearGradient(0,h*0.26,0,h);
+    sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(1,'rgba(0,0,0,'+dim+')');
+    x.fillStyle=sg;x.fillRect(0,0,w,h);
+  }else{
+    const g=x.createRadialGradient(w*0.86,-h*0.12,0,w*0.86,-h*0.12,w*0.72);
+    g.addColorStop(0,ogRGBA(ac,.30));g.addColorStop(1,ogRGBA(ac,0));
+    x.fillStyle=g;x.fillRect(0,0,w,h);
+    const vg=x.createLinearGradient(0,h*0.55,0,h);
+    vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');
+    x.fillStyle=vg;x.fillRect(0,0,w,h);
+  }
+  const fam=(getComputedStyle(document.body).fontFamily||'system-ui,sans-serif');
+  const al=o.align==='center'?'center':(o.align==='left'?'left':'right');
+  const tx=al==='center'?w/2:(al==='left'?pad:w-pad);
+  const barH=Math.max(6,Math.round(12*k)),barW=Math.round(118*k);
+  const subY=h-pad;
+  const barY=subY-Math.round(48*k)-barH;
+  const fCap=o.caption?ogFit(x,fam,'800',o.caption,Math.round(126*k),Math.round(46*k),maxW):null;
+  const rtlCap=/[\u0600-\u06FF]/.test(o.caption||'');
+  const capY=barY-(fCap?Math.round(fCap.size*(rtlCap?0.46:0.30))+Math.round(14*k):0);
+  x.textAlign=al;x.textBaseline='alphabetic';
+  x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=Math.round(26*k);
+  if(fCap){
+    x.font='800 '+fCap.size+'px '+fam;
+    x.direction=/[\u0600-\u06FF]/.test(o.caption)?'rtl':'ltr';
+    x.fillStyle='#ffffff';x.fillText(fCap.text,tx,capY);
+  }
+  if(o.sub){
+    const f=ogFit(x,fam,'600',o.sub,Math.round(30*k),Math.round(20*k),maxW);
+    const rtlSub=/[\u0600-\u06FF]/.test(o.sub);
+    x.direction=rtlSub?'rtl':'ltr';
+    try{x.letterSpacing=(rtlSub?'0':Math.round(5*k)+'px')}catch(e){}
+    x.fillStyle='rgba(255,255,255,.82)';x.fillText(f.text,tx,subY);
+    try{x.letterSpacing='0px'}catch(e){}
+  }
+  x.shadowBlur=0;
+  x.fillStyle=ac;
+  x.fillRect(al==='center'?(w-barW)/2:(al==='left'?pad:w-pad-barW),barY,barW,barH);
+}
+async function ogRender(cv,w,h){
+  const x=cv.getContext&&cv.getContext('2d');
+  if(!x)return cv;
+  const o=ogState(),ph=await ogPhoto(o.src);
+  ogDraw(x,w,h,Object.assign({},o,{photo:ph}),w/1200);
+  return cv;
 }
 async function ogBlob(w,h){
   const cv=document.createElement('canvas');cv.width=w||1200;cv.height=h||630;
-  await ogPaint(cv);
-  return await new Promise(r=>cv.toBlob(b=>r(b),'image/png'));
+  await ogRender(cv,cv.width,cv.height);
+  return await new Promise(r=>{try{cv.toBlob(b=>r(b),'image/png')}catch(e){r(null)}});
 }
 function ogPanel(){
   const o=ogState(),r=el('div','arow'),h=el('div','ahead');
-  h.append(el('b',null,'صورة المشاركة (كرت السوشيال)'),el('span','note','١٢٠٠×٦٣٠'));r.append(h);
-  r.append(el('p','note','هذي الصورة اللي تطلع جنب رابط موقعك في واتساب وتويتر ولينكدإن وفي نتائج البحث. اختر صورة من أعمالك أو ارفع صورة جديدة، اكتب السطر الكبير والسطر الصغير، ثم اضغط «حفظ ونشر» — وتتحدّث تلقائيًا.'));
-  const cv=el('canvas');cv.width=720;cv.height=378;
+  h.append(el('b',null,'صورة المشاركة (كرت السوشيال)'),el('span','note','١٢٠٠×٦٣٠'));
+  r.append(h);
+  r.append(el('p','note','هذي الصورة اللي تطلع جنب رابط موقعك في واتساب وتويتر ولينكدإن. المعاينة تحت هي نفس الملف اللي ينشر بالضبط. اختر غلاف مشروع أو ارفع صورة، عدّل السطرين، وبعدين «حفظ ونشر».'));
+  const cv=el('canvas');cv.width=1200;cv.height=630;
   const pw=el('div','ogprev');pw.append(cv);r.append(pw);
-  const paint=()=>ogPaint(cv);
-  const stamp=()=>{o.touched=true;mark();setTimeout(paint,0)};
+  const sel=el('p','note');
+  const selTxt=()=>{
+    const st=ogState();
+    if(!st.src)return 'الصورة المختارة: بدون صورة — خلفية داكنة بشريط لون الموقع.';
+    const pr=(state.projects||[]).find(x=>x.cover&&x.cover.id===st.src);
+    return 'الصورة المختارة: '+(pr?('غلاف «'+(pr.title||'مشروع')+'»'):'صورة رفعتها للتو');
+  };
+  const paint=()=>{ogRender(cv,1200,630)};
+  const stamp=()=>{o.touched=true;mark();sel.textContent=selTxt();setTimeout(paint,0)};
   const thumbRow=el('div','ogthumbs');
   const noneBtn=el('button','none','بدون صورة');noneBtn.type='button';
   noneBtn.setAttribute('aria-pressed',String(!o.src));
   noneBtn.onclick=()=>{o.src=null;stamp();renderAdmin()};
   thumbRow.append(noneBtn);
-  (state.projects||[]).forEach(p=>{if(!p.cover||!okId(p.cover.id))return;
-    const b=el('button');b.type='button';b.title=p.title||'';b.setAttribute('aria-label','استخدام غلاف '+(p.title||'مشروع'));
-    b.setAttribute('aria-pressed',String(o.src===p.cover.id));
-    const g=el('img');g.src=img(p.cover.id);g.alt='';b.append(g);
-    b.onclick=()=>{o.src=p.cover.id;stamp();renderAdmin()};
-    thumbRow.append(b)});
-  r.append(thumbRow);
-  const z=zone([ziSpan(SVG_IMG),el('b',null,'ارفع صورة خاصة لكرت المشاركة'),el('span','note','أفضل صورة: عريضة، عنصرها الأساسي في النص، بدون نصوص صغيرة')],false,async fs=>{
+  (state.projects||[]).forEach(pr=>{
+    if(!pr.cover||!okId(pr.cover.id))return;
+    const b=el('button');b.type='button';b.title=pr.title||'';
+    b.setAttribute('aria-label','استخدام غلاف '+(pr.title||'مشروع'));
+    b.setAttribute('aria-pressed',String(o.src===pr.cover.id));
+    const g=el('img');g.src=img(pr.cover.id);g.alt='';b.append(g);
+    b.onclick=()=>{o.src=pr.cover.id;stamp();renderAdmin()};
+    thumbRow.append(b);
+  });
+  r.append(thumbRow,sel);
+  sel.textContent=selTxt();
+  r.append(zone([ziSpan(SVG_IMG),el('b',null,'ارفع صورة خاصة لكرت المشاركة'),el('span','note','يفضّل صورة عريضة، عنصرها الأساسي في النص، وبدون نصوص صغيرة')],false,async fs=>{
     const id=await put(fs[0],2400,{raw:true});
     if(id){o.src=id;stamp();renderAdmin()}
-  });
-  r.append(z);
+  }));
   const capRow=el('div','ogrow');
   const capIn=el('input');capIn.value=o.caption;capIn.setAttribute('aria-label','السطر الكبير في الكرت');capIn.placeholder='السطر الكبير';
-  capIn.style.flex='1';capIn.style.minWidth='160px';
+  capIn.style.flex='1';capIn.style.minWidth='150px';
   capIn.oninput=()=>{o.caption=capIn.value.slice(0,42);o.touched=true;mark();paint()};
   capRow.append(el('span','note','السطر الكبير:'),capIn);
   r.append(capRow);
   const subRow=el('div','ogrow');
   const subIn=el('input');subIn.value=o.sub;subIn.setAttribute('aria-label','السطر الصغير في الكرت');subIn.placeholder='السطر الصغير';
-  subIn.style.flex='1';subIn.style.minWidth='160px';
+  subIn.style.flex='1';subIn.style.minWidth='150px';
   subIn.oninput=()=>{o.sub=subIn.value.slice(0,56);o.touched=true;mark();paint()};
   subRow.append(el('span','note','السطر الصغير:'),subIn);
   r.append(subRow);
   const alRow=el('div','pick');
   [['right','يمين'],['center','وسط'],['left','يسار']].forEach(([k,lab])=>{
     const b=el('button','pk',lab);b.type='button';b.setAttribute('aria-pressed',String(o.align===k));
-    b.onclick=()=>{o.align=k;stamp();renderAdmin()};alRow.append(b)});
+    b.onclick=()=>{o.align=k;stamp();renderAdmin()};
+    alRow.append(b);
+  });
   r.append(el('p','note','موضع النص:'),alRow);
+  const ftRow=el('div','pick');
+  [['fill','تغطية الكرت (قص)'],['whole','الصورة كاملة (إطار)']].forEach(([k,lab])=>{
+    const b=el('button','pk',lab);b.type='button';b.setAttribute('aria-pressed',String((o.fit||'fill')===k));
+    b.onclick=()=>{o.fit=k;stamp();renderAdmin()};
+    ftRow.append(b);
+  });
+  r.append(el('p','note','طريقة عرض الصورة:'),ftRow);
   const dimRow=el('div','sizerow');
   const dr=el('input','rng');dr.type='range';dr.min='0';dr.max='85';dr.step='5';dr.value=String(o.dim);
   const dv=el('b','sizeval',o.dim+'%');
   dr.oninput=()=>{o.dim=parseInt(dr.value,10);dv.textContent=dr.value+'%';o.touched=true;mark();paint()};
   dimRow.append(el('span','note','تعتيم أسفل الصورة (يخلي النص واضح):'),dr,dv);
   r.append(dimRow);
+  const dl=el('button','btn ghost','تنزيل الكرت');dl.type='button';dl.title='تشوف الملف النهائي قبل النشر';
+  dl.onclick=async()=>{
+    const b=await ogBlob(1200,630);
+    if(!b){flash='المتصفح ما قدر يولّد الصورة. جرّب متصفح آخر.';renderAdmin();return}
+    const a=el('a');a.href=URL.createObjectURL(b);a.download='share-card.png';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  };
+  r.append(dl);
   setTimeout(paint,0);
   return r;
 }
@@ -3215,11 +3312,10 @@ async function save(){
     tree.push({path:'data.json',mode:'100644',type:'blob',sha:dj.sha});
     if(state.og&&state.og.touched){
       statusEl.textContent='جاري توليد صورة المشاركة...';
-      try{
-        const ob=await ogBlob(1200,630);
-        if(ob){const obb=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(ob),encoding:'base64'})});
-          tree.push({path:'images/og-cover.png',mode:'100644',type:'blob',sha:obb.sha});}
-      }catch(e){}
+      const ob=await ogBlob(1200,630);
+      if(!ob)throw new Error('المتصفح ما قدر يولّد صورة المشاركة — جرّب متصفح آخر أو ارفع صورة من زر «تنزيل الكرت».');
+      const obb=await api('/git/blobs',{method:'POST',body:JSON.stringify({content:await b64(ob),encoding:'base64'})});
+      tree.push({path:'images/og-cover.png',mode:'100644',type:'blob',sha:obb.sha});
     }
     /* Keep the embedded fallback JSON in index.html in sync so the static
        page never serves a stale copy of the content. */
